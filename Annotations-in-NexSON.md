@@ -22,7 +22,7 @@ This will require that app to hold onto tree, node, edge and otu IDs until it ha
 
 #### Proposal 2: syntax of the contents of an ot:annotation `meta` object
 
-| Syntax | legal value(s) | explanation |
+| tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
 | @property | "ot:annotation" | |
 | $ | string | human-readable name of the type of annotation (e.g. "NexSON validation" or "treemachine import check") |
@@ -30,13 +30,32 @@ This will require that app to hold onto tree, node, edge and otu IDs until it ha
 | author | object | Description of the person or tool that created the annotation see below |
 | dateCreated | String in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) | date that the annotation was created |
 | dateModified | String in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) | (optional) date that the annotation was last modified |
+| id | string | unique among the set of IDs used in this file (not necessarily globally unique) |
+| messages | list of Message objects | see below |
 
 #### Proposal 3: syntax of the contents of an author object
 
-| Syntax | legal value(s) | explanation |
+| tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
 | name | string | Name of software that produced the annotation |
 | url | string | URL of service or page that describes the tool |
+| description | string | human-readable description of the tool |
 | version | string | version number string of the authoring tool |
+| invocation | object | object that contains the relevant info need to rerun. Fields described in the next rows |
+| invocation.commandLine | list of strings | (optional) args |
+| invocation.env | object | relevant key to string value pairs |
+| invocation.method | string | GET, PUT... for web services |
+| invocation.params | object | parameters required in for the web-services call |
+| checksPerformed | list of strings | list of Error Codes (see below) that the service claims to check for | 
 
+#### Proposal 4: syntax of a Message object
+
+| tag | legal value(s) | explanation |
+| ------ | -------------- | ----------- |
+| severity | "WARNING" "ERROR" or "INFO" | like logger message levels |
+| code | string | one of the Error Codes (see below) |
+| messageForUser | string | human-interpretable message with no NexSON IDs. Optional if the Error Code indicates that a front end should be able generate a message from the code (see below). |
+| messageForDev | string | Optional. More precise message (for debugging, mainly) |
+| data | string or object | fields depend on the message code (see below) |
+| preserve | boolean | False by default. True serves as a flag to future invocations of the same tool indicating that the message should be retained (MTH: I can't remember the use case for this, but it was in my notes, so I included it here) | 
 
