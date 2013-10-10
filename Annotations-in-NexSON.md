@@ -1,4 +1,5 @@
-The primary NexSON documentation is at [http://opentree.wikispaces.com/NexSON](http://opentree.wikispaces.com/NexSON). The [Annotations thread](https://groups.google.com/forum/?fromgroups&hl=en#!topic/opentreeoflife-software/2M-ooDmu-Jw) on the opentreeoflife-software@googlegroups.com is the source of much of the content discussed here.
+The primary NexSON documentation is at [http://opentree.wikispaces.com/NexSON](http://opentree.wikispaces.com/NexSON). The [Annotations thread](https://groups.google.com/forum/?fromgroups&hl=en#!topic/opentreeoflife-software/2M-ooDmu-Jw) on the opentreeoflife-software@googlegroups.com is the source of much of the content discussed here. In response to [a query by JAR to the nexml-discuss list](http://sourceforge.net/mailarchive/message.php?msg_id=31344501), Hilmar Lapp pointed us to [some phenoscape files](https://raw.github.com/phenoscape/phenoscape-data/master/Curation%20Files/completed-phenex-files/Baldwin_Johnson_1996.xml) that show examples of embedding other schemas of XML inside. 
+So it seems that we can be relatively unconstrained with what we put inside a `meta` tag.
 
 This page is a short-term scratchpad/sandbox for fleshing out the details of how annotations that are added to NexSON files during a process of commenting or validation should be structured.
 
@@ -17,7 +18,7 @@ Currently, the OTOL study API (see the [Design page](https://github.com/OpenTree
 However, we have some big studies, so we'll have to switch pretty quickly to loading part of the study info and then fetching more info as needed.
 
 If we put warnings/queries/errors in the `meta` that is inside the top-level `nexml` object, then the curator application could grab the annotations, and quickly ascertain which parts of the study have problems. 
-This will require that app to hold onto tree, node, edge and otu IDs until it has the data to instantiate objects of those types. But that seems reasonable.
+This will require that app to hold onto tree, node, edge and otu IDs until it has the data to instantiate objects of those types. But that does not seem too onerous.
 
 
 
