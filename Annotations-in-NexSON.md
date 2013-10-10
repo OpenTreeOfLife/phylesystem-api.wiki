@@ -75,7 +75,9 @@ Codes that we should anticipate seeing regularly during curation
 | code name | `data` contents | explanation |
 | --------- | --------------- | ----------- |
 | REFERENCED_ID_NOT_FOUND | {key: string, value: string} | The NexSON attribute with the name key refers to an ID, but the ID is not in the NexSON. We have about 3000 cases of this with @otu in nodes or @source in edge objects not matching. |
-| TIP_WITHOUT_OTU | None | `refersTo` object is a node that is a tip on the tree, but is not mapped to any OTU object. This is an NexSON error, not failure to map to OTT. We have about 3000 cases | 
+| TIP_WITHOUT_OTU | {} | `refersTo` object is a node that is a tip on the tree, but is not mapped to any OTU object. This is an NexSON error, not failure to map to OTT. We have about 3000 cases | 
+| UNRECOGNIZED_PROPERTY_VALUE | {key: string, value: string} | the `meta` array associated key value pair in which the key is recognized, but the value is not valid. We have about 51 cases of this in which key is "ot:branchLengthMode" and value is "ot:years" (which is deprecated, I think). | 
+| MISSING_OPTIONAL_KEY | string | the attribute is not found. Used to report lack of "ot:dataDeposit", "ot:focalClade", "ot:inGroupClade", "ot:ottolid", and "ot:studyPublication" fields. So we have about 32 thousand of these |
 
 Codes that can be emitted when we support POSTing of NexSON. These 
 indicate serious problems with the NexSON (and we can probably be
