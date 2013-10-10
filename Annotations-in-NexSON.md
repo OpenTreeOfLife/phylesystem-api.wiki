@@ -78,6 +78,12 @@ Codes that we should anticipate seeing regularly during curation
 | TIP_WITHOUT_OTU | {} | `refersTo` object is a node that is a tip on the tree, but is not mapped to any OTU object. This is an NexSON error, not failure to map to OTT. We have about 3000 cases | 
 | UNRECOGNIZED_PROPERTY_VALUE | {key: string, value: string} | the `meta` array associated key value pair in which the key is recognized, but the value is not valid. We have about 51 cases of this in which key is "ot:branchLengthMode" and value is "ot:years" (which is deprecated, I think). | 
 | MISSING_OPTIONAL_KEY | string | the attribute is not found. Used to report lack of "ot:dataDeposit", "ot:focalClade", "ot:inGroupClade", "ot:ottolid", and "ot:studyPublication" fields. So we have about 32 thousand of these |
+| NO_ROOT_NODE | {} | tree that is `refersTo` has no node flagged as the root. We have 12 cases |
+| TIP_WITHOUT_OTT_ID | {} | `refersTo` is a node with and otu, but the otu has no OTT ID. (about 31 thousand cases) |
+| MULTIPLE_TIPS_MAPPED_TO_OTT_ID | {nodes:[list of IDs]} | `refersTo` is a tree the nodes listed are tips in the tree that map to the same OTT ID (about 31 thousand nodes) |
+| MULTIPLE_TREES | {} | trees element is `refersTo` and it has multiple trees with no indication of which one treemachine should prefer to use |
+
+
 
 Codes that can be emitted when we support POSTing of NexSON. These 
 indicate serious problems with the NexSON (and we can probably be
