@@ -11,7 +11,7 @@ Some annotations could also be "extra" contributions to the study data, that nee
 
 ### Proposed syntax
 
-#### Proposal 1: put an annotation_set object in the top-level `meta` element.
+#### Proposal 1: put an ot:annotation object in the top-level `meta` element.
 
 NeXML (and therefore NexSON) allow for `meta` tags to be placed at the top level (using IDs to refer to specific parts of the file) or inside other elements.
 Currently, the OTOL study API (see the [Design page](https://github.com/OpenTreeOfLife/api.opentreeoflife.org/blob/master/DESIGN.md)) deals with GET and POST of the entire NexSON blob.
@@ -19,6 +19,12 @@ However, we have some big studies, so we'll have to switch pretty quickly to loa
 
 If we put warnings/queries/errors in the `meta` that is inside the top-level `nexml` object, then the curator application could grab the annotations, and quickly ascertain which parts of the study have problems. 
 This will require that app to hold onto tree, node, edge and otu IDs until it has the data to instantiate objects of those types. But that does not seem too onerous.
+
+#### Proposal 2: syntax of the contents of an ot:annotation object
+
+| Syntax | explanation |
+| ------ | ----------- |
+| @property | ot:annotation |
 
 
 
