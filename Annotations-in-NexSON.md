@@ -20,7 +20,7 @@ However, we have some big studies, so we'll have to switch pretty quickly to loa
 If we put warnings/queries/errors in the `meta` that is inside the top-level `nexml` object, then the curator application could grab the annotations, and quickly ascertain which parts of the study have problems. 
 This will require that app to hold onto tree, node, edge and otu IDs until it has the data to instantiate objects of those types. But that does not seem too onerous.
 
-#### Proposal 2: syntax of the contents of an ot:annotation object
+#### Proposal 2: syntax of the contents of an ot:annotation `meta` object
 
 | Syntax | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
