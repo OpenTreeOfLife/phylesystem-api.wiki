@@ -60,7 +60,7 @@ This will require that app to hold onto tree, node, edge and otu IDs until it ha
 | messageForUser | string | human-interpretable message with no NexSON IDs. Optional if the Error Code indicates that a front end should be able generate a message from the code (see below). |
 | messageForDev | string | Optional. More precise message (for debugging, mainly) |
 | data | string or object | fields depend on the Message Code (see below) |
-| refersTo | ? | path to the object that the message refers to  (see XPATH-like syntax below ) |
+| refersTo | ? | path to the object that the message refers to  (see path syntax below ) |
 | preserve | boolean | False by default. True serves as a flag to future invocations of the same tool indicating that the message should be retained (MTH: I can't remember the use case for this, but it was in my notes, so I included it here) | 
 
 #### Proposal 5: list of Message Codes
@@ -82,7 +82,8 @@ Codes that we should anticipate seeing regularly during curation
 | TIP_WITHOUT_OTT_ID | {} | `refersTo` is a node with and otu, but the otu has no OTT ID. (about 31 thousand cases) |
 | MULTIPLE_TIPS_MAPPED_TO_OTT_ID | {nodes:[list of IDs]} | `refersTo` is a tree the nodes listed are tips in the tree that map to the same OTT ID (about 31 thousand nodes) |
 | MULTIPLE_TREES | {} | trees element is `refersTo` and it has multiple trees with no indication of which one treemachine should prefer to use |
-
+| UNRECOGIZED_TAG | string | value of an `ot:tag` meta is not understood. This is not unexpected at all (and this sort of message will probably be suppressed), but the validator does emit it currently so we can see what tags are being used. |
+| UNVALIDATED_ANNOTATION | {key: string, value: string} | a object in the `meta` list was an unrecognized key. Not surprising (will be suppressed). | 
 
 
 Codes that can be emitted when we support POSTing of NexSON. These 
@@ -92,4 +93,38 @@ encountered by developers):
 
 | code name | `data` contents | explanation |
 | --------- | --------------- | ----------- |
-| MISSING_MANDATORY_KEY | string - key name | `refersTo` object lacks a mandatory attribute. ** | 
+| MISSING_MANDATORY_KEY | string - key name | `refersTo` object lacks a mandatory attribute. | 
+| UNRECOGNIZED_KEY | string - key name | `refersTo` object has an attribute that is not allowed by the NeXML schema | 
+| MISSING_LIST_EXPECTED | ? | element (e.g. edge) that should be a list, was not | 
+| DUPLICATING_SINGLETON_KEY | string | the attribute specified was encountered more than one time, though it should have been found only once (e.g. a doi) |
+| REPEATED_ID | string | ID found more than once | 
+| MULTIPLE_ROOT_NODES | {} | tree has more than one node marked as root |
+| MULTIPLE_EDGES_FOR_NODES | {} | node has more than one edge to parent | 
+| CYCLE_DETECTED | {node : id string} | tree has a cycle (including the referenced node) |
+| DISCONNECTED_GRAPH_DETECTED | {}  | tree is not connected graph |
+| INCORRECT_ROOT_NODE_LABEL | {} | the node labelled as the root has a parent |
+
+
+#### Proposal 6: syntax for path to object being annotated
+
+Used in the `refersTo` field to indicate the target of the comment. It seems like we can just expand the parts of an absolute path expression (taking advantage of IDs and the fact that NexSONs are not that "deep").
+Avoiding strict use of a JSON version ofXPATH will avoid parsing on the string and dealing with funky IDs (which are legal but could make naive parsing hard to implement).
+
+| tag | legal value(s) | explanation |
+| ------ | -------------- | ----------- |
+| top | "meta" "otus" or "trees" | child of the nexml element |
+| otusID | string | only if otus is top |
+| otuID | string | only if otus is top. Optional |
+| treesID | string | only if trees is top |
+| treeID | string | only if trees is top. Optional |
+| edgeID | string | only if trees is top and tree ID is specified. Optional |
+| nodeID | string | only if trees is top and tree ID is specified. Optional |
+| property | string | optional. property of the element referenced  by the preceding parts of the path |
+| inMeta | bool | The property is in the meta list of the element referenced by the preceding parts of the path |
+
+
+
+
+
+
+
