@@ -71,14 +71,17 @@ Preferably, many of the codes along wih the `data` blob in the message will be r
 message (without simply forcing the UI to simply display the `messageForUser` and hope that user will know how to react to the message).
 
 Codes that we should anticipate seeing regularly during curation
+
 | code name | `data` contents | explanation |
 | --------- | --------------- | ----------- |
-| REFERENCED_ID_NOT_FOUND | {key: string, value: string} | The NexSON attribute with the name key refers to an ID, but the ID is not in the NexSON. We have about 3000 cases of this with @otu in nodes or @source in edge objects not matching. |  
+| REFERENCED_ID_NOT_FOUND | {key: string, value: string} | The NexSON attribute with the name key refers to an ID, but the ID is not in the NexSON. We have about 3000 cases of this with @otu in nodes or @source in edge objects not matching. |
+| TIP_WITHOUT_OTU | None | `refersTo` object is a node that is a tip on the tree, but is not mapped to any OTU object. This is an NexSON error, not failure to map to OTT. We have about 3000 cases | 
 
 Codes that can be emitted when we support POSTing of NexSON. These 
 indicate serious problems with the NexSON (and we can probably be
 unfriendly about them in terms of UI, because they'll probably be
-encountered by developers)
+encountered by developers):
+
 | code name | `data` contents | explanation |
 | --------- | --------------- | ----------- |
 | MISSING_MANDATORY_KEY | string - key name | `refersTo` object lacks a mandatory attribute. ** | 
