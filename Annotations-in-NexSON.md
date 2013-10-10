@@ -22,9 +22,21 @@ This will require that app to hold onto tree, node, edge and otu IDs until it ha
 
 #### Proposal 2: syntax of the contents of an ot:annotation object
 
-| Syntax | explanation |
-| ------ | ----------- |
-| @property | ot:annotation |
+| Syntax | legal value(s) | explanation |
+| ------ | -------------- | ----------- |
+| @property | "ot:annotation" | |
+| $ | string | human-readable name of the type of annotation (e.g. "NexSON validation" or "treemachine import check") |
+| @xsi:type | "nex:ResourceMeta" | |
+| author | object | Description of the person or tool that created the annotation see below |
+| dateCreated | String in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) | date that the annotation was created |
+| dateModified | String in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) | (optional) date that the annotation was last modified |
 
+#### Proposal 3: syntax of the contents of an author object
+
+| Syntax | legal value(s) | explanation |
+| ------ | -------------- | ----------- |
+| name | string | Name of software that produced the annotation |
+| url | string | URL of service or page that describes the tool |
+| version | string | version number string of the authoring tool |
 
 
