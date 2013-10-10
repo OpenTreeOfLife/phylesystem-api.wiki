@@ -2,10 +2,22 @@ The primary NexSON documentation is at [http://opentree.wikispaces.com/NexSON](h
 
 This page is a short-term scratchpad/sandbox for fleshing out the details of how annotations that are added to NexSON files during a process of commenting or validation should be structured.
 
-## General context
+### General context
 
 Git users or tools that interact with git, may want to add information to a NexSON file for an input study. Presumably the [curator app](http://dev.opentreeoflife.org/curator) (see the "curator" subdir of [the opentree repo](https://github.com/OpenTreeOfLife/opentree) ) will try to render a subset of this information to curators. Specifically the annotations could be warnings, error messages, and queries to the curators. 
 
 Some annotations could also be "extra" contributions to the study data, that need not be shown to curators. These could still be useful for users of the git repo of the studies (currently this is [the treenexus repo](https://github.com/OpenTreeOfLife/treenexus), but that name will probably change soon).
+
+### Proposed syntax
+
+#### Proposal 1: put an annotation_set object in the top-level `meta` element.
+
+NeXML (and therefore NexSON) allow for `meta` tags to be placed at the top level (using IDs to refer to specific parts of the file) or inside other elements.
+Currently, the OTOL study API (see the [Design page](https://github.com/OpenTreeOfLife/api.opentreeoflife.org/blob/master/DESIGN.md)) deals with GET and POST of the entire NexSON blob.
+However, we have some big studies, so we'll have to switch pretty quickly to loading part of the study info and then fetching more info as needed.
+
+If we put warnings/queries/errors in the `meta` that is inside the top-level `nexml` object, then the curator application could grab the annotations, and quickly ascertain which parts of the study have problems. 
+This will require that app to hold onto tree, node, edge and otu IDs until it has the data to instantiate objects of those types. But that seems reasonable.
+
 
 
