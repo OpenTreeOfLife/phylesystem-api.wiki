@@ -49,16 +49,36 @@ This will require that app to hold onto tree, node, edge and otu IDs until it ha
 | invocation.env | object | relevant key to string value pairs |
 | invocation.method | string | GET, PUT... for web services |
 | invocation.params | object | parameters required in for the web-services call |
-| checksPerformed | list of strings | list of Error Codes (see below) that the service claims to check for | 
+| checksPerformed | list of strings | list of Message Codes (see below) that the service claims to check for | 
 
 #### Proposal 4: syntax of a Message object
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
 | severity | "WARNING" "ERROR" or "INFO" | like logger message levels |
-| code | string | one of the Error Codes (see below) |
+| code | string | one of the Message Codes (see below) |
 | messageForUser | string | human-interpretable message with no NexSON IDs. Optional if the Error Code indicates that a front end should be able generate a message from the code (see below). |
 | messageForDev | string | Optional. More precise message (for debugging, mainly) |
-| data | string or object | fields depend on the message code (see below) |
+| data | string or object | fields depend on the Message Code (see below) |
+| refersTo | ? | path to the object that the message refers to  (see XPATH-like syntax below ) |
 | preserve | boolean | False by default. True serves as a flag to future invocations of the same tool indicating that the message should be retained (MTH: I can't remember the use case for this, but it was in my notes, so I included it here) | 
 
+#### Proposal 5: list of Message Codes
+
+This is intended to be an extensible, controlled vocabulary of the
+types of messages, warnings,... that we anticipate seeing. 
+Preferably, many of the codes along wih the `data` blob in the message will be rich enough to create a meaningful user interface for the 
+message (without simply forcing the UI to simply display the `messageForUser` and hope that user will know how to react to the message).
+
+Codes that we should anticipate seeing regularly during curation
+| code name | `data` contents | explanation |
+| --------- | --------------- | ----------- |
+| REFERENCED_ID_NOT_FOUND | {key: string, value: string} | The NexSON attribute with the name key refers to an ID, but the ID is not in the NexSON. We have about 3000 cases of this with @otu in nodes or @source in edge objects not matching. |  
+
+Codes that can be emitted when we support POSTing of NexSON. These 
+indicate serious problems with the NexSON (and we can probably be
+unfriendly about them in terms of UI, because they'll probably be
+encountered by developers)
+| code name | `data` contents | explanation |
+| --------- | --------------- | ----------- |
+| MISSING_MANDATORY_KEY | string - key name | `refersTo` object lacks a mandatory attribute. ** | 
