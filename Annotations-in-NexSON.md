@@ -125,7 +125,55 @@ Avoiding strict use of a JSON version ofXPATH will avoid parsing on the string a
 | inMeta | bool | The property is in the meta list of the element referenced by the preceding parts of the path |
 
 
+The pseudocode  for processing on of these paths would be something like this (assuming that [] looks of a property or contained ID in an object):
 
+<pre>
+function find_prop_in_meta(meta_list, prop) {
+  for (element in meta_list) {
+    if (element.property == path.property) {
+        return element
+    }
+  }
+  throw InvalidPathException()
+}
+
+function resolve(nexml, path) {
+  if (path.top == "meta") {
+    el = nexml.meta
+  } else if (path.top == "otus") {
+    otus = nexml.otus[path.otusID];
+    if (defined(path.otuID)) {
+      el = otus[path.otuID]
+    } else {
+      el = otus
+    }
+  } else if (path.top == "trees") {
+    trees = nexml.trees[path.treesID]
+    if (defined(path.treeID)) {
+      tree = trees[path.treeID]
+      if (defined(path.nodeID)) {
+        el = tree[path.nodeID]
+      } else if (defined(path.edgeID)) {
+        el = tree[path.edgeID]
+      } else {
+        el = tree
+      }
+    } else {
+      el = trees;
+    }
+  } else {
+    throw InvalidPathException();
+  }
+  if (defined(path.inMeta)) {
+    return find_prop_in_meta(el.meta, path.property)
+  }
+  if (defined(path.property)) {
+    return el[path.property]
+  } else {
+    return el
+  }
+}
+</pre>
 
 
 
