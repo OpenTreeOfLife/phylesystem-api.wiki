@@ -38,6 +38,8 @@ This will require that app to hold onto tree, node, edge and otu IDs until it ha
 
 #### Proposal 3: syntax of the contents of an author object
 
+There is probably some standard way of describing a software tool that we should be using here. If we don't find one, here is the basic info we want:
+
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
 | name | string | Name of software that produced the annotation |
