@@ -132,6 +132,7 @@ Avoiding strict use of a JSON version ofXPATH will avoid parsing on the string a
 | treeID | string | only if trees is top. Optional |
 | edgeID | string | only if trees is top and tree ID is specified. Optional |
 | nodeID | string | only if trees is top and tree ID is specified. Optional |
+| metaID | string | only if meta is top (useful for replies) |
 | property | string | optional. property of the element referenced  by the preceding parts of the path |
 | inMeta | bool | The property is in the meta list of the element referenced by the preceding parts of the path |
 
