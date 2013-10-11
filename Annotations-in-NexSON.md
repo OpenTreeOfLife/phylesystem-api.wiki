@@ -59,11 +59,22 @@ There is probably some standard way of describing a software tool that we should
 | ------ | -------------- | ----------- |
 | severity | "WARNING" "ERROR" or "INFO" | like logger message levels |
 | code | string | one of the Message Codes (see below) |
-| messageForUser | string | human-interpretable message with no NexSON IDs. Optional if the Error Code indicates that a front end should be able generate a message from the code (see below). |
-| messageForDev | string | Optional. More precise message (for debugging, mainly) |
+| name for message type | string | human-interpretable message (ie. no NexSON IDs).  Optional if the Error Code indicates that a front end should be able generate a message from the code (see below). |
+| dataAnnotation | string | Optional. More precise message for machine consumption |
 | data | string or object | fields depend on the Message Code (see below) |
 | refersTo | ? | path to the object that the message refers to  (see path syntax below ) |
 | preserve | boolean | False by default. True serves as a flag to future invocations of the same tool indicating that the message should be retained (MTH: I can't remember the use case for this, but it was in my notes, so I included it here) | 
+
+The human-readable message will (borrowing terms from the Open Annotation and Annotation Ontology projects) be associated with one of the following tag names:
+
+| tag | explanation |
+| --- | ----------- |
+| note | a general, human-readable note |
+| comment | this suggests editorial intent |
+| reply | points to another annotation (Note, Comment, or Reply) | 
+| explanatoryNote | by the curator? |
+| question | specifically asks for reply or clarification |
+| erratum | identifies an error (added by curator to historical stuff? or by a reviewer?) |
 
 #### Proposal 5: list of Message Codes
 
