@@ -190,6 +190,82 @@ function resolve(nexml, path) {
 }
 </pre>
 
+<h3>An example annotation</h3>
+Taken from study 1003:
+<pre>
 
-
+{
+    "$": "Open Tree NexSON validation", 
+    "@property": "ot:annotation", 
+    "@xsi:type": "nex:ResourceMeta", 
+    "author": {
+        "description": "validator of NexSON constraints as well as constraints that would allow a study to be imported into the Open Tree of Life's phylogenetic synthesis tools", 
+        "invocation": {
+            "checksPerformed": [
+                "MISSING_MANDATORY_KEY", 
+                "MISSING_OPTIONAL_KEY", 
+                "UNRECOGNIZED_KEY", 
+                "MISSING_LIST_EXPECTED", 
+                "DUPLICATING_SINGLETON_KEY", 
+                "REFERENCED_ID_NOT_FOUND", 
+                "REPEATED_ID", 
+                "MULTIPLE_ROOT_NODES", 
+                "NO_ROOT_NODE", 
+                "MULTIPLE_EDGES_FOR_NODES", 
+                "CYCLE_DETECTED", 
+                "DISCONNECTED_GRAPH_DETECTED", 
+                "INCORRECT_ROOT_NODE_LABEL", 
+                "TIP_WITHOUT_OTU", 
+                "TIP_WITHOUT_OTT_ID", 
+                "MULTIPLE_TIPS_MAPPED_TO_OTT_ID", 
+                "MULTIPLE_NONMOPHYLETIC_TIPS_MAPPED_TO_OTT_ID", 
+                "INVALID_PROPERTY_VALUE", 
+                "PROPERTY_VALUE_NOT_USEFUL", 
+                "UNRECOGNIZED_PROPERTY_VALUE", 
+                "MULTIPLE_TREES", 
+                "UNRECOGNIZED_TAG", 
+                "CONFLICTING_PROPERTY_VALUES", 
+                "NO_TREES"
+            ], 
+            "commandLine": [
+                "--validate"
+            ]
+        }, 
+        "name": "normalize_ot_nexson.py", 
+        "url": "https://github.com/OpenTreeOfLife/api.opentreeoflife.org", 
+        "version": "0.0.1a"
+    }, 
+    "isValid": false, 
+    "messages": [
+        {
+            "code": "MULTIPLE_NONMOPHYLETIC_TIPS_MAPPED_TO_OTT_ID", 
+            "comment": "Multiple nodes that do not form the tips of a clade are mapped to the OTT ID \"210453\". The clades are \"node503822\" +++ \"node503824\" +++ \"node503827\" +++ \"node503832\" in \"tree(id=tree1945)\"\n", 
+            "data": {
+                "nodes": [
+                    [
+                        "node503822"
+                    ], 
+                    [
+                        "node503824"
+                    ], 
+                    [
+                        "node503827"
+                    ], 
+                    [
+                        "node503832"
+                    ]
+                ]
+            }, 
+            "preserve": false, 
+            "refersTo": {
+                "inMeta": false, 
+                "top": "trees", 
+                "treeID": "tree1945", 
+                "treesID": "trees1003"
+            }, 
+            "severity": "WARNING"
+        }
+    ]
+}
+</pre>
 
