@@ -99,7 +99,7 @@ Codes that we should anticipate seeing regularly during curation
 | UNVALIDATED_ANNOTATION | {key: string, value: string} | a object in the `meta` list was an unrecognized key. Not surprising (will be suppressed). | 
 | CONFLICTING_PROPERTY_VALUES | list of key-value pairs that conflict | Flags with conflicting meanings, for example the "delete me" and the "choose me" tags |
 | NO_TREES | {} | file contains no trees that are not flagged for deletion | 
-| MULTIPLE_NONMOPHYLETIC_TIPS_MAPPED_TO_OTT_ID | list of lists of IDs. each sublist is a set of nodes that are monophyletic on the tree and for which all the tips have the same OTT ID | This code is more serious than  MULTIPLE_TIPS_MAPPED_TO_OTT_ID because it indicates cases in which different arbitrary prunings could lead to different phylogenetic statements | 
+| NON_MONOPHYLETIC_TIPS_MAPPED_TO_OTT_ID | list of lists of IDs. each sublist is a set of nodes that are monophyletic on the tree and for which all the tips have the same OTT ID | This code is more serious than  MULTIPLE_TIPS_MAPPED_TO_OTT_ID because it indicates cases in which different arbitrary prunings could lead to different phylogenetic statements | 
 
 
 Codes that can be emitted when we support POSTing of NexSON. These 
@@ -218,7 +218,7 @@ Taken from study 1003:
                 "TIP_WITHOUT_OTU", 
                 "TIP_WITHOUT_OTT_ID", 
                 "MULTIPLE_TIPS_MAPPED_TO_OTT_ID", 
-                "MULTIPLE_NONMOPHYLETIC_TIPS_MAPPED_TO_OTT_ID", 
+                "NON_MONOPHYLETIC_TIPS_MAPPED_TO_OTT_ID", 
                 "INVALID_PROPERTY_VALUE", 
                 "PROPERTY_VALUE_NOT_USEFUL", 
                 "UNRECOGNIZED_PROPERTY_VALUE", 
@@ -238,7 +238,7 @@ Taken from study 1003:
     "isValid": false, 
     "messages": [
         {
-            "code": "MULTIPLE_NONMOPHYLETIC_TIPS_MAPPED_TO_OTT_ID", 
+            "code": "NON_MONOPHYLETIC_TIPS_MAPPED_TO_OTT_ID", 
             "comment": "Multiple nodes that do not form the tips of a clade are mapped to the OTT ID \"210453\". The clades are \"node503822\" +++ \"node503824\" +++ \"node503827\" +++ \"node503832\" in \"tree(id=tree1945)\"\n", 
             "data": {
                 "nodes": [
