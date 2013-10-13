@@ -97,6 +97,9 @@ Codes that we should anticipate seeing regularly during curation
 | MULTIPLE_TREES | {} | trees element is `refersTo` and it has multiple trees with no indication of which one treemachine should prefer to use |
 | UNRECOGIZED_TAG | string | value of an `ot:tag` meta is not understood. This is not unexpected at all (and this sort of message will probably be suppressed), but the validator does emit it currently so we can see what tags are being used. |
 | UNVALIDATED_ANNOTATION | {key: string, value: string} | a object in the `meta` list was an unrecognized key. Not surprising (will be suppressed). | 
+| CONFLICTING_PROPERTY_VALUES | list of key-value pairs that conflict | Flags with conflicting meanings, for example the "delete me" and the "choose me" tags |
+| NO_TREES | {} | file contains no trees that are not flagged for deletion | 
+| MULTIPLE_NONMOPHYLETIC_TIPS_MAPPED_TO_OTT_ID | list of lists of IDs. each sublist is a set of nodes that are monophyletic on the tree and for which all the tips have the same OTT ID | This code is more serious than  MULTIPLE_TIPS_MAPPED_TO_OTT_ID because it indicates cases in which different arbitrary prunings could lead to different phylogenetic statements | 
 
 
 Codes that can be emitted when we support POSTing of NexSON. These 
