@@ -34,7 +34,7 @@ This will require that app to hold onto tree, node, edge and otu IDs until it ha
 | dateModified | String in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) | (optional) date that the annotation was last modified |
 | id | string | unique among the set of IDs used in this file (not necessarily globally unique) |
 | messages | list of Message objects | see below |
-| isValid | boolean | default True. False indicates that the author is a validating service (rather than just a commenting tool), and the service views the study as invalid in some serious way. The details should be in the messages. |
+| **annotatedElementPassesValidation** (was: "isValid") | boolean | default True. False indicates that the author is a validating service (rather than just a commenting tool), and the service views the **element** (was: "study") as invalid in some serious way. The details should be in the messages. |
 
 #### Proposal 3: syntax of the contents of an author object
 
