@@ -27,7 +27,7 @@ This will require that app to hold onto tree, node, edge and otu IDs until it ha
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
 | @property | "ot:annotation" | |
-| $ | string | human-readable name of the type of annotation (e.g. "NexSON validation" or "treemachine import check") |
+| $ | string | human-readable **description** of the type of annotation (e.g. "NexSON validation" or "treemachine import check") |
 | @xsi:type | "nex:ResourceMeta" | |
 | author | object | Description of the person or tool that created the annotation see below |
 | dateCreated | String in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) | date that the annotation was created |
