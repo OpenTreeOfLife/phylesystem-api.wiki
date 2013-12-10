@@ -64,7 +64,7 @@ There is probably some standard way of describing a software tool that we should
 | ------ | -------------- | ----------- |
 | severity | "WARNING" "ERROR" or "INFO" | like logger message levels |
 | code | string | one of the Message Codes (see below) |
-| name for message type (see next table) | string | human-interpretable message (ie. no NexSON IDs).  Optional if the Error Code indicates that a front end should be able generate a message from the code (see below). |
+| **textDescription** (was: name for message type (see next table)) | string | human-interpretable message (ie. no NexSON IDs).  Optional if the Error Code indicates that a front end should be able generate a message from the code (see below). |
 | dataAnnotation | string | Optional. More precise message for machine consumption |
 | data | string or object | fields depend on the Message Code (see below) |
 | refersTo | ? | path to the object that the message refers to  (see path syntax below ) |
