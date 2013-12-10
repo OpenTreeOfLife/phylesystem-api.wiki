@@ -65,7 +65,7 @@ There is probably some standard way of describing a software tool that we should
 | severity | **string** | one of the defined Severity values (like logger message levels; see below) |
 | code | string | one of the Message Codes (see below) |
 | **humanReadableMessageType** | **string** | **one of the Message Types (see below). Optional if the Message Code indicates that a front end should be able generate a message from the code (see below).** |
-| **humanReadableDescription** (was: name for message type (see next table)) | string | human-interpretable message (ie. no NexSON IDs).  Optional if the Message Code indicates that a front end should be able generate a message from the code (see below). |
+| **humanReadableMessage** (was: name for message type (see next table)) | string | human-interpretable message (ie. no NexSON IDs).  Optional if the Message Code indicates that a front end should be able generate a message from the code (see below). |
 | dataAnnotation | string | Optional. More precise message for machine consumption |
 | data | string or object **(???)** | fields depend on the Message Code (see below) **HOW?** |
 | refersTo | ? | path to the object that the message refers to  (see path syntax below ) |
