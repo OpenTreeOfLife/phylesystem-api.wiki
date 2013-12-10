@@ -46,12 +46,12 @@ There is probably some standard way of describing a software tool that we should
 | url | string | URL of service or page that describes the tool |
 | description | string | human-readable description of the tool |
 | version | string | version number string of the authoring tool |
-| invocation | object | object that contains the relevant info need to rerun (see below for description of invocation object)
-|
+| invocation | object | object that contains the relevant info need to rerun (see below for description of invocation object) |
 
 #### Proposal 3A: syntax of the contents of an invocation object (extracted from previous table)
 
 | tag | legal value(s) | explanation |
+| ------ | -------------- | ----------- |
 | commandLine | list of strings | (optional) args |
 | env | object **(what type of object?)** | relevant key to string value pairs **(I am not sure what this means... Clarification?)** |
 | method | string | GET, PUT... for web services |
