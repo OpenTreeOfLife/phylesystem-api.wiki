@@ -48,9 +48,9 @@ There is probably some standard way of describing a software tool that we should
 | version | string | version number string of the authoring tool |
 | invocation | object | object that contains the relevant info need to rerun. Fields described in the next rows |
 | invocation.commandLine | list of strings | (optional) args |
-| invocation.env | object | **what type of object?** relevant key to string value pairs |
+| invocation.env | object **what type of object?** | relevant key to string value pairs |
 | invocation.method | string | GET, PUT... for web services |
-| invocation.params | object | **what type of object?** parameters required in for the web-services call |
+| invocation.params | object **what type of object?** | parameters required in for the web-services call |
 | checksPerformed | list of strings | list of Message Codes (see below) that the service claims to check for | 
 
 #### Proposal 4: syntax of a Message object
