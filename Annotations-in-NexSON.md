@@ -62,18 +62,30 @@ There is probably some standard way of describing a software tool that we should
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
-| severity | "WARNING" "ERROR" or "INFO" | like logger message levels |
+| severity | **string** | one of the defined Severity values (like logger message levels; see below) |
 | code | string | one of the Message Codes (see below) |
-| **description** (was: name for message type (see next table)) | string | human-interpretable message (ie. no NexSON IDs).  Optional if the Error Code indicates that a front end should be able generate a message from the code (see below). |
+| **messageType** | **string** | **one of the Message Types (see below). Optional if the Message Code indicates that a front end should be able generate a message from the code (see below).** |
+| **description** (was: name for message type (see next table)) | string | human-interpretable message (ie. no NexSON IDs).  Optional if the Message Code indicates that a front end should be able generate a message from the code (see below). |
 | dataAnnotation | string | Optional. More precise message for machine consumption |
 | data | string or object **(???)** | fields depend on the Message Code (see below) **HOW?** |
 | refersTo | ? | path to the object that the message refers to  (see path syntax below ) |
 | preserve | boolean | False by default. True serves as a flag to future invocations of the same tool indicating that the message should be retained (MTH: I can't remember the use case for this, but it was in my notes, so I included it here) | 
 
-The human-readable message will (borrowing terms from the Open Annotation and Annotation Ontology projects) be associated with one of the following tag names:
+#### Proposal 4B: Severity levels for Message objects (expanded from previous table)
 
 | tag | explanation |
 | --- | ----------- |
+| ERROR | an error. generally designates a fail condition |
+| WARNING | a warning. designates a condition that is not encouraged but is not generally a fail condition |
+| INFO| neither a warning nor an error |
+
+#### Proposal 4B: syntax of a Message object
+
+The following message types (borrowed from the Open Annotation and Annotation Ontology projects)  are used to define different cases for the human-readable message (if there is one):
+
+| tag | explanation |
+| --- | ----------- |
+| **NONE** (new) | there is no human-readable message |
 | **NOTE** (was: note) | a general, human-readable note |
 | **COMMENT** (was: comment) | this suggests editorial intent |
 | **REPLY** (was: reply) | points to another annotation (Note, Comment, or Reply) | 
@@ -81,7 +93,7 @@ The human-readable message will (borrowing terms from the Open Annotation and An
 | **QUESTION** (was: question) | specifically asks for reply or clarification |
 | **ERRATUM** (was: erratum) | identifies an error (added by curator to historical stuff? or by a reviewer?) |
 
-#### Proposal 5: list of Message Codes
+#### Proposal 4C: list of Message Codes
 
 This is intended to be an extensible, controlled vocabulary of the
 types of messages, warnings,... that we anticipate seeing. 
