@@ -69,12 +69,12 @@ The human-readable message will (borrowing terms from the Open Annotation and An
 
 | tag | explanation |
 | --- | ----------- |
-| note | a general, human-readable note |
-| comment | this suggests editorial intent |
-| reply | points to another annotation (Note, Comment, or Reply) | 
-| explanatoryNote | by the curator? |
-| question | specifically asks for reply or clarification |
-| erratum | identifies an error (added by curator to historical stuff? or by a reviewer?) |
+| **NOTE** (was: note) | a general, human-readable note |
+| **COMMENT** (was: comment) | this suggests editorial intent |
+| **REPLY** (was: reply) | points to another annotation (Note, Comment, or Reply) | 
+| **EXPLANATORY_NOTE** (was: explanatoryNote) | by the curator? |
+| **QUESTION** (was: question) | specifically asks for reply or clarification |
+| **ERRATUM** (was: erratum) | identifies an error (added by curator to historical stuff? or by a reviewer?) |
 
 #### Proposal 5: list of Message Codes
 
