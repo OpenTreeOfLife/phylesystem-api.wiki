@@ -32,33 +32,56 @@ A `Message` is a simple data structure that refers to a particular target object
 If we put warnings/queries/errors in the `meta` that is inside the top-level `nexml` object, then the curator application could grab the annotations, and quickly ascertain which parts of the study have problems. 
 This will require that app to hold onto tree, node, edge and otu IDs until it has the data to instantiate objects of those types. But that does not seem too onerous.
 
-#### Proposal 2: syntax of the contents of an ot:annotation `meta` object
+#### Proposal 1a: syntax of the contents of top-level `meta` objects (ot:annotations, ot:agents, ot:messages)
+
+All Annotations and Agents, and study-level Messages, will be collected in a few top-level `meta` elements. In accordance with Badgerfish conventions (for XML compatibility), each will contain a single property with an array of objects inside.
+
+Annotations collection:
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
-| @property | "ot:annotation" | |
-| $ | string | human-readable **description** of the type of annotation (e.g. "NexSON validation" or "treemachine import check") |
+| @property | "ot:annotations" | |
 | @xsi:type | "nex:ResourceMeta" | |
-| author | object | Description of the person or tool that created the annotation see below |
-| dateCreated | String in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) | date that the annotation was created |
-| dateModified | String in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) | (optional) date that the annotation was last modified |
-| id | string | unique among the set of IDs used in this file (not necessarily globally unique) |
-| messages | list of Message objects | see below |
-| **annotatedElementPassesValidation** (was: "isValid") | boolean | default True. False indicates that the author is a validating service (rather than just a commenting tool), and the service views the **nexson element to which this annotation is attached** (was: "study") as invalid in some serious way. The details should be in the messages. |
+| annotation | list of `annotation` elements | See details below |
 
-#### Proposal 3: syntax of the contents of an author object
-
-There is probably some standard way of describing a software tool that we should be using here. If we don't find one, here is the basic info we want:
+Agents collection:
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
-| name | string | Name of software that produced the annotation |
-| url | string | URL of service or page that describes the tool |
-| description | string | human-readable description of the tool |
-| version | string | version number string of the authoring tool |
+| @property | "ot:agents" | |
+| @xsi:type | "nex:ResourceMeta" | |
+| agent | list of `agent` elements | See details below |
+
+Messages collection:
+
+| tag | legal value(s) | explanation |
+| ------ | -------------- | ----------- |
+| @property | "ot:messages" | |
+| @xsi:type | "nex:ResourceMeta" | |
+| message | list of `message` elements | NOTE that this includes study-level messages only. Others may be located in the `meta` tags of a related object within the study. See details below. |
+
+#### Proposal 2: syntax of the contents of an `annotation` object:
+
+| tag | legal value(s) | explanation |
+| ------ | -------------- | ----------- |
+| id | string | unique among the set of IDs used in this file (not necessarily globally unique) |
+| $ | string | human-readable **description** of the type of annotation (e.g. "NexSON validation" or "treemachine import check") |
+| author | string | id of the `agent` (person or tool) that created the annotation; see below |
+| dateCreated | String in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) | date that the annotation was created |
+| **annotatedElementPassesValidation** (was: "isValid") | boolean | default True. False indicates that the author is a validating service (rather than just a commenting tool), and the service views the **nexson element to which this annotation is attached** (was: "study") as invalid in some serious way. The details should be in the messages. |
 | invocation | object | object that contains the relevant info need to rerun (see below for description of invocation object) - only applicable to machine-generated annotations |
 
-#### Proposal 3A: syntax of the contents of an invocation object (extracted from previous table)
+#### Proposal 3: syntax of the contents of an `agent` object
+
+An Agent can be a human author or a program. (Is there a standard way of describing a software tool that we should be using here?) Here is the basic info we want:
+
+| tag | legal value(s) | explanation |
+| ------ | -------------- | ----------- |
+| id | string | unique among the set of IDs used in this file (not necessarily globally unique) |
+| name | string | Name of software that produced the annotation, or authorized user (GitHub username or email) |
+| url | string | URL of service or page that describes the tool (none for a human) |
+| description | string | human-readable description of the tool, or full name for a human |
+| version | string | version number string of the authoring tool (blank for a human) |
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
@@ -68,10 +91,11 @@ There is probably some standard way of describing a software tool that we should
 | params | object **(what type of object?)** | parameters required in for the web-services call |
 | checksPerformed | list of strings | list of Message Codes (see below) that the service claims to have checked for | 
 
-#### Proposal 4: syntax of a Message object
+#### Proposal 4: syntax of a `message` object
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
+| id | string | unique among the set of IDs used in this file (not necessarily globally unique) |
 | severity | **string** | one of the defined Severity values (like logger message levels; see below) |
 | code | string | one of the Message Codes (see below) |
 | **humanReadableMessageType** | **string** | **one of the Message Types (see below). Optional if the Message Code indicates that a front end should be able generate a message from the code (see below).** |
