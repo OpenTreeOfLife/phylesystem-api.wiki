@@ -70,6 +70,7 @@ Messages collection:
 | dateCreated | String in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) | date that the annotation was created |
 | **annotatedElementPassesValidation** (was: "isValid") | boolean | default True. False indicates that the author is a validating service (rather than just a commenting tool), and the service views the **nexson element to which this annotation is attached** (was: "study") as invalid in some serious way. The details should be in the messages. |
 | invocation | object | object that contains the relevant info need to rerun (see below for description of invocation object) - only applicable to machine-generated annotations |
+| other | object | object (key to string, number, or boolean) for additional information |
 
 #### Proposal 2a: syntax of an `invocation` object (sub-object of `annotation`)
 
@@ -92,6 +93,7 @@ An Agent can be a human author or a program. (Is there a standard way of describ
 | url | string | URL of service or page that describes the tool (blank for a human) |
 | description | string | human-readable description of the tool, or full name for a human |
 | version | string | version number string of the authoring tool (blank for a human) |
+| other | object | object (key to string, number, or boolean) for additional information |
 
 #### Proposal 4: syntax of a `message` object
 
@@ -106,6 +108,7 @@ An Agent can be a human author or a program. (Is there a standard way of describ
 | data | string or object **(???)** | fields depend on the Message Code (see below) **HOW?** |
 | refersTo | ? | path to the object that the message refers to  (see path syntax below ) |
 | preserve | boolean | False by default. True serves as a flag to future invocations of the same tool indicating that the message should be retained (MTH: I can't remember the use case for this, but it was in my notes, so I included it here) | 
+| other | object | object (key to string, number, or boolean) for additional information |
 
 #### Proposal 4B: Severity levels for Message objects (expanded from previous table)
 
