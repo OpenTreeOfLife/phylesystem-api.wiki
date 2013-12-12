@@ -61,15 +61,9 @@ Messages collection:
 | message | list of `message` elements | NOTE that this includes study-level messages only. Others may be located in the `meta` tags of a related object within the study. See details below. |
 
 
-#### Proposal 1b: syntax of a localized message in `meta` object (ot:message)
+#### Proposal 1b: syntax of a localized message collection
 
-An annotation `message` closely related to a Nexson element (tree, node, etc) should be stored within that element, in a `meta` element:
-
-| tag | legal value(s) | explanation |
-| ------ | -------------- | ----------- |
-| @property | "ot:message" | |
-| @xsi:type | "nex:ResourceMeta" | |
-| message | a single `message` sub-object | See details below. |
+An annotation `message` closely related to a Nexson element (tree, node, etc) should be stored within that element, in a `meta` element. This should use the same format as defined for the central Messages collection above. Note that many unrelated messages (from different annotations) can be gathered in this `meta` element.
 
 
 #### Proposal 2: syntax of the contents of an `annotation` object:
