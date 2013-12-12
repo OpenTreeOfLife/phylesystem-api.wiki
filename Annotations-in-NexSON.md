@@ -11,6 +11,8 @@ Some annotations could also be "extra" contributions to the study data, that nee
 The [Annotations thread](https://groups.google.com/forum/?fromgroups&hl=en#!topic/opentreeoflife-software/2M-ooDmu-Jw) on the opentreeoflife-software@googlegroups.com is the source of much of the content discussed here. In response to [a query by JAR to the nexml-discuss list](http://sourceforge.net/mailarchive/message.php?msg_id=31344501), Hilmar Lapp pointed us to [some phenoscape files](https://raw.github.com/phenoscape/phenoscape-data/master/Curation%20Files/completed-phenex-files/Baldwin_Johnson_1996.xml) that show examples of embedding other schemas of XML inside. 
 So it seems that we can be relatively unconstrained with what we put inside a `meta` tag.
 
+Where approprpiate, we've incorporated concepts from related projects, including [Open Annotation](http://www.openannotation.org/spec/core/), [Annotation Ontology](https://code.google.com/p/annotation-ontology/wiki/Homepage), and the [W3C PROV Ontology](http://www.w3.org/TR/prov-o/).
+
 ### Proposed syntax
 
 #### Proposal 1: put an ot:annotation object in the top-level `meta` element.
