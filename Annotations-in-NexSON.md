@@ -21,7 +21,7 @@ NeXML (and therefore NexSON) allow for `meta` tags to be placed at the top level
 Currently, the OTOL study API (see the [Design page](https://github.com/OpenTreeOfLife/api.opentreeoflife.org/blob/master/DESIGN.md)) deals with GET and POST of the entire NexSON blob.
 However, we have some big studies, so we'll have to switch pretty quickly to loading part of the study info and then fetching more info as needed. Nonetheless, we will use three top-level `meta` elements to hold collections of `annotation`, `agent`, and `message` elements. The `message` elements here are those related to the study itself, or to other annotations; other messages will be placed within related NeXML elements as `meta` tags.
 
-This three-part breakdown corresponds to the [PROV data model](http://www.w3.org/TR/2013/NOTE-prov-primer-20130430/#intuitive-overview-of-prov), with its `Activity`, `Agent`, and `Entity` types (we call them `Annotation`, `Agent`, and `Message` respetively). In a nutshell, here's the role of each:
+This three-part breakdown corresponds to the [PROV data model](http://www.w3.org/TR/2013/REC-prov-o-20130430/#starting-points-figure), with its `Activity`, `Agent`, and `Entity` types (we call them `Annotation`, `Agent`, and `Message` respetively). In a nutshell, here's the role of each:
 
 An `Annotation` is a one-time event, during which an Agent generates one or more Messages related to a study or element(s) within it.
 
@@ -70,6 +70,7 @@ Messages collection:
 | dateCreated | String in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) | date that the annotation was created |
 | **annotatedElementPassesValidation** (was: "isValid") | boolean | default True. False indicates that the author is a validating service (rather than just a commenting tool), and the service views the **nexson element to which this annotation is attached** (was: "study") as invalid in some serious way. The details should be in the messages. |
 | invocation | object | object that contains the relevant info need to rerun (see below for description of invocation object) - only applicable to machine-generated annotations |
+| preserve | boolean | False by default. True serves as a flag to future invocations of the same tool (software Agent), indicating that the message should be retained. (MTH: I can't remember the use case for this, but it was in my notes, so I included it here) | 
 | other | object | object (key to string, number, or boolean) for additional information |
 
 #### Proposal 2a: syntax of an `invocation` object (sub-object of `annotation`)
@@ -95,6 +96,8 @@ An Agent can be a human author or a program. (Is there a standard way of describ
 | version | string | version number string of the authoring tool (blank for a human) |
 | other | object | object (key to string, number, or boolean) for additional information |
 
+TODO: Is there a way to capture "on-behalf-of" relationships, esp. between software Agents and humans?
+
 #### Proposal 4: syntax of a `message` object
 
 | tag | legal value(s) | explanation |
@@ -107,7 +110,6 @@ An Agent can be a human author or a program. (Is there a standard way of describ
 | dataAnnotation | string | Optional. More precise message for machine consumption |
 | data | string or object **(???)** | fields depend on the Message Code (see below) **HOW?** |
 | refersTo | ? | path to the object that the message refers to  (see path syntax below ) |
-| preserve | boolean | False by default. True serves as a flag to future invocations of the same tool indicating that the message should be retained (MTH: I can't remember the use case for this, but it was in my notes, so I included it here) | 
 | other | object | object (key to string, number, or boolean) for additional information |
 
 #### Proposal 4B: Severity levels for Message objects (expanded from previous table)
