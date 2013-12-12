@@ -21,6 +21,14 @@ NeXML (and therefore NexSON) allow for `meta` tags to be placed at the top level
 Currently, the OTOL study API (see the [Design page](https://github.com/OpenTreeOfLife/api.opentreeoflife.org/blob/master/DESIGN.md)) deals with GET and POST of the entire NexSON blob.
 However, we have some big studies, so we'll have to switch pretty quickly to loading part of the study info and then fetching more info as needed. Nonetheless, we will use three top-level `meta` elements to hold collections of `annotation`, `agent`, and `message` elements. The `message` elements here are those related to the study itself, or to other annotations; other messages will be placed within related NeXML elements as `meta` tags.
 
+This three-part breakdown corresponds to the [PROV data model](http://www.w3.org/TR/2013/NOTE-prov-primer-20130430/#intuitive-overview-of-prov), with its `Activity`, `Agent`, and `Entity` types (we call them `Annotation`, `Agent`, and `Message` respetively). In a nutshell, here's the role of each:
+
+An `Annotation` is a one-time event, during which an Agent generates one or more Messages related to a study or element(s) within it.
+
+An `Agent` is a person or program that creates Annotations, possibly acting on behalf of another Agent.
+
+A `Message` is a simple data structure that refers to a particular target object, e.g., a study, tree, node, edge, a property of any of these, even another annotation. Each Annotation should generate one or more Messages.
+ 
 If we put warnings/queries/errors in the `meta` that is inside the top-level `nexml` object, then the curator application could grab the annotations, and quickly ascertain which parts of the study have problems. 
 This will require that app to hold onto tree, node, edge and otu IDs until it has the data to instantiate objects of those types. But that does not seem too onerous.
 
