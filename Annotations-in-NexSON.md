@@ -71,17 +71,7 @@ Messages collection:
 | **annotatedElementPassesValidation** (was: "isValid") | boolean | default True. False indicates that the author is a validating service (rather than just a commenting tool), and the service views the **nexson element to which this annotation is attached** (was: "study") as invalid in some serious way. The details should be in the messages. |
 | invocation | object | object that contains the relevant info need to rerun (see below for description of invocation object) - only applicable to machine-generated annotations |
 
-#### Proposal 3: syntax of the contents of an `agent` object
-
-An Agent can be a human author or a program. (Is there a standard way of describing a software tool that we should be using here?) Here is the basic info we want:
-
-| tag | legal value(s) | explanation |
-| ------ | -------------- | ----------- |
-| id | string | unique among the set of IDs used in this file (not necessarily globally unique) |
-| name | string | Name of software that produced the annotation, or authorized user (GitHub username or email) |
-| url | string | URL of service or page that describes the tool (none for a human) |
-| description | string | human-readable description of the tool, or full name for a human |
-| version | string | version number string of the authoring tool (blank for a human) |
+#### Proposal 2a: syntax of an `invocation` object (sub-object of `annotation`)
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
@@ -90,6 +80,18 @@ An Agent can be a human author or a program. (Is there a standard way of describ
 | method | string | GET, PUT... for web services |
 | params | object **(what type of object?)** | parameters required in for the web-services call |
 | checksPerformed | list of strings | list of Message Codes (see below) that the service claims to have checked for | 
+
+#### Proposal 3: syntax of the contents of an `agent` object
+
+An Agent can be a human author or a program. (Is there a standard way of describing a software tool that we should be using here?) Here is the basic info we want:
+
+| tag | legal value(s) | explanation |
+| ------ | -------------- | ----------- |
+| id | string | unique among the set of IDs used in this file (not necessarily globally unique) |
+| name | string | Name of software that produced the annotation, or authorized user (GitHub username or email) |
+| url | string | URL of service or page that describes the tool (blank for a human) |
+| description | string | human-readable description of the tool, or full name for a human |
+| version | string | version number string of the authoring tool (blank for a human) |
 
 #### Proposal 4: syntax of a `message` object
 
