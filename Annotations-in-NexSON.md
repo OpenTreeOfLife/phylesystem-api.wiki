@@ -15,11 +15,11 @@ As a means to store additional metadata, the NexML schema defines a `meta` tag, 
     "tree": {
         "meta": [
             {
-                "$": "meta content 1, this is the inner text of the xml meta element",
-                "@property": "the meta element property type"
+                "@property": "the meta element property type",
+                "childElement": { "$": "inner text of this child element" },
+                "aDifferentChild": { "$": "foo" }
             },
             {
-                "$":"nexml meta element 2 inner text",
                 "@property": "a different property type",
                 "arrayValue": [
                     {"$": "inner text of an 'arrayValue' child of this meta element" },
