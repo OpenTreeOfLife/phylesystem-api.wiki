@@ -48,37 +48,41 @@ Extensions to this model, or other models, may be required for other purposes ou
 
 Much of the content documented here was originally discussed in the [Annotations thread](https://groups.google.com/forum/?fromgroups&hl=en#!topic/opentreeoflife-software/2M-ooDmu-Jw) on the opentreeoflife-software@googlegroups.com. Where appropriate, attempts have been made to incorporate concepts from related projects addressing the formalization of annotation data, including [Open Annotation](http://www.openannotation.org/spec/core/), [Annotation Ontology](https://code.google.com/p/annotation-ontology/wiki/Homepage), and the [W3C PROV Ontology](http://www.w3.org/TR/prov-o/).
 
-### Example use-cases for NexSON annotations
-
 [editorial note: stopping here for the moment]
 
-Presumably the [curator app](http://dev.opentreeoflife.org/curator) (see the "curator" subdir of [the opentree repo](https://github.com/OpenTreeOfLife/opentree) ) will try to render a subset of this information to curators. Specifically the annotations could be warnings, error messages, and queries to the curators. 
+### 1. Proposed syntax
 
-Some annotations could also be "extra" contributions to the study data, that need not be shown to curators. These could still be useful for users of the git repo of the studies (currently this is [the treenexus repo](https://github.com/OpenTreeOfLife/treenexus), but that name will probably change soon).
+#### 1.1 Primary annotation objects
 
+Three primary annotation object classes are proposed: `annotationEvent`, `agent`, and `message`. This three-part breakdown corresponds to the [PROV data model](http://www.w3.org/TR/2013/REC-prov-o-20130430/#starting-points-figure), with its `Activity`, `Agent`, and `Entity` types corresponding to NexSON `annotationEvent`, `agent`, and `message` objects respectively. The roles of these object types are defined as follows:
 
+An `annotationEvent` is a one-time event, during which an agent generates one or more messages related to a study or element(s) within it. Each `annotationEvent` should generate one or more `message` objects.
 
-### Proposed syntax
+An `agent` is a person or program that creates annotations, possibly acting on behalf of another agent.
 
-#### Proposal 1: put collections of annotation objects in the top-level `meta` element (directly attached to the root `nexml` element).
+A `message` is a simple data structure provides information about a particular target object. `message` objects should only be assigned to the following first-class NexSON object types:
 
+##### 1.1A: List of annotatable elements
 
-Because it is derived from NeXML, NexSON defines a JSON Object called `meta` (represented in NexML as a series of sibling `meta` tags), which may be attached to any first-class NexSON object as defined by the NexML spec.  These meta objects may contain arbitrarily complex data structures intended to provide additional information about the first-class element to which the apply.
+1. study (the `nexml` element)
+3. `tree`
+4. `node`
+5. `edge`
+6. `otu`
 
+#### 1.2 Storage conventions
 
+##### 1.2.1 Containers
 
-Nonetheless, we will use three top-level `meta` elements to hold collections of `annotation`, `agent`, and `message` elements. The `message` elements here are those related to the study itself, or to other annotations; other messages will be placed within related NeXML elements as `meta` tags.
+Annotation information may conceivably be stored anywhere (e.g. within single-file NexSON documents, or externally accessible via URL). For convenience and simplicity, at this time we propose storing annotations within NexSON documents themselves. Three top-level NexSON `meta` element containers are proposed to store collections of primary annotation objects. These container elements are in fact NexSON `meta` elements, whose `@property` value may be equal to `annotationEvents`, `agents`, or `messages`. Corresponding annotation elements of each respective type should be stored in the appropriate `meta` container.
 
-Currently, the OTOL study API (see the [Design page](https://github.com/OpenTreeOfLife/api.opentreeoflife.org/blob/master/DESIGN.md)) deals with GET and POST of the entire NexSON blob. However, we have some big studies, so we'll have to switch pretty quickly to loading part of the study info and then fetching more info as needed. 
+Exactly one `annotations` and one `agents` container should exist for a given study, as children of the `nexml` object itself. These containers should contain all of the `annotation` and `agent` objects associated with `message` objects applied to elements within the study.
 
+The `message` objects themselves should be stored in `messages` containers that are attached to the least inclusive element to which the information in the `message` applies. Thus, one `messages` container may exist as a child of each annotated object (see 1.1A for a list of annotatable object types) in the study. Where to store the messages may be a rather arbitrary choice in many cases, but placements facilitating ease of interpretation and semantic consistency are encouraged.
 
-This three-part breakdown corresponds to the [PROV data model](http://www.w3.org/TR/2013/REC-prov-o-20130430/#starting-points-figure), with its `Activity`, `Agent`, and `Entity` types (we call them `Annotation`, `Agent`, and `Message` respetively). In a nutshell, here's the role of each:
+Thus, the `messages` element attached to top-level `nexml` element should contain `message` objects that describe information about the study itself, or about one of its associated `annotation` or `agent` objects; `messages` containers attached to a `tree` element should contain `message` objects specific to that tree, but `message` objects specific to a single node within that tree should be stored in a `messages` container attached to the node itself; etc.
 
-An `Annotation` is a one-time event, during which an Agent generates one or more Messages related to a study or element(s) within it.
-
-An `Agent` is a person or program that creates Annotations, possibly acting on behalf of another Agent.
-
-A `Message` is a simple data structure that refers to a particular target object, e.g., a study, tree, node, edge, a property of any of these, even another annotation. Each Annotation should generate one or more Messages.
+-----
  
 If we put warnings/queries/errors in the `meta` that is inside the top-level `nexml` object, then the curator application could grab the annotations, and quickly ascertain which parts of the study have problems. 
 This will require that app to hold onto tree, node, edge and otu IDs until it has the data to instantiate objects of those types. But that does not seem too onerous.
@@ -314,7 +318,15 @@ function resolve(nexml, path) {
 }
 </pre>
 
-<h3>An example annotation</h3>
+### Examples
+
+#### Use cases
+
+Presumably the [curator app](http://dev.opentreeoflife.org/curator) (see the "curator" subdir of [the opentree repo](https://github.com/OpenTreeOfLife/opentree) ) will try to render a subset of this information to curators. Specifically the annotations could be warnings, error messages, and queries to the curators. 
+
+Some annotations could also be "extra" contributions to the study data, that need not be shown to curators. These could still be useful for users of the git repo of the studies (currently this is [the treenexus repo](https://github.com/OpenTreeOfLife/treenexus), but that name will probably change soon).
+
+#### An example annotation
 Taken from study 1003:
 <pre>
 
