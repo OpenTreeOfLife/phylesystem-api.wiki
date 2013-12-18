@@ -160,7 +160,8 @@ An Agent can be a human author or a program. (Is there a standard way of describ
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
 | id | string | unique among the set of IDs used in this file (not necessarily globally unique) |
-| parentAnnotationId | string | the id of the `annotationEvent` object with which this message is associated |
+| wasGeneratedById | string | the id of the `annotationEvent` object with which this message is associated |
+| wasAttributedToId | string | **optional** the id of an `agent` object that this message is attributed to, which may be different from the `agent` associated with the generating `annotationEvent`. For example, "wasAttributedToId" could identify a human `agent` operating a software `agent` with which the `annotationEvent` itself may be associated. |
 | severity | string | one of the defined Severity values (like logger message levels; see below) |
 | code | string | one of the Message Codes (see below) |
 | humanMessageType | string | one of the Message Types (see below). Optional if the Message Code indicates that a front end should be able generate a message from the code (see below). |
@@ -213,56 +214,17 @@ The following message types (borrowed from the Open Annotation and Annotation On
 | QUESTION | specifically asks for reply or clarification |
 | ERRATUM | identifies an error (added by curator to historical stuff? or by a reviewer?) |
 
-### 6 List of Message Codes
+### 7 Referring to other objects from within `message` objects
 
-This is intended to be an extensible, controlled vocabulary of the types of messages that we anticipate seeing/generating. Preferably, many of the codes, along with the `data` blob in the message will be rich enough to create a meaningful user interface for the message (without simply forcing the UI to simply display the `messageForUser` and hope that user will know how to react to the message).
+Because message objects may relate to more than a single NexSON element, 
 
-#### 6.1 Codes that we should anticipate seeing regularly during curation
+Here we define a lightweight, NexSON-specific method of describing the paths
 
-| code name | `data` contents | explanation |
-| --------- | --------------- | ----------- |
-| REFERENCED_ID_NOT_FOUND | {key: string, value: string} | The NexSON attribute with the name key refers to an ID, but the ID is not in the NexSON. We have about 3000 cases of this with @otu in nodes or @source in edge objects not matching. |
-| TIP_WITHOUT_OTU | {} | `refersTo` object is a node that is a tip on the tree, but is not mapped to any OTU object. This is an NexSON error, not failure to map to OTT. We have about 3000 cases | 
-| UNRECOGNIZED_PROPERTY_VALUE | {key: string, value: string} | the `meta` array associated key value pair in which the key is recognized, but the value is not valid. We have about 51 cases of this in which key is "ot:branchLengthMode" and value is "ot:years" (which is deprecated, I think). | 
-| MISSING_OPTIONAL_KEY | string | the attribute is not found. Used to report lack of "ot:dataDeposit", "ot:focalClade", "ot:inGroupClade", "ot:ottolid", and "ot:studyPublication" fields. So we have about 32 thousand of these |
-| NO_ROOT_NODE | {} | tree that is `refersTo` has no node flagged as the root. We have 12 cases |
-| TIP_WITHOUT_OTT_ID | {} | `refersTo` is a node with and otu, but the otu has no OTT ID. (about 31 thousand cases) |
-| MULTIPLE_TIPS_MAPPED_TO_OTT_ID | {nodes:[list of IDs]} | `refersTo` is a tree the nodes listed are tips in the tree that map to the same OTT ID (about 31 thousand nodes) |
-| MULTIPLE_TREES | {} | trees element is `refersTo` and it has multiple trees with no indication of which one treemachine should prefer to use |
-| UNRECOGIZED_TAG | string | value of an `ot:tag` meta is not understood. This is not unexpected at all (and this sort of message will probably be suppressed), but the validator does emit it currently so we can see what tags are being used. |
-| UNVALIDATED_ANNOTATION | {key: string, value: string} | a object in the `meta` list was an unrecognized key. Not surprising (will be suppressed). | 
-| CONFLICTING_PROPERTY_VALUES | list of key-value pairs that conflict | Flags with conflicting meanings, for example the "delete me" and the "choose me" tags |
-| NO_TREES | {} | file contains no trees that are not flagged for deletion | 
-| NON_MONOPHYLETIC_TIPS_MAPPED_TO_OTT_ID | list of lists of IDs. each sublist is a set of nodes that are monophyletic on the tree and for which all the tips have the same OTT ID | This code is more serious than  MULTIPLE_TIPS_MAPPED_TO_OTT_ID because it indicates cases in which different arbitrary prunings could lead to different phylogenetic statements | 
+Avoiding strict use of a JSON version of XPATH will avoid parsing on the string and dealing with funky Ids (which are legal but could make naive parsing hard to implement).
 
-#### 6.2 Codes emitted when POSTing NexSON (when we support it)
-
-These indicate serious problems with the NexSON (and we can probably be unfriendly about them in terms of UI, because they'll probably be encountered by developers):
-
-| code name | `data` contents | explanation |
-| --------- | --------------- | ----------- |
-| MISSING_MANDATORY_KEY | string - key name | `refersTo` object lacks a mandatory attribute. | 
-| UNRECOGNIZED_KEY | string - key name | `refersTo` object has an attribute that is not allowed by the NeXML schema | 
-| MISSING_LIST_EXPECTED | ? | element (e.g. edge) that should be a list, was not | 
-| DUPLICATING_SINGLETON_KEY | string | the attribute specified was encountered more than one time, though it should have been found only once (e.g. a doi) |
-| REPEATED_ID | string | ID found more than once | 
-| MULTIPLE_ROOT_NODES | {} | tree has more than one node marked as root |
-| MULTIPLE_EDGES_FOR_NODES | {} | node has more than one edge to parent | 
-| CYCLE_DETECTED | {node : id string} | tree has a cycle (including the referenced node) |
-| DISCONNECTED_GRAPH_DETECTED | {}  | tree is not connected graph |
-| INCORRECT_ROOT_NODE_LABEL | {} | the node labelled as the root has a parent |
-
-#### 6.3: Codes generated by the opentree web app (curation UI)
-
-| code name | `data` contents | explanation |
-| --------- | --------------- | ----------- |
-| OTU_MAPPING_HINTS | object | Object describing 'searchContext' (string) and required 'substitutions' (sub-objects) |
-| SUPPORTING_FILE_INFO | object | Object describing 'files' (sub-objects) |
-
-### 7 Path object syntax
+#### 7.1 Path syntax
 
 Used in the `refersTo` field to indicate the target of the comment. It seems like we can just expand the parts of an absolute path expression (taking advantage of Ids and the fact that NexSONs are not that "deep").
-Avoiding strict use of a JSON version of XPATH will avoid parsing on the string and dealing with funky Ids (which are legal but could make naive parsing hard to implement).
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
@@ -281,7 +243,7 @@ Avoiding strict use of a JSON version of XPATH will avoid parsing on the string 
 
 The pseudocode  for processing on of these paths would be something like this (assuming that [] looks of a property or contained Id in an object):
 
-<pre>
+```
 function find_prop_in_meta(meta_list, prop) {
   for (element in meta_list) {
     if (element.property == path.property) {
@@ -327,7 +289,53 @@ function resolve(nexml, path) {
     return el
   }
 }
-</pre>
+```
+
+### 7 Lists of OpenTree message codes
+
+This is intended to be an extensible, controlled vocabulary of the types of messages that we anticipate seeing/generating. Preferably, many of the codes, along with the `data` blob in the message will be rich enough to create a meaningful user interface for the message (without simply forcing the UI to simply display the `messageForUser` and hope that user will know how to react to the message).
+
+#### 7.1 Codes that we should anticipate seeing regularly during curation
+
+| code name | `data` contents | explanation |
+| --------- | --------------- | ----------- |
+| REFERENCED_ID_NOT_FOUND | {key: string, value: string} | The NexSON attribute with the name key refers to an ID, but the ID is not in the NexSON. We have about 3000 cases of this with @otu in nodes or @source in edge objects not matching. |
+| TIP_WITHOUT_OTU | {} | `refersTo` object is a node that is a tip on the tree, but is not mapped to any OTU object. This is an NexSON error, not failure to map to OTT. We have about 3000 cases | 
+| UNRECOGNIZED_PROPERTY_VALUE | {key: string, value: string} | the `meta` array associated key value pair in which the key is recognized, but the value is not valid. We have about 51 cases of this in which key is "ot:branchLengthMode" and value is "ot:years" (which is deprecated, I think). | 
+| MISSING_OPTIONAL_KEY | string | the attribute is not found. Used to report lack of "ot:dataDeposit", "ot:focalClade", "ot:inGroupClade", "ot:ottolid", and "ot:studyPublication" fields. So we have about 32 thousand of these |
+| NO_ROOT_NODE | {} | tree that is `refersTo` has no node flagged as the root. We have 12 cases |
+| TIP_WITHOUT_OTT_ID | {} | `refersTo` is a node with and otu, but the otu has no OTT ID. (about 31 thousand cases) |
+| MULTIPLE_TIPS_MAPPED_TO_OTT_ID | {nodes:[list of IDs]} | `refersTo` is a tree the nodes listed are tips in the tree that map to the same OTT ID (about 31 thousand nodes) |
+| MULTIPLE_TREES | {} | trees element is `refersTo` and it has multiple trees with no indication of which one treemachine should prefer to use |
+| UNRECOGIZED_TAG | string | value of an `ot:tag` meta is not understood. This is not unexpected at all (and this sort of message will probably be suppressed), but the validator does emit it currently so we can see what tags are being used. |
+| UNVALIDATED_ANNOTATION | {key: string, value: string} | a object in the `meta` list was an unrecognized key. Not surprising (will be suppressed). | 
+| CONFLICTING_PROPERTY_VALUES | list of key-value pairs that conflict | Flags with conflicting meanings, for example the "delete me" and the "choose me" tags |
+| NO_TREES | {} | file contains no trees that are not flagged for deletion | 
+| NON_MONOPHYLETIC_TIPS_MAPPED_TO_OTT_ID | list of lists of IDs. each sublist is a set of nodes that are monophyletic on the tree and for which all the tips have the same OTT ID | This code is more serious than  MULTIPLE_TIPS_MAPPED_TO_OTT_ID because it indicates cases in which different arbitrary prunings could lead to different phylogenetic statements | 
+
+#### 7.2 Codes emitted when POSTing NexSON (when we support it)
+
+These indicate serious problems with the NexSON (and we can probably be unfriendly about them in terms of UI, because they'll probably be encountered by developers):
+
+| code name | `data` contents | explanation |
+| --------- | --------------- | ----------- |
+| MISSING_MANDATORY_KEY | string - key name | `refersTo` object lacks a mandatory attribute. | 
+| UNRECOGNIZED_KEY | string - key name | `refersTo` object has an attribute that is not allowed by the NeXML schema | 
+| MISSING_LIST_EXPECTED | ? | element (e.g. edge) that should be a list, was not | 
+| DUPLICATING_SINGLETON_KEY | string | the attribute specified was encountered more than one time, though it should have been found only once (e.g. a doi) |
+| REPEATED_ID | string | ID found more than once | 
+| MULTIPLE_ROOT_NODES | {} | tree has more than one node marked as root |
+| MULTIPLE_EDGES_FOR_NODES | {} | node has more than one edge to parent | 
+| CYCLE_DETECTED | {node : id string} | tree has a cycle (including the referenced node) |
+| DISCONNECTED_GRAPH_DETECTED | {}  | tree is not connected graph |
+| INCORRECT_ROOT_NODE_LABEL | {} | the node labelled as the root has a parent |
+
+#### 7.3: Codes generated by the opentree web app (curation UI)
+
+| code name | `data` contents | explanation |
+| --------- | --------------- | ----------- |
+| OTU_MAPPING_HINTS | object | Object describing 'searchContext' (string) and required 'substitutions' (sub-objects) |
+| SUPPORTING_FILE_INFO | object | Object describing 'files' (sub-objects) |
 
 ### 8 Examples
 
