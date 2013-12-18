@@ -2,11 +2,11 @@ The primary NexSON documentation is at [http://opentree.wikispaces.com/NexSON](h
 
 This page is a short-term scratchpad/sandbox for fleshing out the details of how annotations that are added to NexSON files during a process of commenting or validation should be structured.
 
-### Background
+### 1 Background
 
 NexSON is a JSON format derived from NexML using BadgerFish conventions. NexML is intended to be used to encode phylogenetic trees, alignments, and associated information. NexSON implements several of the NexML first-class object types including a top-level study object (the `nexml` object), which may contain a number of other first-class objects of the types: `otus`, `otu`, `trees`, `tree`, `node`, and `edge`. For more information, see the other NexSON pages and the NexML schema.
 
-#### The `meta` element
+#### 1.1 The `meta` element
 
 As a means to store additional metadata, the NexML schema defines a `meta` tag, which may be a child of any first-class NexML object. These `meta` tags may contain arbitrarily complex, discretionary data structures, and are intended to contain metadata annotating the first-class element to which they are attached. In NexSON, sets of `meta` tags are represented as a JSON array, stored under they `meta` key in the first-class object to which the meta tags apply. For example:
 
@@ -34,23 +34,25 @@ As a means to store additional metadata, the NexML schema defines a `meta` tag, 
 
 The content of these meta tags is unconstrained by the NexML schema. For example, phenoscape embeds data structured according to other XML schemas inside meta tags. See some example phenoscape files [here](https://raw.github.com/phenoscape/phenoscape-data/master/Curation%20Files/completed-phenex-files/Baldwin_Johnson_1996.xml).
 
-#### NexSON annotations for the Open Tree of Life Project
+#### 1.2 NexSON annotations for the Open Tree of Life Project
 
 This document proposes a standardized model to facilitate efficient and straightforward storage and retrieval of human- and machine-generated annotation metadata regarding a NexSON study and its contained objects. The goals of this proposed model are limited to the scope of the Open Tree of Life project. Thus, no attempt is made to generalize a model suitable for all conceivable annotation purposes under the sun. Rather, the concepts are tailored to suit the activities expected to occur as part of the OToL workflow, including (but not necessarily limited to):
+
+#### 1.2A Example use-cases for NexSON annotations
 
 1. Study curation
 2. NexSON structural validation
 3. Data quality assessment
 4. Metadata persistence
-5. Cross-purpose communication of OToL tools
+5. Cross-purpose communication of OToL tools, including external tools intended to complement and extend OToL tools.
 
 Extensions to this model, or other models, may be required for other purposes outside the defined scope.
 
+#### 1.3 Historical information
+
 Much of the content documented here was originally discussed in the [Annotations thread](https://groups.google.com/forum/?fromgroups&hl=en#!topic/opentreeoflife-software/2M-ooDmu-Jw) on the opentreeoflife-software@googlegroups.com. Where appropriate, attempts have been made to incorporate concepts from related projects addressing the formalization of annotation data, including [Open Annotation](http://www.openannotation.org/spec/core/), [Annotation Ontology](https://code.google.com/p/annotation-ontology/wiki/Homepage), and the [W3C PROV Ontology](http://www.w3.org/TR/prov-o/).
 
-[editorial note: stopping here for the moment]
-
-### 1 Primary annotation objects
+### 2 Primary annotation objects
 
 Three primary annotation object classes are proposed: `annotationEvent`, `agent`, and `message`. This three-part breakdown corresponds to the [PROV data model](http://www.w3.org/TR/2013/REC-prov-o-20130430/#starting-points-figure), with its `Activity`, `Agent`, and `Entity` types corresponding to NexSON `annotationEvent`, `agent`, and `message` objects respectively. The roles of these object types are defined as follows:
 
@@ -60,7 +62,7 @@ An `agent` is a person or program that creates annotations, possibly acting on b
 
 A `message` is a simple data structure provides information about a particular target object. `message` objects should only be assigned to the following first-class NexSON object types:
 
-#### 1A List of annotatable elements
+#### 2A List of annotatable elements
 
 1. study (the `nexml` element)
 3. `tree`
@@ -68,31 +70,39 @@ A `message` is a simple data structure provides information about a particular t
 5. `edge`
 6. `otu`
 
-### 2 Storage conventions
+### 3 Storage conventions
 
-#### 2.1 Container elements
+Annotation information may conceivably be stored anywhere (e.g. within single-file NexSON documents, or externally accessible via URL). For convenience and simplicity, at this time we propose storing annotations within NexSON documents themselves.
 
-Annotation information may conceivably be stored anywhere (e.g. within single-file NexSON documents, or externally accessible via URL). For convenience and simplicity, at this time we propose storing annotations within NexSON documents themselves. Three top-level NexSON `meta` element containers are proposed to store collections of primary annotation objects. These container elements are in fact NexSON `meta` elements, whose `@property` value may be equal to "ot:annotationEvents", "ot:agents", or "ot:messages". Corresponding annotation elements of each respective type should be stored in the appropriate `meta` container.
+#### 3.1 Container elements
 
-Exactly one meta element with the property "ot:annotationEvents" and one with "ot:agents" should exist for a given study, as children of the `nexml` object itself. These containers should contain all of the `annotation` and `agent` objects associated with `message` objects applied to elements within the study.
+Three top-level NexSON `meta` element containers are proposed to store collections of primary annotation objects. These container elements are in fact NexSON `meta` elements, whose `@property` value may be equal to "ot:annotationEvents", "ot:agents", or "ot:messages". Corresponding annotation elements of each respective type should be stored in the appropriate `meta` container.
 
-The `message` objects themselves should be stored in "ot:messages" containers that are attached to the least inclusive NexSON element to which the information in the `message` applies. Thus, one "ot:messages" container may exist as a child of each annotated object (see 1.1A for a list of annotatable object types) in the study. Where to store the messages may be a rather arbitrary choice in many cases, but placements facilitating ease of interpretation and semantic consistency are encouraged.
+#### 3.2 Storage of `annotationsEvent` and `agent` collections
 
-Thus, the "ot:messages" element attached to top-level `nexml` element should contain `message` objects that describe information about the study itself, or about one of its associated `annotation` or `agent` objects; "ot:messages" containers attached to a `tree` element should contain `message` objects specific to that tree, but `message` objects specific to a single node within that tree should be stored in a "ot:messages" container attached to the node itself; etc.
+Exactly one `meta` element with the property "ot:annotationEvents" and one with "ot:agents" should exist for a given study, as children of the `nexml` object itself. These containers should contain all of the `annotation` and `agent` objects associated with `message` objects applied to elements within the study.
+
+#### 3.2 Storage and placement of `message` objects
+
+The `message` objects themselves should be stored in "ot:messages" containers that are attached to the least inclusive NexSON element to which the information in the `message` applies. Thus, one "ot:messages" container may exist as a child of each annotated object (see 2A for a list of annotatable object types) in the study. Where to attach these `messages` containers may be a rather arbitrary choice in many cases, but placements facilitating ease of interpretation and semantic consistency are encouraged.
+
+By convention then, the "ot:messages" element attached to top-level `nexml` element should contain `message` objects that describe information about the study itself, or about one of its associated `annotation` or `agent` objects; "ot:messages" containers attached to a `tree` element should contain `message` objects specific to that tree, but `message` objects specific to a single node within that tree should be stored in a "ot:messages" container attached to the node itself; etc.
+
+It may be instructive to consider a negative example: it is *possible* to store every `message` object in the "ot:messages" `meta` container attached to the `nexml` element itself, and simply use the "refersTo" field (see below) to associate `message` objects with the NexSON objects to which they pertain. This usage pattern is discouraged since it complicates the association of the message objects to their relevant NexSON elements. With that in mind, it is worth recognizing that there may be rare cases where it is appropriate to store all of the `message` objects associated with an `annotationEvent` in the "ot:messages" container attached to the `nexml` object. For instance, when every `message` object refers to both `tree` and `otu` objects, or to other `annotationEvent` objects, then most inclusive placement of each `message` *is* the `nexml` object.
 
 -----
 
 JA: If we put warnings/queries/errors in the `meta` that is inside the top-level `nexml` object, then the curator application could grab the annotations, and quickly ascertain which parts of the study have problems. This will require that app to hold onto tree, node, edge and otu IDs until it has the data to instantiate objects of those types. But that does not seem too onerous.
 
-CEH: I think we want to avoid the need for the curator app (or any other app for that matter) to download and parse the entire NexSON study and/or entire set of messages in order to find the relevant ones. I would suggest that implementing query-able services capable of returning the relevant sets of warnings/queries/errors would be more scalable than searching the NexSON for them on every load. In this case, the messages to be stored anywhere. If placement is arbitrary, I think it makes more sense to have them more closely associated with the objects to which they pertain.
+CEH: I think we want to avoid the need for the curator app (or any other app for that matter) to download and parse the entire NexSON study and/or entire set of messages in order to find the relevant ones. I would suggest that implementing services (such as OTI) capable of returning the information based on queries (e.g.  "return all warnings/queries/errors for anything in study X") would be more scalable than searching the NexSON for them on every load. In this case, the placement of the messages within the file is arbitrary. I would argue that storing them as children of the objects to which they most closely pertain makes more intuitive sense than not doing so, and that it will be easier to parse in many cases (e.g. no need to hold onto node, edge, otu, etc. ids as mentioned above). So this is my recommendation.
 
 -----
 
-### 3 Syntax for `meta` container objects
+### 4 Syntax for `meta` container objects
 
 In accordance with Badgerfish conventions (for XML compatibility), each container object in the JSON representation will contain an array of objects of the corresponding type under the defined key. Each element of these arrays corresponds to a single tag of the same type name in the XML as the as the array key in the Badgerfished JSON (e.g. `annotationEvent`, `agent`, or `message`)`.
 
-#### 3.1 annotationEvents collection
+#### 4.1 annotationEvents collection
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
@@ -100,7 +110,7 @@ In accordance with Badgerfish conventions (for XML compatibility), each containe
 | @xsi:type | "nex:ResourceMeta" | |
 | annotation | list of `annotationEvent` elements | See details below |
 
-#### 3.2 agents collection
+#### 4.2 agents collection
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
@@ -108,7 +118,7 @@ In accordance with Badgerfish conventions (for XML compatibility), each containe
 | @xsi:type | "nex:ResourceMeta" | |
 | agent | list of `agent` elements | See details below |
 
-#### 3.3 messages collection
+#### 4.3 messages collection
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
@@ -116,9 +126,9 @@ In accordance with Badgerfish conventions (for XML compatibility), each containe
 | @xsi:type | "nex:ResourceMeta" | |
 | message | list of `message` elements | See details below. |
 
-### 4 Primary object syntax
+### 5 Primary object syntax
 
-#### 4.1 `annotationEvent` object
+#### 5.1 `annotationEvent` object
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
@@ -132,7 +142,7 @@ In accordance with Badgerfish conventions (for XML compatibility), each containe
 | preserve | boolean | False by default. True serves as a flag to future invocations of the same tool (software agent), indicating that the message should be retained | 
 | otherProperty | array of `otherProperty` elements | See below for additional information |
 
-#### 4.1.1 `invocation` object (sub-object of `annotationEvent`)
+#### 5.1.1 `invocation` object (sub-object of `annotationEvent`)
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
@@ -142,7 +152,7 @@ In accordance with Badgerfish conventions (for XML compatibility), each containe
 | checksPerformed | list of strings | list of Message Codes (see below) that the service claims to have checked for | 
 | otherProperty | array of `otherProperty` elements | See below for more information |
 
-#### 4.2 `agent` object
+#### 5.2 `agent` object
 
 An Agent can be a human author or a program. (Is there a standard way of describing a software tool that we should be using here?) Here is the basic info we want:
 
@@ -155,7 +165,7 @@ An Agent can be a human author or a program. (Is there a standard way of describ
 | version | string | version number string of the authoring tool (blank for a human) |
 | other | object | object (key to string, number, or boolean) for additional information |
 
-#### 4.3 `message` object
+#### 5.3 `message` object
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
@@ -171,9 +181,9 @@ An Agent can be a human author or a program. (Is there a standard way of describ
 | refersTo | path object (see below) | path to the object that the message refers to (see path syntax below) |
 | other | object | object (key to string, number, or boolean) for additional information |
 
-### 5 Secondary/supporting object syntax
+### 6 Secondary/supporting object syntax
 
-#### 5.1 `otherProperty` object
+#### 6.1 `otherProperty` object
 
 These objects are used to designate optional properties. They are intended to be used a catch-all for necessary round-trip information that does not belong in any pre-defined property for a given object. This feature is intentionally restrictive to reduce complexity and increase consistency/adherence to the annotation spec.
 
@@ -182,7 +192,7 @@ These objects are used to designate optional properties. They are intended to be
 | name | the name of this property |
 | value | a value of one of the predefined value types below |
 
-#### 5.2 Value types
+#### 6.2 Value types
 
 Acceptable values are defined by JSON.
 
@@ -192,7 +202,7 @@ Acceptable values are defined by JSON.
 | NUMBER | a floating point or integer value. |
 | BOOLEAN | a boolean value. Acceptable values are either of the strings "true" or "false", without the quotes. |
 
-#### 5.3 Message levels
+#### 6.3 Message levels
 
 | tag | explanation |
 | --- | ----------- |
@@ -200,7 +210,7 @@ Acceptable values are defined by JSON.
 | WARNING | a warning. designates a condition that is not encouraged but is not generally a fail condition |
 | INFO| neither a warning nor an error |
 
-#### 5.4 Message types
+#### 6.4 Message types
 
 The following message types (borrowed from the Open Annotation and Annotation Ontology projects)  are used to define different cases for the human-readable message (if there is one):
 
@@ -291,11 +301,11 @@ function resolve(nexml, path) {
 }
 ```
 
-### 7 Lists of OpenTree message codes
+### 8 Lists of OpenTree message codes
 
 This is intended to be an extensible, controlled vocabulary of the types of messages that we anticipate seeing/generating. Preferably, many of the codes, along with the `data` blob in the message will be rich enough to create a meaningful user interface for the message (without simply forcing the UI to simply display the `messageForUser` and hope that user will know how to react to the message).
 
-#### 7.1 Codes that we should anticipate seeing regularly during curation
+#### 8.1 Codes that we should anticipate seeing regularly during curation
 
 | code name | `data` contents | explanation |
 | --------- | --------------- | ----------- |
@@ -313,7 +323,7 @@ This is intended to be an extensible, controlled vocabulary of the types of mess
 | NO_TREES | {} | file contains no trees that are not flagged for deletion | 
 | NON_MONOPHYLETIC_TIPS_MAPPED_TO_OTT_ID | list of lists of IDs. each sublist is a set of nodes that are monophyletic on the tree and for which all the tips have the same OTT ID | This code is more serious than  MULTIPLE_TIPS_MAPPED_TO_OTT_ID because it indicates cases in which different arbitrary prunings could lead to different phylogenetic statements | 
 
-#### 7.2 Codes emitted when POSTing NexSON (when we support it)
+#### 8.2 Codes emitted when POSTing NexSON (when we support it)
 
 These indicate serious problems with the NexSON (and we can probably be unfriendly about them in terms of UI, because they'll probably be encountered by developers):
 
@@ -330,22 +340,22 @@ These indicate serious problems with the NexSON (and we can probably be unfriend
 | DISCONNECTED_GRAPH_DETECTED | {}  | tree is not connected graph |
 | INCORRECT_ROOT_NODE_LABEL | {} | the node labelled as the root has a parent |
 
-#### 7.3: Codes generated by the opentree web app (curation UI)
+#### 8.3: Codes generated by the opentree web app (curation UI)
 
 | code name | `data` contents | explanation |
 | --------- | --------------- | ----------- |
 | OTU_MAPPING_HINTS | object | Object describing 'searchContext' (string) and required 'substitutions' (sub-objects) |
 | SUPPORTING_FILE_INFO | object | Object describing 'files' (sub-objects) |
 
-### 8 Examples
+### 9 Examples
 
-#### 8.1 Use cases
+#### 9.1 Use cases
 
 Presumably the [curator app](http://dev.opentreeoflife.org/curator) (see the "curator" subdir of [the opentree repo](https://github.com/OpenTreeOfLife/opentree) ) will try to render a subset of this information to curators. Specifically the annotations could be warnings, error messages, and queries to the curators. 
 
 Some annotations could also be "extra" contributions to the study data, that need not be shown to curators. These could still be useful for users of the git repo of the studies (currently this is [the treenexus repo](https://github.com/OpenTreeOfLife/treenexus), but that name will probably change soon).
 
-#### 8.2 An example annotation object representation
+#### 9.2 An example annotation object representation
 
 Taken from study 1003:
 
@@ -358,7 +368,7 @@ Taken from study 1003:
 }
 ```
 
-#### 8.3 An example agent object representation
+#### 9.3 An example agent object representation
 
 ```
 {
@@ -401,7 +411,7 @@ Taken from study 1003:
 }
 ```
 
-#### 8.3 An example message object representation
+#### 9.4 An example message object representation
 
 ```
 {
