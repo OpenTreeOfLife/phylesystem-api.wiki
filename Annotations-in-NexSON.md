@@ -58,17 +58,9 @@ Three primary annotation object classes are proposed: `annotationEvent`, `agent`
 
 An `annotationEvent` is a one-time event, during which an agent generates one or more messages related to a study or element(s) within it. Each `annotationEvent` should generate one or more `message` objects.
 
-An `agent` is a person or program that creates annotations, possibly acting on behalf of another agent.
+An `agent` is a person or program that creates annotations, possibly acting on behalf of another `agent`.
 
-A `message` is a simple data structure provides information about a particular target object. `message` objects should only be assigned to the following first-class NexSON object types:
-
-#### 2A List of annotatable elements
-
-1. study (the `nexml` element)
-3. `tree`
-4. `node`
-5. `edge`
-6. `otu`
+A `message` is a simple data structure provides information about a particular target object or set of objects.
 
 ### 3 Storage conventions
 
@@ -84,11 +76,19 @@ Exactly one `meta` element with the property "ot:annotationEvents" and one with 
 
 #### 3.2 Storage and placement of `message` objects
 
-The `message` objects themselves should be stored in "ot:messages" containers that are attached to the least inclusive NexSON element to which the information in the `message` applies. Thus, one "ot:messages" container may exist as a child of each annotated object (see 2A for a list of annotatable object types) in the study. Where to attach these `messages` containers may be a rather arbitrary choice in many cases, but placements facilitating ease of interpretation and semantic consistency are encouraged.
+The `message` objects themselves should be stored in "ot:messages" containers that are attached to the least inclusive NexSON element to which the information in the `message` applies. Thus, one "ot:messages" container may exist as a child of each annotated object (see 2A for a list of annotatable object types) in the study. `meta` containers of the "ot:messages" type should only be assigned to the following first-class NexSON objects:
 
-By convention then, the "ot:messages" element attached to top-level `nexml` element should contain `message` objects that describe information about the study itself, or about one of its associated `annotation` or `agent` objects; "ot:messages" containers attached to a `tree` element should contain `message` objects specific to that tree, but `message` objects specific to a single node within that tree should be stored in a "ot:messages" container attached to the node itself; etc.
+#### 3.2A NexSON elements suitable for storing "ot:messages" `meta` containers
 
-It may be instructive to consider a negative example: it is *possible* to store every `message` object in the "ot:messages" `meta` container attached to the `nexml` element itself, and simply use the "refersTo" field (see below) to associate `message` objects with the NexSON objects to which they pertain. This usage pattern is discouraged since it complicates the association of the message objects to their relevant NexSON elements. With that in mind, it is worth recognizing that there may be rare cases where it is appropriate to store all of the `message` objects associated with an `annotationEvent` in the "ot:messages" container attached to the `nexml` object. For instance, when every `message` object refers to both `tree` and `otu` objects, or to other `annotationEvent` objects, then most inclusive placement of each `message` *is* the `nexml` object.
+1. `nexml` (the study itself)
+3. `tree`
+4. `node`
+5. `edge`
+6. `otu`
+
+Determining the best location to attach these `messages` containers may be a rather arbitrary choice in many cases, but placements facilitating ease of interpretation and semantic consistency are encouraged. By convention, the "ot:messages" element attached to top-level `nexml` element should contain `message` objects that describe information about the study itself, or about one of its associated `annotation` or `agent` objects; "ot:messages" containers attached to a `tree` element should contain `message` objects specific to that tree, but `message` objects specific to a single node within that tree should be stored in a "ot:messages" container attached to the node itself; etc.
+
+It may be instructive to consider a negative example: it is *possible* to store every `message` object in the "ot:messages" `meta` container attached to the `nexml` element itself, and simply use the "refersTo" field (see below) to associate `message` objects with the NexSON objects to which they pertain. This usage pattern is discouraged since it complicates the association of the message objects to their relevant NexSON elements. With that in mind, it is worth recognizing that there may be rare cases where it is appropriate to store all of the `message` objects associated with a given `annotationEvent` in the "ot:messages" container attached to the `nexml` object. For instance, when every `message` object refers to both `tree` and `otu` objects, or to other `annotationEvent` objects, then most inclusive placement of each `message` *is* the `nexml` object.
 
 -----
 
