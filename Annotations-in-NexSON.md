@@ -56,11 +56,17 @@ Much of the content documented here was originally discussed in the [Annotations
 
 Three primary annotation object classes are proposed: `annotationEvent`, `agent`, and `message`. This three-part breakdown corresponds to the [PROV data model](http://www.w3.org/TR/2013/REC-prov-o-20130430/#starting-points-figure), with its `Activity`, `Agent`, and `Entity` types corresponding to NexSON `annotationEvent`, `agent`, and `message` objects respectively. The roles of these object types are defined as follows:
 
-An `annotationEvent` is a one-time event, during which an agent generates one or more messages related to a study or element(s) within it. Each `annotationEvent` should generate one or more `message` objects.
+#### 2.1 `annotationEvent` class
 
-An `agent` is a person or program that creates annotations, possibly acting on behalf of another `agent`.
+An `annotationEvent` is a one-time event, during which an agent generates one or more messages related to a study or element(s) within it. Each `annotationEvent` should generate one or more `message` objects. `annotationEvent` objects relate `message` objects to associated `agent` objects and contain information about the event itself, including the date [more info here].
 
-A `message` is a simple data structure provides information about a particular target object or set of objects.
+#### 2.2 `agent` class
+
+An agent is a person or program that creates annotations, possibly acting on behalf of another agent. `agent`.  objects contain information identifying and describing real-world annotating agents, including names, urls, information about the execution environment (for automated agents), version (for automated agents), etc. For more information, refer to the `agent` syntax below.
+
+#### 2.3 `message` class
+
+A `message` is a simple data structure provides information about a particular target object or set of objects. Messages are generalized, and contain features to accommodate diverse annotation data. For more information, refer to the `message` object syntax below.
 
 ### 3 Storage conventions
 
@@ -70,15 +76,15 @@ Annotation information may conceivably be stored anywhere (e.g. within single-fi
 
 Three top-level NexSON `meta` element containers are proposed to store collections of primary annotation objects. These container elements are in fact NexSON `meta` elements, whose `@property` value may be equal to "ot:annotationEvents", "ot:agents", or "ot:messages". Corresponding annotation elements of each respective type should be stored in the appropriate `meta` container.
 
-#### 3.2 Storage of `annotationsEvent` and `agent` collections
+#### 3.2 Storage of `annotationEvent` and `agent` objects
 
-Exactly one `meta` element with the property "ot:annotationEvents" and one with "ot:agents" should exist for a given study, as children of the `nexml` object itself. These containers should contain all of the `annotation` and `agent` objects associated with `message` objects applied to elements within the study.
+Exactly one `meta` element with the property "ot:annotationEvents" and one with "ot:agents" should exist for a given study, as children of the `nexml` object itself. These containers should contain all of the `annotationEvent` and `agent` objects associated with `message` objects applied to elements within the study.
 
-#### 3.2 Storage and placement of `message` objects
+#### 3.3 Storage and placement of `message` objects
 
 The `message` objects themselves should be stored in "ot:messages" containers that are attached to the least inclusive NexSON element to which the information in the `message` applies. Thus, one "ot:messages" container may exist as a child of each annotated object (see 2A for a list of annotatable object types) in the study. `meta` containers of the "ot:messages" type should only be assigned to the following first-class NexSON objects:
 
-#### 3.2A NexSON elements suitable for storing "ot:messages" `meta` containers
+#### 3.3A NexSON elements suitable for storing "ot:messages" `meta` containers
 
 1. `nexml` (the study itself)
 3. `tree`
@@ -86,7 +92,7 @@ The `message` objects themselves should be stored in "ot:messages" containers th
 5. `edge`
 6. `otu`
 
-Determining the best location to attach these `messages` containers may be a rather arbitrary choice in many cases, but placements facilitating ease of interpretation and semantic consistency are encouraged. By convention, the "ot:messages" element attached to top-level `nexml` element should contain `message` objects that describe information about the study itself, or about one of its associated `annotation` or `agent` objects; "ot:messages" containers attached to a `tree` element should contain `message` objects specific to that tree, but `message` objects specific to a single node within that tree should be stored in a "ot:messages" container attached to the node itself; etc.
+Determining the best location to attach these "ot:messages" containers may be a rather arbitrary choice in many cases, but placements facilitating ease of interpretation and semantic consistency are encouraged. By convention, the "ot:messages" element attached to top-level `nexml` element should contain `message` objects that describe information about the study itself, or about one of its associated `annotationEvent` or `agent` objects; "ot:messages" containers attached to a `tree` element should contain `message` objects specific to that tree, but `message` objects specific to a single node within that tree should be stored in a "ot:messages" container attached to the node itself; etc.
 
 It may be instructive to consider a negative example: it is *possible* to store every `message` object in the "ot:messages" `meta` container attached to the `nexml` element itself, and simply use the "refersTo" field (see below) to associate `message` objects with the NexSON objects to which they pertain. This usage pattern is discouraged since it complicates the association of the message objects to their relevant NexSON elements. With that in mind, it is worth recognizing that there may be rare cases where it is appropriate to store all of the `message` objects associated with a given `annotationEvent` in the "ot:messages" container attached to the `nexml` object. For instance, when every `message` object refers to both `tree` and `otu` objects, or to other `annotationEvent` objects, then most inclusive placement of each `message` *is* the `nexml` object.
 
@@ -134,27 +140,15 @@ In accordance with Badgerfish conventions (for XML compatibility), each containe
 | ------ | -------------- | ----------- |
 | id | string | unique among the set of IDs used in this file (not necessarily globally unique) |
 | description | string | human-readable description of the type of annotation performed (e.g. "NexSON validation" or "treemachine import check") |
-| agentId | string | id of the `agent` (person or tool) that created the `annotationEvent`; see below |
-| onBehalfOfAgentId | string | **optional** id of a second `agent` (generally human) who is ultimately responsible for this annotation |
+| wasAssociatedWithAgentId | string | id of the `agent` (person or tool; see below) that created the `annotationEvent` |
 | dateCreated | String in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) | date that the `annotationEvent` occurred |
 | passedChecks | boolean | default True. False indicates that the author is a validating service (rather than just a commenting tool), and some aspect of the validation procedure failed in some serious way. The details should be in the messages. |
-| invocation | object | object that contains the relevant info need to rerun (see below for description of invocation object) - only applicable to machine-generated annotations |
 | preserve | boolean | False by default. True serves as a flag to future invocations of the same tool (software agent), indicating that the message should be retained | 
-| otherProperty | array of `otherProperty` elements | See below for additional information |
-
-#### 5.1.1 `invocation` object (sub-object of `annotationEvent`)
-
-| tag | legal value(s) | explanation |
-| ------ | -------------- | ----------- |
-| commandLine | list of strings | (optional) args |
-| method | string | GET, PUT... for web services |
-| data | string | data parameters passed to the web-services call |
-| checksPerformed | list of strings | list of Message Codes (see below) that the service claims to have checked for | 
-| otherProperty | array of `otherProperty` elements | See below for more information |
+| otherProperty | array of `otherProperty` elements | *Optional.* See below for additional information |
 
 #### 5.2 `agent` object
 
-An Agent can be a human author or a program. (Is there a standard way of describing a software tool that we should be using here?) Here is the basic info we want:
+An Agent can be a human author or a program. (Is there a standard way of describing a software tool that we should be using here? <-- Yes, we are adapting this from the PROV model.) Here is the basic info we want:
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
@@ -163,7 +157,18 @@ An Agent can be a human author or a program. (Is there a standard way of describ
 | url | string | URL of service or page that describes the tool (blank for a human) |
 | description | string | human-readable description of the tool, or full name for a human |
 | version | string | version number string of the authoring tool (blank for a human) |
-| other | object | object (key to string, number, or boolean) for additional information |
+| invocation | object | *Only applicable to automated (i.e. software) agents.* `invocation` object that contains relevant info about the execution environment and operating parameters |
+| otherProperty | array of `otherProperty` objects | *Optional.* See below for more information |
+
+#### 5.2.1 `invocation` object (sub-object of `agent`)
+
+| tag | legal value(s) | explanation |
+| ------ | -------------- | ----------- |
+| commandLine | list of strings | (optional) args |
+| method | string | GET, PUT... for web services |
+| data | string | data parameters passed to the web-services call |
+| checksPerformed | list of strings | list of Message Codes (see below) that the service claims to have checked for | 
+| otherProperty | array of `otherProperty` objects for additional information | *Optional.* See below for more information |
 
 #### 5.3 `message` object
 
@@ -171,7 +176,7 @@ An Agent can be a human author or a program. (Is there a standard way of describ
 | ------ | -------------- | ----------- |
 | id | string | unique among the set of IDs used in this file (not necessarily globally unique) |
 | wasGeneratedById | string | the id of the `annotationEvent` object with which this message is associated |
-| wasAttributedToId | string | **optional** the id of an `agent` object that this message is attributed to, which may be different from the `agent` associated with the generating `annotationEvent`. For example, "wasAttributedToId" could identify a human `agent` operating a software `agent` with which the `annotationEvent` itself may be associated. |
+| wasAttributedToId | string | *Optional.* The id of an `agent` object that this message is attributed to, which may be different from the `agent` associated with the generating `annotationEvent`. For example, "wasAttributedToId" could identify a human `agent` operating a software `agent` with which the `annotationEvent` itself may be associated. |
 | severity | string | one of the defined Severity values (like logger message levels; see below) |
 | code | string | one of the Message Codes (see below) |
 | humanMessageType | string | one of the Message Types (see below). Optional if the Message Code indicates that a front end should be able generate a message from the code (see below). |
