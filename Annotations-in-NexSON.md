@@ -138,12 +138,12 @@ In accordance with Badgerfish conventions (for XML compatibility), each containe
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
-| id | string | unique among the set of IDs used in this file (not necessarily globally unique) |
-| description | string | human-readable description of the type of annotation performed (e.g. "NexSON validation" or "treemachine import check") |
-| wasAssociatedWithAgentId | string | id of the `agent` (person or tool; see below) that created the `annotationEvent` |
-| dateCreated | String in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) | date that the `annotationEvent` occurred |
-| passedChecks | boolean | default True. False indicates that the author is a validating service (rather than just a commenting tool), and some aspect of the validation procedure failed in some serious way. The details should be in the messages. |
-| preserve | boolean | False by default. True serves as a flag to future invocations of the same tool (software agent), indicating that the message should be retained | 
+| @id | string | unique among the set of IDs used in this file (not necessarily globally unique) |
+| @description | string | human-readable description of the type of annotation performed (e.g. "NexSON validation" or "treemachine import check") |
+| @wasAssociatedWithAgentId | string | id of the `agent` (person or tool; see below) that created the `annotationEvent` |
+| @dateCreated | String in [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) | date that the `annotationEvent` occurred |
+| @passedChecks | boolean | default True. False indicates that the author is a validating service (rather than just a commenting tool), and some aspect of the validation procedure failed in some serious way. The details should be in the messages. |
+| @preserve | boolean | False by default. True serves as a flag to future invocations of the same tool (software agent), indicating that the message should be retained | 
 | otherProperty | array of `otherProperty` elements | *Optional.* See below for additional information |
 
 #### 5.2 `agent` object
