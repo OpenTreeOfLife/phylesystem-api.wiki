@@ -243,18 +243,18 @@ Used in the `refersTo` field to indicate the target of the comment. It seems lik
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
-| top | "meta" "otus" or "trees" | child of the nexml element |
-| otusId | string | only if otus is top |
-| otuId | string | only if otus is top. Optional |
-| treesId | string | only if trees is top |
-| treeId | string | only if trees is top. Optional |
-| edgeId | string | only if trees is top and treeId is specified. Optional |
-| nodeId | string | only if trees is top and treeId is specified. Optional |
-| metaId | string | only if meta is top (useful for replies) |
-| annotationId | string | only if meta is top |
-| messageId | string | only if meta is top; NOTE that message may be "localized" anywhere in the study! |
-| property | string | optional. property of the element referenced  by the preceding parts of the path |
-| inMeta | bool | The property is in the meta list of the element referenced by the preceding parts of the path |
+| @top | "meta" "otus" or "trees" | child of the nexml element |
+| @otusId | string | only if otus is top |
+| @otuId | string | only if otus is top. Optional |
+| @treesId | string | only if trees is top |
+| @treeId | string | only if trees is top. Optional |
+| @edgeId | string | only if trees is top and treeId is specified. Optional |
+| @nodeId | string | only if trees is top and treeId is specified. Optional |
+| @metaId | string | only if meta is top (useful for replies) |
+| @annotationId | string | only if meta is top |
+| @messageId | string | only if meta is top; NOTE that message may be "localized" anywhere in the study! |
+| @property | string | optional. property of the element referenced  by the preceding parts of the path |
+| @inMeta | bool | The property is in the meta list of the element referenced by the preceding parts of the path |
 
 The pseudocode  for processing on of these paths would be something like this (assuming that [] looks of a property or contained Id in an object):
 
