@@ -174,13 +174,13 @@ An Agent can be a human author or a program. (Is there a standard way of describ
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
-| id | string | unique among the set of IDs used in this file (not necessarily globally unique) |
-| wasGeneratedById | string | the id of the `annotationEvent` object with which this message is associated |
+| @id | string | unique among the set of IDs used in this file (not necessarily globally unique) |
+| @wasGeneratedById | string | the id of the `annotationEvent` object with which this message is associated |
 | wasAttributedToId | string | *Optional.* The id of an `agent` object that this message is attributed to, which may be different from the `agent` associated with the generating `annotationEvent`. For example, "wasAttributedToId" could identify a human `agent` operating a software `agent` with which the `annotationEvent` itself may be associated. |
-| severity | string | one of the defined Severity values (like logger message levels; see below) |
-| code | string | one of the Message Codes (see below) |
-| humanMessageType | string | one of the Message Types (see below). Optional if the Message Code indicates that a front end should be able generate a message from the code (see below). |
-| humanMessage  | string | human-interpretable message (ie. no NexSON IDs).  Optional if the Message Code indicates that a front end should be able generate a message from the code (see below). |
+| @severity | string | one of the defined Severity values (like logger message levels; see below) |
+| @code | string | one of the Message Codes (see below) |
+| @humanMessageType | string | one of the Message Types (see below). Optional if the Message Code indicates that a front end should be able generate a message from the code (see below). |
+| @humanMessage  | string | human-interpretable message (ie. no NexSON IDs).  Optional if the Message Code indicates that a front end should be able generate a message from the code (see below). |
 | dataAnnotation | string | Optional. More precise message for machine consumption |
 | data | object | fields depend on the Message Code (see below) |
 | refersTo | path object (see below) | path to the object that the message refers to (see path syntax below) |
