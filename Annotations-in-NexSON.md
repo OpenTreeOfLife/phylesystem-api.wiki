@@ -152,11 +152,11 @@ An Agent can be a human author or a program. (Is there a standard way of describ
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
-| id | string | unique among the set of IDs used in this file (not necessarily globally unique) |
-| name | string | Name of software that produced the annotation, or authorized user (GitHub username or email) |
-| url | string | URL of service or page that describes the tool (blank for a human) |
-| description | string | human-readable description of the tool, or full name for a human |
-| version | string | version number string of the authoring tool (blank for a human) |
+| @id | string | unique among the set of IDs used in this file (not necessarily globally unique) |
+| @name | string | Name of software that produced the annotation, or authorized user (GitHub username or email) |
+| @url | string | URL of service or page that describes the tool (blank for a human) |
+| @description | string | human-readable description of the tool, or full name for a human |
+| @version | string | version number string of the authoring tool (blank for a human) |
 | invocation | object | *Only applicable to automated (i.e. software) agents.* `invocation` object that contains relevant info about the execution environment and operating parameters |
 | otherProperty | array of `otherProperty` objects | *Optional.* See below for more information |
 
