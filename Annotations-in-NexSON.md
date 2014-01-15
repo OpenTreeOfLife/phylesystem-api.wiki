@@ -126,13 +126,14 @@ In accordance with Badgerfish conventions (for XML compatibility), each containe
 | @xsi:type | "nex:ResourceMeta" | |
 | agent | list of `agent` elements | See details below |
 
-#### 4.3 messages collection *Deprecated* in favor of message objects inside `annotationEvents`
+#### 4.3 messages collection 
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
 | @property | "ot:messages" | |
 | @xsi:type | "nex:ResourceMeta" | |
 | message | list of `message` elements | See details below. |
+| @wasGeneratedById | string | The id of the `annotationEvent` object with which this set of message is associated |
 
 ### 5 Primary object syntax
 
@@ -147,7 +148,6 @@ In accordance with Badgerfish conventions (for XML compatibility), each containe
 | @passedChecks | boolean | default True. False indicates that the author is a validating service (rather than just a commenting tool), and some aspect of the validation procedure failed in some serious way. The details should be in the messages. |
 | @preserve | boolean | False by default. True serves as a flag to future invocations of the same tool (software agent), indicating that the message should be retained | 
 | otherProperty | array of `otherProperty` elements | *Optional.* See below for additional information |
-| message | list of `message` elements | See details below. |
 
 #### 5.2 `agent` object
 
