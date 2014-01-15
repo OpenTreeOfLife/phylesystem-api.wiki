@@ -60,6 +60,8 @@ Three primary annotation object classes are proposed: `annotationEvent`, `agent`
 
 An `annotationEvent` is a one-time event, during which an agent generates one or more messages related to a study or element(s) within it. Each `annotationEvent` should generate one or more `message` objects. `annotationEvent` objects relate `message` objects to associated `agent` objects and contain information about the event itself, including the date [more info here].
 
+After some discussion (Jan 13, 2014 software G+ hangout), we decided to put the `message` objects inside their containing `annotationEvent` object.
+
 #### 2.2 `agent` class
 
 An agent is a person or program that creates annotations, possibly acting on behalf of another agent. `agent`.  objects contain information identifying and describing real-world annotating agents, including names, urls, information about the execution environment (for automated agents), version (for automated agents), etc. For more information, refer to the `agent` syntax below.
@@ -124,7 +126,7 @@ In accordance with Badgerfish conventions (for XML compatibility), each containe
 | @xsi:type | "nex:ResourceMeta" | |
 | agent | list of `agent` elements | See details below |
 
-#### 4.3 messages collection
+#### 4.3 messages collection *Deprecated* in favor of message objects inside `annotationEvents`
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
@@ -145,6 +147,7 @@ In accordance with Badgerfish conventions (for XML compatibility), each containe
 | @passedChecks | boolean | default True. False indicates that the author is a validating service (rather than just a commenting tool), and some aspect of the validation procedure failed in some serious way. The details should be in the messages. |
 | @preserve | boolean | False by default. True serves as a flag to future invocations of the same tool (software agent), indicating that the message should be retained | 
 | otherProperty | array of `otherProperty` elements | *Optional.* See below for additional information |
+| message | list of `message` elements | See details below. |
 
 #### 5.2 `agent` object
 
@@ -175,7 +178,7 @@ An Agent can be a human author or a program. (Is there a standard way of describ
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
 | @id | string | unique among the set of IDs used in this file (not necessarily globally unique) |
-| @wasGeneratedById | string | the id of the `annotationEvent` object with which this message is associated |
+| @wasGeneratedById | string | *Deprecated* no longer used because message objects now occur inside the annotation event that generates them. The id of the `annotationEvent` object with which this message is associated |
 | wasAttributedToId | string | *Optional.* The id of an `agent` object that this message is attributed to, which may be different from the `agent` associated with the generating `annotationEvent`. For example, "wasAttributedToId" could identify a human `agent` operating a software `agent` with which the `annotationEvent` itself may be associated. |
 | @severity | string | one of the defined Severity values (like logger message levels; see below) |
 | @code | string | one of the Message Codes (see below) |
@@ -243,6 +246,7 @@ Used in the `refersTo` field to indicate the target of the comment. It seems lik
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
+| @idref | string | ID of the object referred to. This ID will also be found in one of the subsequent fields, but duplicating it here makes it easy for a id->object map to quickly interpret this path blob |
 | @top | "meta" "otus" or "trees" | child of the nexml element |
 | @otusID | string | only if otus is top |
 | @otuID | string | only if otus is top. Optional |
