@@ -84,7 +84,9 @@ Exactly one `meta` element with the property "ot:annotationEvents" and one with 
 
 #### 3.3 Storage and placement of `message` objects
 
-The `message` objects themselves should be stored in "ot:messages" containers that are attached to the least inclusive NexSON element to which the information in the `message` applies. Thus, one "ot:messages" container may exist as a child of each annotated object (see 2A for a list of annotatable object types) in the study. `meta` containers of the "ot:messages" type should only be assigned to the following first-class NexSON objects:
+Inside the `AnnotationEvent` that created them.
+
+*Deprecated recommendation* The `message` objects themselves should be stored in "ot:messages" containers that are attached to the least inclusive NexSON element to which the information in the `message` applies. Thus, one "ot:messages" container may exist as a child of each annotated object (see 2A for a list of annotatable object types) in the study. `meta` containers of the "ot:messages" type should only be assigned to the following first-class NexSON objects:
 
 #### 3.3A NexSON elements suitable for storing "ot:messages" `meta` containers
 
@@ -126,14 +128,13 @@ In accordance with Badgerfish conventions (for XML compatibility), each containe
 | @xsi:type | "nex:ResourceMeta" | |
 | agent | list of `agent` elements | See details below |
 
-#### 4.3 messages collection 
+#### 4.3 messages collection  *Deprecated* in favor of message objects inside `annotationEvents`
 
 | tag | legal value(s) | explanation |
 | ------ | -------------- | ----------- |
 | @property | "ot:messages" | |
 | @xsi:type | "nex:ResourceMeta" | |
 | message | list of `message` elements | See details below. |
-| @wasGeneratedById | string | The id of the `annotationEvent` object with which this set of message is associated |
 
 ### 5 Primary object syntax
 
@@ -148,6 +149,7 @@ In accordance with Badgerfish conventions (for XML compatibility), each containe
 | @passedChecks | boolean | default True. False indicates that the author is a validating service (rather than just a commenting tool), and some aspect of the validation procedure failed in some serious way. The details should be in the messages. |
 | @preserve | boolean | False by default. True serves as a flag to future invocations of the same tool (software agent), indicating that the message should be retained | 
 | otherProperty | array of `otherProperty` elements | *Optional.* See below for additional information |
+| message | list of `message` elements | See details below. |
 
 #### 5.2 `agent` object
 
