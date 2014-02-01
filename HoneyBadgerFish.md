@@ -12,10 +12,10 @@ BadgerFish is one of several schemes for rendering XML as JSON. Several sites, i
 
 Correctness of translation was verified by using a [backtranslator](http://dropbox.ashlock.us/open311/json-xml/ "wikilink") and validating the resulting XML using the validator on the [NeXML home page](http://nexml.org/ "wikilink").
 
-Justification for straying from Badgerfish
+Justification for straying from BadgerFish
 ------------------------------------------
 
-We were straying from strict badgerFish by not emitting the active XML namespaces in each object, and occasionally omitting the "datatype" for "meta" elements.
+We were straying from strict BadgerFish by not emitting the active XML namespaces in each object, and occasionally omitting the "datatype" for "meta" elements.
 
 Given that roundtripping a file required special tools, we decided to take the leap and clean up several aspects of the BadgerFish mapping to make data access easier on clients and reduce the size of NexSON.
 
