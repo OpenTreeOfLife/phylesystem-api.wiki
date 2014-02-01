@@ -1,6 +1,3 @@
-HoneyBadgerFish
----------------
-
 As of Jan 31, 2014, the open tree project has decided to move to a specialized form of mapping NeXML to JSON.  This is not implemented yet.
 
 The system is a tweaked version of BadgerFish (see below).
