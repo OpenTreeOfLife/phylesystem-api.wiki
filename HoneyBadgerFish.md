@@ -16,11 +16,11 @@ Each element in the NeXML is processed using the following rules, such that an X
 
 4. XML attributes become properties of the object with a name that is a prefix of <code>@</code> before the property name. So:
 
-<code>&lt;alice charlie=&quot;david&quot;&gt;bob&lt;/alice&gt;</code>
+<code>&lt;alice charlie="david"&gt;bob&lt;/alice&gt;</code>
 
 at the top level would become:
 
-<code>{"alice": [{ "$" : "bob", "@charlie" : "david" }] </code>
+<code>{"alice": [{ "$" : "bob", "@charlie" : "david" }]}</code>
 
 5. As with BadgerFish
 
