@@ -14,7 +14,15 @@ Each element in the NeXML is processed using the following rules, such that an X
 
 3. A nested element in XML maps to a property-name with the element name (as indicated in step 1), and the value being an array of objects. If there are 5 child elements of the same XML element name, then the property in JSON will be an array with 5 elements.
 
-4. XML attributes become properties of the object with  
+4. XML attributes become properties of the object with a name that is a prefix of <code>@</code> before the property name. So:
+
+<code><alice charlie="david">bob</alice></code>
+
+becomes:
+
+<code>{"alice": [{ "$" : "bob", "@charlie" : "david" }] </code>
+
+5. As with BadgerFish
 
 # BadgerFish
 
