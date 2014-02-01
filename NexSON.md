@@ -5,12 +5,11 @@ NexSON is a translation of [NeXML](http://nexml.org/ "wikilink") to JSON using t
 
 As of October 2013, discussion of syntax of validation-related annotations is taking place on [the api.opentreeoflife.org wikiwhen](@https://github.com/OpenTreeOfLife/api.opentreeoflife.org/wiki/Annotations-in-NexSON "wikilink") that discussion stabilizes the content there will be migrated to this page.
 
-BadgerFish
-----------
+HoneyBadgerFish
+---------------
 
-BadgerFish is one of several schemes for rendering XML as JSON. Several sites, including a site that appears to be the [original](http://badgerfish.ning.com "wikilink"), and several refinements were consulted in developing the mapping appropriate for NeXML.
+See our page on our [XML to JSON syntactic mapping](./HoneyBadgerFish)
 
-Correctness of translation was verified by using a [backtranslator](http://dropbox.ashlock.us/open311/json-xml/ "wikilink") and validating the resulting XML using the validator on the [NeXML home page](http://nexml.org/ "wikilink").
 
 MetaData
 --------
