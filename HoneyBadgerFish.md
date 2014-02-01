@@ -15,7 +15,7 @@ Correctness of translation was verified by using a [backtranslator](http://dropb
 Justification for straying from Badgerfish
 ------------------------------------------
 
-We were straying from strict badgerfish by not emitting the active XML namespaces in each object, and occasionally omitting the "datatype" for "meta" elements.
+We were straying from strict badgerFish by not emitting the active XML namespaces in each object, and occasionally omitting the "datatype" for "meta" elements.
 
 Given that roundtripping a file required special tools, we decided to take the leap and clean up several aspects of the BadgerFish mapping to make data access easier on clients and reduce the size of NexSON.
 
