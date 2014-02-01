@@ -16,7 +16,7 @@ Each element in the NeXML is processed using the following rules, such that an X
 
 4. XML attributes become properties of the object with a name that is a prefix of <code>@</code> before the property name. So:
 
-<verbatim><alice charlie="david">bob</alice></verbatim>
+<code>&lt;alice charlie=&quot;david&quot;&gt;bob&lt;/alice&gt;</code>
 
 becomes:
 
