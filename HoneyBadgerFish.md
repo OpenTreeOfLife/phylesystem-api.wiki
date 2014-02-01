@@ -41,7 +41,14 @@ Unlike BadgerFish, this <code>@xmlns</code> in only added to the root object.
 
 * prefixes in an element or attribute name is just treated as part of the name (no substitution of the URL or cropping of the element name to exclude the prefix.
 
-* If an element has children of type <code>meta</code> and these elements have a <code>property</code> attribute that starts with <code>ot:</code> then these meta objects are placed into the element, not in a separated <code>meta</code> property of that object. The <code>meta</code> element's property value is prepended with an <code>@</code> and used as the name of the JS property.  
+* If an element has children of type <code>meta</code> and these elements have a <code>property</code> attribute that starts with <code>ot:</code> then these meta objects are placed into the element, **not** in a separated <code>meta</code> property of that object. 
+The <code>meta</code> element's property value is prepended with an <code>@</code> and used as the name of the JS property.
+The value of this property depends on what type of <code>ot:</code> property it holds:
+
+** If the property has <code>xsi:type=nex:LiteralMeta</code> and it can only occur 1 time in an element, then the value is the corresponding JS type as the appropriate JS primitive type.
+
+**  If the property has <code>xsi:type=nex:LiteralMeta</code> and it can only occur multiple times, then the value will be an array of the appropriate JS primitive types.
+
 
 # BadgerFish
 
