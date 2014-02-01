@@ -20,8 +20,9 @@ Each element in the NeXML is processed using the following rules, such that an X
 
 at the top level would become:
 
-<pre>{"alice": [{ "$" : "bob", 
-                   "@charlie" : "david" }]}</pre>
+<pre>{"alice": [{
+    "$" : "bob", 
+    "@charlie" : "david" }]}</pre>
 
 5. As with BadgerFish, the default namespace becomes the <code>$</code> property of an <code>@xmlns</code> object, and other namespaces become properties of that object.
 The names of the properties are the names of XML namespaces without the "xslns:" qualifier. So
@@ -30,11 +31,11 @@ The names of the properties are the names of XML namespaces without the "xslns:"
 
 as a top-level object becomes:
 
-<code>{"alice": [{
+<pre>{"alice": [{
     "$" : "bob", 
     "@xmnls" : {
         "$": "http://some-namespace",
-        "charlie": "http://some-other-namespace"}]}</code>
+        "charlie": "http://some-other-namespace"}]}</pre>
 
 
 Unlike BadgerFish, this <code>@xmlns</code> in only added to the root object.
