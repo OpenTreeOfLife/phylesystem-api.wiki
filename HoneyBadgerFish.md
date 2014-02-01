@@ -18,7 +18,7 @@ Each element in the NeXML is processed using the following rules, such that an X
 
 <code>&lt;alice charlie=&quot;david&quot;&gt;bob&lt;/alice&gt;</code>
 
-becomes:
+at the top level would become:
 
 <code>{"alice": [{ "$" : "bob", "@charlie" : "david" }] </code>
 
