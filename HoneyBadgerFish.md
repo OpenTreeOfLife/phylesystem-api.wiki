@@ -3,17 +3,28 @@ As of Jan 31, 2014, the open tree project has decided to move to a specialized f
 The system is a tweaked version of BadgerFish (see below).
 As of Feb 1, 2014, the files in the phylesystem (and therefore the files served by API) are more or less badgerfish JSON.
 
+## Rules for translating a NeXML element to NeXSON
+The XML tree will be mirrored as a tree of JS objects.
+The topmost object contains the root of the XML tree.
+Each element in the NeXML is processed using the following rules, such that an XML element becomes an JS object inside its parent.
 
+1. The name of the property in the parent object is the element name.
 
-BadgerFish
-----------
+2. The text value of the element is contained in the <code>$</code> property of the object. If the value is text, whitespace is stripped from the ends. If the text value is  broken up by intervening elements, the <code>$</code> of the object is produced by stripping leading and trailing whitespace and then concatenating the text.
+
+3. A nested element in XML maps to a property-name with the element name (as indicated in step 1), and the value being an array of objects. If there are 5 child elements of the same XML element name, then the property in JSON will be an array with 5 elements.
+
+4. XML attributes become properties of the object with  
+
+# BadgerFish
+
 
 BadgerFish is one of several schemes for rendering XML as JSON. Several sites, including a site that appears to be the [original](http://badgerfish.ning.com "wikilink"), and several refinements were consulted in developing the mapping appropriate for NeXML.
 
 Correctness of translation was verified by using a [backtranslator](http://dropbox.ashlock.us/open311/json-xml/ "wikilink") and validating the resulting XML using the validator on the [NeXML home page](http://nexml.org/ "wikilink").
 
-Justification for straying from BadgerFish
-------------------------------------------
+# Justification for straying from BadgerFish
+
 
 We were straying from strict BadgerFish by not emitting the active XML namespaces in each object, and occasionally omitting the "datatype" for "meta" elements.
 
