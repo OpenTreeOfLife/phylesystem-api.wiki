@@ -37,8 +37,11 @@ as a top-level object becomes:
         "$": "http://some-namespace",
         "charlie": "http://some-other-namespace"}]}</pre>
 
-
 Unlike BadgerFish, this <code>@xmlns</code> in only added to the root object.
+
+6. prefixes in an element or attribute name is just treated as part of the name (no substitution of the URL or cropping of the element name to exclude the prefix.
+
+7.  
 
 # BadgerFish
 
