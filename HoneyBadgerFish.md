@@ -106,37 +106,38 @@ becomes:
 Rule 7 and 8 are the biggest deviations from BadgerFish.
 We could be more general by adding other types of <code>meta</code> objects to the parent object, but we are less sure that there won't be name clashes with subelements, and we don't know the expected number for generic meta properties.
 
-Putting the properties into a <code>meta</code> sub-object with the BadgerFish convention for dealing with cardinality, may be a good compromise.
+Putting the properties into a single <code>meta</code> sub-object with the BadgerFish convention for dealing with cardinality, may be a good compromise.
 Then we would not have to worry about name clashes with subelements.
-The example above would then become:
-
+The <code>otu</code> part of the example above would then become:
 <pre>
-{
-"nex:nexml": {
-  "@version": "0.9", 
-  "@xmlns": {
-    "$": "http://www.nexml.org/2009", 
-    "nex": "http://www.nexml.org/2009", 
-    "ot": "http://purl.org/opentree/nexson", 
-    "xsd": "http://www.w3.org/2001/XMLSchema#", 
-    "xsi": "http://www.w3.org/2001/XMLSchema-instance"
-  }, 
-  "otus": [{
-    "@id": "o1", 
     "otu": [{
       "@about": "#otu88801", 
       "@id": "otu88801", 
       "@label": "Ancyromonas sigmoides", 
-      "meta": [{
-        "@ot:originalLabel": "Ancyromonas sigmoides"
-        },{
+      "meta": {
+        "@ot:originalLabel": "Ancyromonas sigmoides",
         "@ot:ottId": 415973
-      }]
+      }
     }]
-  }]
-}
-}
 </pre>
+Some TreeBase <code>meta</code> object do have IDs. Presumably we'd want to retain those, so perhaps we do have to deal with the properties of <code>meta</code> being full objects:
+<pre>
+    "otu": [{
+      "@about": "#otu88801", 
+      "@id": "otu88801", 
+      "@label": "Ancyromonas sigmoides", 
+      "meta": {
+        "@ot:originalLabel": {
+            "$": "Ancyromonas sigmoides"
+        },
+        "@ot:ottId": {
+            "$": 415973
+        }
+      }
+    }]
+</pre>
+
+I
 # BadgerFish
 
 BadgerFish is one of several schemes for rendering XML as JSON. Several sites, including a site that appears to be the [original](http://badgerfish.ning.com "wikilink"), and several refinements were consulted in developing the mapping appropriate for NeXML.
