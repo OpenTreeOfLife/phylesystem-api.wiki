@@ -27,21 +27,17 @@ at the top level would become:
     "@charlie" : "david" }]}</pre>
 
 *  Rule 6: As with BadgerFish, the default namespace becomes the <code>$</code> property of an <code>@xmlns</code> object, and other namespaces become properties of that object.
-The names of the properties are the names of XML namespaces without the "xslns:" qualifier. So
-
-<code>&lt;alice xmlns="http://some-namespace" xmlns:charlie="http://some-other-namespace"&gt;bob&lt;/alice&gt;</code>
-
+The names of the properties are the names of XML namespaces without the "xmlns:" qualifier. So
+<pre>&lt;alice xmlns="http://some-namespace" xmlns:charlie="http://some-other-namespace"&gt;bob&lt;/alice&gt;</pre>
 as a top-level object becomes:
-
 <pre>{"alice": [{
     "$" : "bob", 
     "@xmnls" : {
         "$": "http://some-namespace",
         "charlie": "http://some-other-namespace"}]}</pre>
-
 Unlike BadgerFish, this <code>@xmlns</code> in only added to the root object.
 
-*  Rule 7: prefixes in an element or attribute name is just treated as part of the name (no substitution of the URL or cropping of the element name to exclude the prefix.
+* Rule 7: prefixes in an element or attribute name is just treated as part of the name (no substitution of the URL or cropping of the element name to exclude the prefix.
 
 *  Rule 8: If an element has children of type <code>meta</code> and these elements have a <code>property</code> attribute that starts with <code>ot:</code> then these meta objects are placed into the element, **not** in a separated <code>meta</code> property of that object. 
 The <code>meta</code> element's property value is prepended with an <code>@</code> and used as the name of the JS property.
