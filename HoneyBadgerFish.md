@@ -3,7 +3,7 @@ As of Jan 31, 2014, the open tree project has decided to move to a specialized f
 The system is a tweaked version of BadgerFish (see below).
 As of Feb 1, 2014, the files in the phylesystem (and therefore the files served by API) are more or less badgerfish JSON.
 
-## Rules for translating a NeXML element to NeXSON
+## Rules for translating a NeXML element to NexSON
 The XML tree will be mirrored as a tree of JS objects.
 The topmost object contains the root of the XML tree.
 Each element in the NeXML is processed using the following rules, such that an XML element becomes an JS object inside its parent.
