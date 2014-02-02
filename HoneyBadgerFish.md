@@ -68,16 +68,18 @@ Reverse translation is possible by relying on:
 # Cleanliness vs generality
 
 Rule 8 and 9 are the biggest deviations from BadgerFish.
+We could be more general by adding other types of <code>meta</code> objects to the parent object, but we are less sure that there won't be name clashes with subelements, and we don't know the expected number for generic meta properties.
+
+Putting the properties into a <code>meta</code> sub-object with the BadgerFish convention for dealing with cardinality, may be a good compromise.
+Then we would not have to worry about name clashes with subelements.
 
 # BadgerFish
-
 
 BadgerFish is one of several schemes for rendering XML as JSON. Several sites, including a site that appears to be the [original](http://badgerfish.ning.com "wikilink"), and several refinements were consulted in developing the mapping appropriate for NeXML.
 
 Correctness of translation was verified by using a [backtranslator](http://dropbox.ashlock.us/open311/json-xml/ "wikilink") and validating the resulting XML using the validator on the [NeXML home page](http://nexml.org/ "wikilink").
 
 # Justification for straying from BadgerFish
-
 
 We were straying from strict BadgerFish by not emitting the active XML namespaces in each object, and occasionally omitting the "datatype" for "meta" elements.
 
