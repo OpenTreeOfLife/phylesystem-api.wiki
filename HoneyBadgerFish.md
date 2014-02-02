@@ -8,13 +8,13 @@ The XML tree will be mirrored as a tree of JS objects.
 The topmost object contains the root of the XML tree.
 Each element in the NeXML is processed using the following rules, such that an XML element becomes an JS object inside its parent.
 
-*  The name of the property in the parent object is the element name.
+*  Rule 1: The name of the property in the parent object is the element name.
 
-*  The text value of the element is contained in the <code>$</code> property of the object. If the value is text, whitespace is stripped from the ends. If the text value is  broken up by intervening elements, the <code>$</code> of the object is produced by stripping leading and trailing whitespace and then concatenating the text.
+*  Rule 2: The text value of the element is contained in the <code>$</code> property of the object. If the value is text, whitespace is stripped from the ends. If the text value is  broken up by intervening elements, the <code>$</code> of the object is produced by stripping leading and trailing whitespace and then concatenating the text.
 
-*  A nested element in XML maps to a property-name with the element name (as indicated in step 1), and the value being an array of objects. If there are 5 child elements of the same XML element name, then the property in JSON will be an array with 5 elements.
+*  Rule 3: A nested element in XML maps to a property-name with the element name (as indicated in step 1), and the value being an array of objects. If there are 5 child elements of the same XML element name, then the property in JSON will be an array with 5 elements.
 
-*  XML attributes become properties of the object with a name that is a prefix of <code>@</code> before the property name. So:
+*  Rule 4: XML attributes become properties of the object with a name that is a prefix of <code>@</code> before the property name. So:
 
 <code>&lt;alice charlie="david"&gt;bob&lt;/alice&gt;</code>
 
@@ -24,7 +24,7 @@ at the top level would become:
     "$" : "bob", 
     "@charlie" : "david" }]}</pre>
 
-* As with BadgerFish, the default namespace becomes the <code>$</code> property of an <code>@xmlns</code> object, and other namespaces become properties of that object.
+* Rule 6: As with BadgerFish, the default namespace becomes the <code>$</code> property of an <code>@xmlns</code> object, and other namespaces become properties of that object.
 The names of the properties are the names of XML namespaces without the "xslns:" qualifier. So
 
 <code>&lt;alice xmlns="http://some-namespace" xmlns:charlie="http://some-other-namespace"&gt;bob&lt;/alice&gt;</code>
@@ -39,17 +39,23 @@ as a top-level object becomes:
 
 Unlike BadgerFish, this <code>@xmlns</code> in only added to the root object.
 
-*  prefixes in an element or attribute name is just treated as part of the name (no substitution of the URL or cropping of the element name to exclude the prefix.
+*  Rule 7: prefixes in an element or attribute name is just treated as part of the name (no substitution of the URL or cropping of the element name to exclude the prefix.
 
-*  If an element has children of type <code>meta</code> and these elements have a <code>property</code> attribute that starts with <code>ot:</code> then these meta objects are placed into the element, **not** in a separated <code>meta</code> property of that object. 
+*  Rule 8: If an element has children of type <code>meta</code> and these elements have a <code>property</code> attribute that starts with <code>ot:</code> then these meta objects are placed into the element, **not** in a separated <code>meta</code> property of that object. 
 The <code>meta</code> element's property value is prepended with an <code>@</code> and used as the name of the JS property.
 The value of this property depends on what type of <code>ot:</code> property it holds:
 
-  *  If the property has <code>xsi:type=nex:LiteralMeta</code> and it can only occur 1 time in an element, then the value is the corresponding JS type as the appropriate JS primitive type.
+  *  Rule 8A: If the property has <code>xsi:type=nex:LiteralMeta</code> and it can only occur 1 time in an element, then the value is the corresponding JS type as the appropriate JS primitive type.
 
-  *   If the property has <code>xsi:type=nex:LiteralMeta</code> and it can only occur multiple times, then the value will be an array of the appropriate JS primitive types.
+  *  Rule 8B: If the property has <code>xsi:type=nex:LiteralMeta</code> and it can only occur multiple times, then the value will be an array of the appropriate JS primitive types.
+
+  *  Rule 8C: If the property has <code>xsi:type=nex:ResourceMeta</code> and it can only occur 1 time in an element, then the value is a JS object with a <code>@rel</code> property (from the <code>rel</code> attribute) and either a <code>@href</code> (when the value is in the <code>href</code> attribute in XML) or <code>$</code> in the case of nested <code>meta</code> elements. 
+
+  *  Rule 8D:  If the property has <code>xsi:type=nex:ResourceMeta</code> and it can occur multiple times, then the value will be an array of objects like those described in 8C.
 
 
+The implication fo 8C and 8D is that the "primary" meta is handled differently from nested metas. We currently do not have any nested metas in our corpus, so we haven't thought much about this.
+ 
 # BadgerFish
 
 
