@@ -76,7 +76,7 @@ Reverse translation is possible by relying on:
     &lt;otu about="#otu88801" id="otu88801" label="Ancyromonas sigmoides"&gt;
       &lt;meta property="ot:ottId" xsi:type="nex:LiteralMeta" datatype="xsd:integer"&gt;415973&lt;/meta&gt;
       &lt;meta property="ot:originalLabel" xsi:type="nex:LiteralMeta" datatype="xsd:string"&gt;Ancyromonas sigmoides&lt;/meta&gt;
-      &lt;meta content="7002" datatype="xsd:long" id="meta4912423" property="tb:identifier.taxon" xsi:type="nex:LiteralMeta"/&gt;
+      &lt;meta content="7002" datatype="xsd:long" id="m0" property="tb:identifier.taxon" xsi:type="nex:LiteralMeta"/&gt;
     &lt;/otu&gt;
   &lt;/otus&gt;
 &lt;/nex:nexml&gt;
@@ -99,7 +99,13 @@ becomes:
       "@id": "otu88801", 
       "@label": "Ancyromonas sigmoides", 
       "@ot:originalLabel": "Ancyromonas sigmoides", 
-      "@ot:ottId": 415973
+      "@ot:ottId": 415973,
+      "meta": {
+        "@tb:identifier.taxon" : {
+          "$": 7002, 
+          "@id": "m0"
+        } 
+      }
     }]
   }]
 }
@@ -160,7 +166,7 @@ Yet another possibility would be to put these meta key-value pairs in the parent
   "meta": {
     "@tb:identifier.taxon" : {
       "$": 7002, 
-      "@id": "meta4912423"
+      "@id": "m0"
     } 
   }
 }]
