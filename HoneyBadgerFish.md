@@ -91,7 +91,6 @@ becomes:
   "otus": [{
     "@id": "o1", 
     "otu": [{
-      "@about": "#otu88801", 
       "@id": "otu88801", 
       "@label": "Ancyromonas sigmoides", 
       "@ot:originalLabel": "Ancyromonas sigmoides", 
