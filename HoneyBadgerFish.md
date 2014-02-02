@@ -1,5 +1,7 @@
 As of Jan 31, 2014, the open tree project has decided to move to a specialized form of mapping NeXML to JSON.  This is not implemented yet.
 
+The <code>ot:*</code> key-value pairs that the Open Tree project is using to add extra info are documented on the [NexSON](./NexSON) page.
+
 The system is a tweaked version of BadgerFish (see below).
 As of Feb 1, 2014, the files in the phylesystem (and therefore the files served by API) are more or less badgerfish JSON.
 
