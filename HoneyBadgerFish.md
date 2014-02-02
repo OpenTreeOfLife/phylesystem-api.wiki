@@ -48,6 +48,7 @@ The value of this property depends on what type of <code>ot:</code> property it 
 
   *  Rule 7D:  If the property has <code>xsi:type=nex:ResourceMeta</code> and it can occur multiple times, then the value will be an array of objects like those described in 8C.
 
+  *  Rule 7E: If the <code>meta</code> element has an <code>id</code> attribute, then it cannot be mapped to a primitive type (because that would lose the ID). So the object, is serialized as an element with the primitive value in the <code>$</code> property.
 
 The implication of 7C and 7D is that the "primary" meta is handled differently from nested metas. We currently do not have any nested metas in our corpus, so we haven't thought much about this.
 
@@ -56,7 +57,10 @@ Reverse translation is possible by relying on:
 1.  the presence/absence of the <code>@rel</code> property as an indication of ResourceMeta/LiteralMeta, and
 2.  the fact that we think that we go from JS type to a valid <code>datatype</code> attribute in XML. This would break down if it were important to distinguish like things like <code>xsd:float</code> and <code>xsd:double</code>, but we do not believe that there are cases in which this is needed.
 
-*  Rule 8: if there is an <code>about</code> attribute with a value that refers to the same element's <code>id</code>, then a <code>@about</code> is not present in the JSON. In the JSON to NeXML conversion, this redundant information can be added for each of the objects in NeXML that have IDs. 
+*  Rule 8: <code>meta</code> objects for which the <code>property</code> field does not start with "ot:" are elements in a meta object. The property is the key, and the object serialized follow the same rules as in 7. The only difference is that are put in the <code>meta</code> object.
+
+*  Rule 9: if there is an <code>about</code> attribute with a value that refers to the same element's <code>id</code>, then a <code>@about</code> is not present in the JSON. In the JSON to NeXML conversion, this redundant information can be added for each of the objects in NeXML that have IDs. 
+
 
 ## Example
 
@@ -72,6 +76,7 @@ Reverse translation is possible by relying on:
     &lt;otu about="#otu88801" id="otu88801" label="Ancyromonas sigmoides"&gt;
       &lt;meta property="ot:ottId" xsi:type="nex:LiteralMeta" datatype="xsd:integer"&gt;415973&lt;/meta&gt;
       &lt;meta property="ot:originalLabel" xsi:type="nex:LiteralMeta" datatype="xsd:string"&gt;Ancyromonas sigmoides&lt;/meta&gt;
+      &lt;meta content="7002" datatype="xsd:long" id="meta4912423" property="tb:identifier.taxon" xsi:type="nex:LiteralMeta"/&gt;
     &lt;/otu&gt;
   &lt;/otus&gt;
 &lt;/nex:nexml&gt;
