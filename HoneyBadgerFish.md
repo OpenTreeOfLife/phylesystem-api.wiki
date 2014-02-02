@@ -55,7 +55,12 @@ The value of this property depends on what type of <code>ot:</code> property it 
 
 
 The implication fo 8C and 8D is that the "primary" meta is handled differently from nested metas. We currently do not have any nested metas in our corpus, so we haven't thought much about this.
- 
+
+Note that the type hints (<code>datatype</code> and <code>xsi:type</code> attributes) are not present in the JSON.
+Reverse translation is possible by relying on:
+1.  the presence/absence of the <code>@rel</code> property as an indication of ResourceMeta/LiteralMeta, and
+2.  the fact that we think that we go from JS type to a valid <code>datatype</code> attribute in XML. This would break down if it were important to distinguish like things like <code>xsd:float</code> and <code>xsd:double</code>, but we do not believe that there are cases in which this is needed.
+
 # BadgerFish
 
 
