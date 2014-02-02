@@ -26,7 +26,7 @@ at the top level would become:
     "$" : "bob", 
     "@charlie" : "david" }]}</pre>
 
-* Rule 6: As with BadgerFish, the default namespace becomes the <code>$</code> property of an <code>@xmlns</code> object, and other namespaces become properties of that object.
+*  Rule 6: As with BadgerFish, the default namespace becomes the <code>$</code> property of an <code>@xmlns</code> object, and other namespaces become properties of that object.
 The names of the properties are the names of XML namespaces without the "xslns:" qualifier. So
 
 <code>&lt;alice xmlns="http://some-namespace" xmlns:charlie="http://some-other-namespace"&gt;bob&lt;/alice&gt;</code>
@@ -63,7 +63,7 @@ Reverse translation is possible by relying on:
 1.  the presence/absence of the <code>@rel</code> property as an indication of ResourceMeta/LiteralMeta, and
 2.  the fact that we think that we go from JS type to a valid <code>datatype</code> attribute in XML. This would break down if it were important to distinguish like things like <code>xsd:float</code> and <code>xsd:double</code>, but we do not believe that there are cases in which this is needed.
 
-* Rule 9: if there is an <code>about</code> attribute with a value that refers to the same element's <code>id</code>, then a <code>@about</code> is not present in the JSON. In the JSON to NeXML conversion, this redundant information can be added for each of the objects in NeXML that have IDs. 
+*  Rule 9: if there is an <code>about</code> attribute with a value that refers to the same element's <code>id</code>, then a <code>@about</code> is not present in the JSON. In the JSON to NeXML conversion, this redundant information can be added for each of the objects in NeXML that have IDs. 
 
 ## Example
 
