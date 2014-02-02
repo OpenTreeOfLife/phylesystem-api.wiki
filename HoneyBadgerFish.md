@@ -64,8 +64,10 @@ Reverse translation is possible by relying on:
 2.  the fact that we think that we go from JS type to a valid <code>datatype</code> attribute in XML. This would break down if it were important to distinguish like things like <code>xsd:float</code> and <code>xsd:double</code>, but we do not believe that there are cases in which this is needed.
 
 * Rule 9: if there is an <code>about</code> attribute with a value that refers to the same element's <code>id</code>, then a <code>@about</code> is not present in the JSON. In the JSON to NeXML conversion, this redundant information can be added for each of the objects in NeXML that have IDs. 
+
 # Cleanliness vs generality
 
+Rule 8 and 9 are the biggest deviations from BadgerFish.
 
 # BadgerFish
 
