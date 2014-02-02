@@ -138,6 +138,9 @@ becomes: **Translations of this example are not complete. Work in progress**
 </pre>
 # Cleanliness vs generality
 
+***
+**Warning: this section is REALLY in flux, ...**
+***
 Rule 7 and 8 are the biggest deviations from BadgerFish.
 We could be more general by applyting the special handling to more types of <code>meta</code> objects (not those with properties starting with "ot:").
 In such cases, we are less sure that there won't be name clashes with subelements, and we don't know the expected number for generic meta properties.
