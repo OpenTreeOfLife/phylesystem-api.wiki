@@ -19,14 +19,12 @@ Each element in the NeXML is processed using the following rules, such that an X
 *  Rule 4: XML attributes become properties of the object with a name that is a prefix of <code>@</code> before the property name. So:
 
 <code>&lt;alice charlie="david"&gt;bob&lt;/alice&gt;</code>
-
 at the top level would become:
-
 <pre>{"alice": [{
     "$" : "bob", 
     "@charlie" : "david" }]}</pre>
 
-*  Rule 6: As with BadgerFish, the default namespace becomes the <code>$</code> property of an <code>@xmlns</code> object, and other namespaces become properties of that object.
+*  Rule 5: As with BadgerFish, the default namespace becomes the <code>$</code> property of an <code>@xmlns</code> object, and other namespaces become properties of that object.
 The names of the properties are the names of XML namespaces without the "xmlns:" qualifier. So
 <pre>&lt;alice xmlns="http://some-namespace" xmlns:charlie="http://some-other-namespace"&gt;bob&lt;/alice&gt;</pre>
 as a top-level object becomes:
@@ -37,29 +35,29 @@ as a top-level object becomes:
         "charlie": "http://some-other-namespace"}]}</pre>
 Unlike BadgerFish, this <code>@xmlns</code> in only added to the root object.
 
-* Rule 7: prefixes in an element or attribute name is just treated as part of the name (no substitution of the URL or cropping of the element name to exclude the prefix.
+* Rule 6: prefixes in an element or attribute name is just treated as part of the name (no substitution of the URL or cropping of the element name to exclude the prefix.
 
-*  Rule 8: If an element has children of type <code>meta</code> and these elements have a <code>property</code> attribute that starts with <code>ot:</code> then these meta objects are placed into the element, **not** in a separated <code>meta</code> property of that object. 
+*  Rule 7: If an element has children of type <code>meta</code> and these elements have a <code>property</code> attribute that starts with <code>ot:</code> then these meta objects are placed into the element, **not** in a separated <code>meta</code> property of that object. 
 The <code>meta</code> element's property value is prepended with an <code>@</code> and used as the name of the JS property.
 The value of this property depends on what type of <code>ot:</code> property it holds:
 
-  *  Rule 8A: If the property has <code>xsi:type=nex:LiteralMeta</code> and it can only occur 1 time in an element, then the value is the corresponding JS type as the appropriate JS primitive type.
+  *  Rule 7A: If the property has <code>xsi:type=nex:LiteralMeta</code> and it can only occur 1 time in an element, then the value is the corresponding JS type as the appropriate JS primitive type.
 
-  *  Rule 8B: If the property has <code>xsi:type=nex:LiteralMeta</code> and it can only occur multiple times, then the value will be an array of the appropriate JS primitive types.
+  *  Rule 7B: If the property has <code>xsi:type=nex:LiteralMeta</code> and it can only occur multiple times, then the value will be an array of the appropriate JS primitive types.
 
-  *  Rule 8C: If the property has <code>xsi:type=nex:ResourceMeta</code> and it can only occur 1 time in an element, then the value is a JS object with a <code>@rel</code> property (from the <code>rel</code> attribute) and either a <code>@href</code> (when the value is in the <code>href</code> attribute in XML) or <code>$</code> in the case of nested <code>meta</code> elements. 
+  *  Rule 7C: If the property has <code>xsi:type=nex:ResourceMeta</code> and it can only occur 1 time in an element, then the value is a JS object with a <code>@rel</code> property (from the <code>rel</code> attribute) and either a <code>@href</code> (when the value is in the <code>href</code> attribute in XML) or <code>$</code> in the case of nested <code>meta</code> elements. 
 
-  *  Rule 8D:  If the property has <code>xsi:type=nex:ResourceMeta</code> and it can occur multiple times, then the value will be an array of objects like those described in 8C.
+  *  Rule 7D:  If the property has <code>xsi:type=nex:ResourceMeta</code> and it can occur multiple times, then the value will be an array of objects like those described in 8C.
 
 
-The implication of 8C and 8D is that the "primary" meta is handled differently from nested metas. We currently do not have any nested metas in our corpus, so we haven't thought much about this.
+The implication of 7C and 7D is that the "primary" meta is handled differently from nested metas. We currently do not have any nested metas in our corpus, so we haven't thought much about this.
 
 Note that the type hints (<code>datatype</code> and <code>xsi:type</code> attributes) are not present in the JSON.
 Reverse translation is possible by relying on:
 1.  the presence/absence of the <code>@rel</code> property as an indication of ResourceMeta/LiteralMeta, and
 2.  the fact that we think that we go from JS type to a valid <code>datatype</code> attribute in XML. This would break down if it were important to distinguish like things like <code>xsd:float</code> and <code>xsd:double</code>, but we do not believe that there are cases in which this is needed.
 
-*  Rule 9: if there is an <code>about</code> attribute with a value that refers to the same element's <code>id</code>, then a <code>@about</code> is not present in the JSON. In the JSON to NeXML conversion, this redundant information can be added for each of the objects in NeXML that have IDs. 
+*  Rule 8: if there is an <code>about</code> attribute with a value that refers to the same element's <code>id</code>, then a <code>@about</code> is not present in the JSON. In the JSON to NeXML conversion, this redundant information can be added for each of the objects in NeXML that have IDs. 
 
 ## Example
 
@@ -106,7 +104,7 @@ becomes:
 </pre>
 # Cleanliness vs generality
 
-Rule 8 and 9 are the biggest deviations from BadgerFish.
+Rule 7 and 8 are the biggest deviations from BadgerFish.
 We could be more general by adding other types of <code>meta</code> objects to the parent object, but we are less sure that there won't be name clashes with subelements, and we don't know the expected number for generic meta properties.
 
 Putting the properties into a <code>meta</code> sub-object with the BadgerFish convention for dealing with cardinality, may be a good compromise.
