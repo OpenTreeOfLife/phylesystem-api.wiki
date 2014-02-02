@@ -1,4 +1,3 @@
-
 ***
 **Warning: still in flux, as MTH discovers more wrinkles while looking through treebase files...**
 ***
@@ -68,22 +67,39 @@ Reverse translation is possible by relying on:
 
 
 ## Example
-
+The NeXML snippet below was pieced together from multiple files. So it does not make sense biologically, but it was constructed to be valid NeXML and to show a diversity of the meta cases that introduce complexity:
+*  <code>ot:tag</code> and <code>ot:candidateTreeForSynthesis</code> are allowed to occur multiple times
+*  there are meta elements (pulled from treebase files) that have <code>id</code> attributes (and skos:closeMatch occurs multiple times)
 <pre>
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 &lt;nex:nexml
   xmlns:nex="http://www.nexml.org/2009"
   xmlns="http://www.nexml.org/2009"
   version="0.9"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
   xmlns:ot="http://purl.org/opentree/nexson"
-  xmlns:xsd="http://www.w3.org/2001/XMLSchema#"&gt;
-   &lt;otus id="o1"&gt;
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+  xmlns:tb="http://purl.org/phylo/treebase/2.0/terms#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"&gt;
+   &lt;meta property="ot:tag" xsi:type="nex:LiteralMeta" datatype="xsd:string"&gt;cpDNA&lt;/meta&gt;
+   &lt;meta property="ot:tag" xsi:type="nex:LiteralMeta" datatype="xsd:string"&gt;ingroup added&lt;/meta&gt;
+   &lt;meta property="ot:candidateTreeForSynthesis" xsi:type="nex:LiteralMeta" datatype="xsd:string"&gt;tr1&lt;/meta&gt;
+   &lt;otus id="ob1"&gt;
     &lt;otu about="#otu88801" id="otu88801" label="Ancyromonas sigmoides"&gt;
       &lt;meta property="ot:ottId" xsi:type="nex:LiteralMeta" datatype="xsd:integer"&gt;415973&lt;/meta&gt;
       &lt;meta property="ot:originalLabel" xsi:type="nex:LiteralMeta" datatype="xsd:string"&gt;Ancyromonas sigmoides&lt;/meta&gt;
       &lt;meta content="7002" datatype="xsd:long" id="m0" property="tb:identifier.taxon" xsi:type="nex:LiteralMeta"/&gt;
+      &lt;meta href="http://purl.uniprot.org/taxonomy/94215" id="meta4912509" rel="skos:closeMatch" xsi:type="nex:ResourceMeta"/&gt;
+      &lt;meta href="http://purl.uniprot.org/taxonomy/102624" id="meta4912517" rel="skos:closeMatch" xsi:type="nex:ResourceMeta"/&gt;
     &lt;/otu&gt;
   &lt;/otus&gt;
+  &lt;trees id="tb1" otus="ob1"&gt;
+    &lt;tree id="tr1"  xsi:type="nex:FloatTree"&gt;
+      &lt;node id="n1" otu="otu88801"/&gt;
+      &lt;node id="n0"/&gt;
+      &lt;edge id="e0" source="n0" target="n1"/&gt;
+    &lt;/tree&gt;
+  &lt;/trees&gt;
 &lt;/nex:nexml&gt;
 </pre>
 becomes:
