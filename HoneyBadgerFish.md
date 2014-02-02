@@ -156,8 +156,7 @@ Yet another possibility would be to put these meta key-value pairs in the parent
   "meta": {
     "@tb:identifier.taxon" : {
       "$": 7002, 
-      "@id": "meta4912423", 
-      "@property":
+      "@id": "meta4912423"
     } 
   }
 }]
