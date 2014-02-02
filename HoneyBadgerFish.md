@@ -70,6 +70,9 @@ Reverse translation is possible by relying on:
 The NeXML snippet below was pieced together from multiple files. So it **does not make sense** biologically. It was constructed to be valid NeXML and to show a diversity of the meta cases that introduce complexity:
 *  <code>ot:tag</code> and <code>ot:candidateTreeForSynthesis</code> are allowed to occur multiple times
 *  there are meta elements (pulled from treebase files) that have <code>id</code> attributes (and skos:closeMatch occurs multiple times)
+
+The version-controlled home for the file is at https://github.com/OpenTreeOfLife/api.opentreeoflife.org/blob/roundtrip2xml/nexson-validator/tests/nexml/otu.xml
+
 <pre>
 &lt;?xml version="1.0" encoding="UTF-8"?&gt;
 &lt;nex:nexml
@@ -103,7 +106,7 @@ The NeXML snippet below was pieced together from multiple files. So it **does no
   &lt;/trees&gt;
 &lt;/nex:nexml&gt;
 </pre>
-becomes:
+becomes: **Translations of this example are not complete. Work in progress**
 <pre>
 {
 "nex:nexml": {
