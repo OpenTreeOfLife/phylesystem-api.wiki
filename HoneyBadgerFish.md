@@ -67,7 +67,7 @@ Reverse translation is possible by relying on:
 
 
 ## Example
-The NeXML snippet below was pieced together from multiple files. So it does not make sense biologically, but it was constructed to be valid NeXML and to show a diversity of the meta cases that introduce complexity:
+The NeXML snippet below was pieced together from multiple files. So it **does not make sense** biologically. It was constructed to be valid NeXML and to show a diversity of the meta cases that introduce complexity:
 *  <code>ot:tag</code> and <code>ot:candidateTreeForSynthesis</code> are allowed to occur multiple times
 *  there are meta elements (pulled from treebase files) that have <code>id</code> attributes (and skos:closeMatch occurs multiple times)
 <pre>
@@ -88,6 +88,7 @@ The NeXML snippet below was pieced together from multiple files. So it does not 
     &lt;otu about="#otu88801" id="otu88801" label="Ancyromonas sigmoides"&gt;
       &lt;meta property="ot:ottId" xsi:type="nex:LiteralMeta" datatype="xsd:integer"&gt;415973&lt;/meta&gt;
       &lt;meta property="ot:originalLabel" xsi:type="nex:LiteralMeta" datatype="xsd:string"&gt;Ancyromonas sigmoides&lt;/meta&gt;
+      &lt;meta href="http://dx.doi.org/10.3732/ajb.94.12.2026" rel="ot:studyPublication" xsi:type="nex:ResourceMeta"/&gt;
       &lt;meta content="7002" datatype="xsd:long" id="m0" property="tb:identifier.taxon" xsi:type="nex:LiteralMeta"/&gt;
       &lt;meta href="http://purl.uniprot.org/taxonomy/94215" id="meta4912509" rel="skos:closeMatch" xsi:type="nex:ResourceMeta"/&gt;
       &lt;meta href="http://purl.uniprot.org/taxonomy/102624" id="meta4912517" rel="skos:closeMatch" xsi:type="nex:ResourceMeta"/&gt;
