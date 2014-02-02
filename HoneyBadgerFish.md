@@ -151,13 +151,13 @@ Yet another possibility would be to put these meta key-value pairs in the parent
   "@label": "Ancyromonas sigmoides", 
   "@ot:originalLabel": "Ancyromonas sigmoides", 
   "@ot:ottId": 415973, 
-  "meta": [{
-    "@content": "7002", 
-    "@datatype": "xsd:long", 
-    "@id": "meta4912423", 
-    "@property": "tb:identifier.taxon", 
-    "@xsi:type": "nex:LiteralMeta"
-  }]
+  "meta": {
+    "@tb:identifier.taxon" : {
+      "$": 7002, 
+      "@id": "meta4912423", 
+      "@property":
+    } 
+  }
 }]
 </pre>
 This has the disadvantage of forcing the client to check in multiple places, because we cannot say which meta items will have or will lack an ID.
