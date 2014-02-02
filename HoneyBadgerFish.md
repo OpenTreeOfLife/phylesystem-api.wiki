@@ -17,7 +17,6 @@ Each element in the NeXML is processed using the following rules, such that an X
 *  Rule 3: A nested element in XML maps to a property-name with the element name (as indicated in step 1), and the value being an array of objects. If there are 5 child elements of the same XML element name, then the property in JSON will be an array with 5 elements.
 
 *  Rule 4: XML attributes become properties of the object with a name that is a prefix of <code>@</code> before the property name. So:
-
 <code>&lt;alice charlie="david"&gt;bob&lt;/alice&gt;</code>
 at the top level would become:
 <pre>{"alice": [{
