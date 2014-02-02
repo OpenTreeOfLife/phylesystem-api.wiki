@@ -17,6 +17,10 @@ MetaData
 OpenTree's NexSON metadata vocabulary uses the URI prefix <span style="font-family: 'Courier New',Courier,monospace;"><http://purl.org/opentree-terms>\#</span>, which is abbreviated to <span style="font-family: 'Courier New',Courier,monospace;">ot:</span>. The vocabulary consists of a number of predicates, and a set of terms specifying a choice of values for a particular predicate. The predicates and the types of their values are listed in Table I.
 
 ###Table I. Predicate Vocabulary
+
+
+Currently only the <code>ot:tag</code> and the <code>ot:candidateTreeForSynthesis</code> meta predicates can be found more than one time in an element. 
+This information affects the syntax used in the new (and not yet implemented) [mapping between XML and JSON](./HoneyBadgerFish)
  
 Element | Name | Type | Description
 --------|------|------|------------
