@@ -65,6 +65,23 @@ Reverse translation is possible by relying on:
 
 * Rule 9: if there is an <code>about</code> attribute with a value that refers to the same element's <code>id</code>, then a <code>@about</code> is not present in the JSON. In the JSON to NeXML conversion, this redundant information can be added for each of the objects in NeXML that have IDs. 
 
+## Example
+<pre>
+&lt;&gt;nex:nexml
+  xmlns:nex="http://www.nexml.org/2009"
+  xmlns="http://www.nexml.org/2009"
+  version="0.9"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:ot="http://purl.org/opentree/nexson"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema#"&gt;
+   &lt;otus id="o1"&gt;
+    &lt;otu about="#otu88801" id="otu88801" label="Ancyromonas sigmoides"&gt;
+      &lt;meta property="ot:ottId" xsi:type="nex:LiteralMeta" datatype="xsd:integer"&gt;415973&lt;/meta&gt;
+      &lt;meta property="ot:originalLabel" xsi:type="nex:LiteralMeta" datatype="xsd:string"&gt;Ancyromonas sigmoides&lt;/meta&gt;
+    &lt;/otu&gt;
+  &lt;/otus&gt;
+&lt;/nex:nexml&gt;
+</pre>
 # Cleanliness vs generality
 
 Rule 8 and 9 are the biggest deviations from BadgerFish.
