@@ -106,6 +106,8 @@ becomes:
 Rule 7 and 8 are the biggest deviations from BadgerFish.
 We could be more general by adding other types of <code>meta</code> objects to the parent object, but we are less sure that there won't be name clashes with subelements, and we don't know the expected number for generic meta properties.
 
+### Primitive values in a <code>meta</code>
+
 Putting the properties into a single <code>meta</code> sub-object with the BadgerFish convention for dealing with cardinality, may be a good compromise.
 Then we would not have to worry about name clashes with subelements.
 The <code>otu</code> part of the example above would then become:
@@ -120,7 +122,10 @@ The <code>otu</code> part of the example above would then become:
       }
     }]
 </pre>
-Some TreeBase <code>meta</code> object do have IDs. Presumably we'd want to retain those, so perhaps we do have to deal with the properties of <code>meta</code> being full objects:
+
+### Object values in <code>meta</code>
+
+Some TreeBase <code>meta</code> object do have IDs. If we want to retain those IDs, we'd probably have to deal with the properties of <code>meta</code> being full objects:
 <pre>
     "otu": [{
       "@about": "#otu88801", 
@@ -137,7 +142,28 @@ Some TreeBase <code>meta</code> object do have IDs. Presumably we'd want to reta
     }]
 </pre>
 
-I
+
+Yet another possibility would be to put these meta key-value pairs in the parent object (as described above) when they lack a ID, and put them in the meta array when they have an ID:
+<pre>
+"otu": [{
+  "@about": "#otu88801", 
+  "@id": "otu88801", 
+  "@label": "Ancyromonas sigmoides", 
+  "@ot:originalLabel": "Ancyromonas sigmoides", 
+  "@ot:ottId": 415973, 
+  "meta": [{
+    "@content": "7002", 
+    "@datatype": "xsd:long", 
+    "@id": "meta4912423", 
+    "@property": "tb:identifier.taxon", 
+    "@xsi:type": "nex:LiteralMeta"
+  }]
+}]
+</pre>
+This has the disadvantage of forcing the client to check in multiple places, because we cannot say which meta items will have or will lack an ID.
+
+
+
 # BadgerFish
 
 BadgerFish is one of several schemes for rendering XML as JSON. Several sites, including a site that appears to be the [original](http://badgerfish.ning.com "wikilink"), and several refinements were consulted in developing the mapping appropriate for NeXML.
