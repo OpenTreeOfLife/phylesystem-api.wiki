@@ -107,7 +107,7 @@ Rule 7 and 8 are the biggest deviations from BadgerFish.
 We could be more general by applyting the special handling to more types of <code>meta</code> objects (not those with properties starting with "ot:").
 In such cases, we are less sure that there won't be name clashes with subelements, and we don't know the expected number for generic meta properties.
 
-### Primitive values in a <code>meta</code>
+### Alternative 1: Primitive values in a <code>meta</code>
 
 Putting the properties into a single <code>meta</code> sub-object with the BadgerFish convention for dealing with cardinality, may be a good compromise.
 Then we would not have to worry about name clashes with subelements.
@@ -124,7 +124,7 @@ The <code>otu</code> part of the example above would then become:
     }]
 </pre>
 
-### Object values in <code>meta</code>
+### Alternative 2: Object values in <code>meta</code>
 
 Some TreeBase <code>meta</code> object do have IDs. If we want to retain those IDs, we'd probably have to deal with the properties of <code>meta</code> being full objects:
 <pre>
@@ -143,6 +143,7 @@ Some TreeBase <code>meta</code> object do have IDs. If we want to retain those I
     }]
 </pre>
 
+### Alternative 3: primitive values in object; full objects-as-values in meta
 
 Yet another possibility would be to put these meta key-value pairs in the parent object (as described above) when they lack a ID, and put them in the meta array when they have an ID:
 <pre>
