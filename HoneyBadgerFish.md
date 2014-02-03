@@ -244,21 +244,57 @@ A snippet of this transformation would be:
 
 ### Alternative 2: Object values in <code>meta</code>
 
-Some TreeBase <code>meta</code> object do have IDs. If we want to retain those IDs, we'd probably have to deal with the properties of <code>meta</code> being full objects:
-<pre>
-    "otu": [{
-      "@about": "#otu88801", 
-      "@id": "otu88801", 
-      "@label": "Ancyromonas sigmoides", 
-      "meta": {
-        "@ot:originalLabel": {
-            "$": "Ancyromonas sigmoides"
-        },
-        "@ot:ottId": {
-            "$": 415973
-        }
+The previous schemes suffer from the fact that the value in a key-value pair could be the primitive value, or it could be an object (with the value in "$" or "@href"). From a client's perspective, you may be able to detect whether "href" or "$" will be used to hold the value in the object notation (based on whether or not it is a ResourceMeta or LiteralMeta). 
+But the clients cannot predict whether a primitive value will be replaced with a full object (because an <code>id</code> attribute is present, for instance).
+
+So we could make the JSON more predictable by always using the object notation (thus relieving the clients from the responsibility of writing a cascading function to return the value).
+
+<pre>    "meta": {
+      "@ot:candidateTreeForSynthesis": [{
+          "$": "tr1"
+        }
+      ], 
+      "@ot:tag": [{
+          "$": "cpDNA"
+        },{
+          "$": "ingroup added"
+        }
+      ]
+    }, 
+    "otus": [{
+        "@id": "ob1", 
+        "otu": [{
+            "@about": "#otu88801", 
+            "@id": "otu88801", 
+            "@label": "Ancyromonas sigmoides", 
+            "meta": {
+              "@ot:originalLabel": {
+                "$": "Ancyromonas sigmoides"
+              }, 
+              "@ot:ottId": {
+                "$": 415973
+              }, 
+              "@ot:studyPublication": {
+                "@href": "http://dx.doi.org/10.3732/ajb.94.12.2026"
+              }, 
+              "@skos:closeMatch": [{
+                  "@href": "http://purl.uniprot.org/taxonomy/94215", 
+                  "@id": "meta4912509"
+                },{
+                  "@href": "http://purl.uniprot.org/taxonomy/102624", 
+                  "@id": "meta4912517"
+                }
+              ], 
+              "@tb:identifier.taxon": [{
+                  "$": 7002, 
+                  "@id": "m0"
+                }
+              ]
+            }
+          }
+        ]
       }
-    }]
+    ],
 </pre>
 
 ### Alternative 3: primitive values in object; full objects-as-values in meta
