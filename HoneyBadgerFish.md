@@ -1,5 +1,13 @@
 As of Jan 31, 2014, the open tree project has decided to move to a specialized form of mapping NeXML to JSON.  This is not implemented yet.
 
+Below, asuggestion and 3 alternatives are presented. More are certainly possible. The alternatives are similar. They have the feature of using the value of the “property” (or “rel”) attribute as the property name in the JSobject; this saves the client from having to loop over the contents of a meta list to find a matching property. The alternatives differ on:
+where the key-value pairs should go: in the parent object or the parent’s meta.
+Should we:
+use a primitive value by default and switch to a full object (with the value in  “$” or “@href”), OR
+always use an object (with a “$” or “@href”) to give the client a more consistent packaging
+Should we exploit or knowledge of the ot: properties to emit them as single (objects or primitives) rather than arrays? If so, should we default all other properties to arrays?
+
+
 The <code>ot:*</code> key-value pairs that the Open Tree project is using to add extra info are documented on the [NexSON](./NexSON) page.
 
 The system is a tweaked version of BadgerFish (see below).
