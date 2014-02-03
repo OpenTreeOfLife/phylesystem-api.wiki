@@ -188,8 +188,21 @@ becomes (there is not much of interest after the <code>otu</code> object):
 ***
 **Warning: this section is REALLY in flux, ...**
 ***
-Rule 7 and 8 are the biggest deviations from BadgerFish.
-We could be more general by applyting the special handling to more types of <code>meta</code> objects (not those with properties starting with "ot:").
+Rule 7 - 9 are the biggest deviations from BadgerFish.
+
+The scheme sketched out above has some ugliness:
+*  "ot:..." properties are handled differently than other meta property types:
+
+  *  The are promoted to the parent object rather than the meta.
+
+  *  If they cannot occur multiple times, the value is an primitive or object (not an array)
+
+* The presence of an <code>id</code> in the meta property changes how the object is serialized (primitive to an object with a <code>$</code> property. We don't expect most <code>ot:*</code> properties to have <code>id</code> attributes, but nothing prevents this from happening.
+
+Correcting these ugly spots suggests several options. Among them are the 3 below.
+
+
+We could be more general by applying the special handling to more types of <code>meta</code> objects (not those with properties starting with "ot:").
 In such cases, we are less sure that there won't be name clashes with subelements, and we don't know the expected number for generic meta properties.
 
 ### Alternative 1: Primitive values in a <code>meta</code>
