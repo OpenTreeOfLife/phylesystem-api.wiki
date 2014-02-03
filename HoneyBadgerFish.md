@@ -48,7 +48,7 @@ The value of this property depends on what type of <code>ot:</code> property it 
 
   *  Rule 7B: If the property has <code>xsi:type=nex:LiteralMeta</code> and it can only occur multiple times, then the value will be an array of the appropriate JS primitive types.
 
-  *  Rule 7C: If the property has <code>xsi:type=nex:ResourceMeta</code> and it can only occur 1 time in an element, then the value is a JS object with a <code>@rel</code> property (from the <code>rel</code> attribute) and either a <code>@href</code> (when the value is in the <code>href</code> attribute in XML) or <code>$</code> in the case of nested <code>meta</code> elements. 
+  *  Rule 7C: If the property has <code>xsi:type=nex:ResourceMeta</code> and it can only occur 1 time in an element, then the value is a JS object with a <code>rel</code> attribute value as the property name and either a <code>@href</code> (when the value is in the <code>href</code> attribute in XML) or <code>$</code> in the case of nested <code>meta</code> elements. 
 
   *  Rule 7D:  If the property has <code>xsi:type=nex:ResourceMeta</code> and it can occur multiple times, then the value will be an array of objects like those described in 8C.
 
