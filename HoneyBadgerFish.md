@@ -61,7 +61,7 @@ Reverse translation is possible by relying on:
 1.  the presence/absence of the <code>@rel</code> property as an indication of ResourceMeta/LiteralMeta, and
 2.  the fact that we think that we go from JS type to a valid <code>datatype</code> attribute in XML. This would break down if it were important to distinguish like things like <code>xsd:float</code> and <code>xsd:double</code>, but we do not believe that there are cases in which this is needed.
 
-*  Rule 8: <code>meta</code> objects for which the <code>property</code> field does not start with "ot:" are elements in a meta object. The property is the key, and the object serialized follow the same rules as in 7. The only difference is that are put in the <code>meta</code> object.
+*  Rule 8: <code>meta</code> objects for which the <code>property</code> field does not start with "ot:" are elements in a meta object. The property is the key, and the object serialized follow the same rules as in 7B or 7D. The only difference is that are put in the <code>meta</code> object. Note that the converter tool does not know the cardinality of these meta objects, so it defaults to assuming that there can be multiple (it makes the value an array).
 
 *  Rule 9: if there is an <code>about</code> attribute with a value that refers to the same element's <code>id</code>, then a <code>@about</code> is not present in the JSON. In the JSON to NeXML conversion, this redundant information can be added for each of the objects in NeXML that have IDs. 
 
