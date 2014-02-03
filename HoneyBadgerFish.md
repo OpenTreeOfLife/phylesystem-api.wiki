@@ -299,23 +299,13 @@ So we could make the JSON more predictable by always using the object notation (
 
 ### Alternative 3: primitive values in object; full objects-as-values in meta
 
-Yet another possibility would be to put these meta key-value pairs in the parent object (as described above) when they lack a ID, and put them in the meta array when they have an ID:
-<pre>
-"otu": [{
-  "@about": "#otu88801", 
-  "@id": "otu88801", 
-  "@label": "Ancyromonas sigmoides", 
-  "@ot:originalLabel": "Ancyromonas sigmoides", 
-  "@ot:ottId": 415973, 
-  "meta": {
-    "@tb:identifier.taxon" : {
-      "$": 7002, 
-      "@id": "m0"
-    } 
-  }
-}]
-</pre>
-This has the disadvantage of forcing the client to check in multiple places, because we cannot say which meta items will have or will lack an ID.
+Yet another possibility would be to put these meta key-value pairs in the parent object if:
+
+1. They are ResourceMeta types, OR
+2. They are LiteralMeta types with no extra attributes that keep them from being serialized as a primitive value.
+
+This is an optimistic serialization strategy: if we are pretty sure that most of the ot: properties won't be given an id, then they will show up at high level as simple key-value pairs.
+If the client does not find the property there, then the client is forced to check in multiple places (because the client cannot predict which meta items will have or will lack an ID).
 
 
 
