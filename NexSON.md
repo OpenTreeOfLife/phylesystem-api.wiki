@@ -34,14 +34,14 @@ Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibl
 | | ot:focalCladeOTTTaxonName | string | label (name) assigned for this node, if any (else empty string) | 
 | | ot:tag | string | tag attached to study; may indicate deprecation; may occur multiple times |
 | | ot:notIntendedForSynthesis | boolean | default = false; curator can choose this to relax validation (allow un-rooted trees, unmapped taxa, etc) | 
-| | ot:notUsingRootedTrees | boolean | default = false; curator can choose this to relax validation (allow un-rooted trees), eg for microbes |
-| | ot:candidateTreeForSynthesis | string | id of the tree marked as a candidate for synthesis; <span style="color: #c71a1a;">may occur multiple times?</span> | 
-| | ot:specifiedRoot | string | id of the node tagged as root of the tree. <span style="line-height: 1.5;">This node should be the same as the node bearing the @root identifier.</span> If the ot:specifiedRoot property is absent, then the tree should be assumed to be arbitrarily rooted (thus the node bearing the @root identifier may not necessarily be the biologically correct root.) Note: phylografter does not write a value for this, but will in the future | 
+| | ot:notUsingRootedTrees | boolean | default = false; curator can choose this to relax validation (allow un-rooted trees), eg., for microbes |
+| | ot:candidateTreeForSynthesis | string | id of the tree marked as a candidate for synthesis; __may occur multiple times?__ | 
 | otu | ot:ottid (was ottolid) | integer | taxon id from OTT | 
 | | ot:originalLabel | string | label (name) assigned the otu in uploaded tree | 
 | | ot:treebaseOTUId | string | Treebase id for otu (for studies from treebase) | 
 | tree | ot:branchLengthMode | choice | Table II | 
 | | ot:inGroupClade | string | id of the node tagged as root of ingroup root (note this node may not have an assigned otu) | 
+| | ot:specifiedRoot | string | id of the node tagged as root of the tree. This node should be the same as the node bearing the @root identifier. If the ot:specifiedRoot property is absent, then the tree should be assumed to be arbitrarily rooted (thus the node bearing the @root identifier may not necessarily be the biologically correct root.) Note: phylografter does not write a value for this, but will in the future | 
 | | ot:tag | string | tag attached to the tree; may indicate deprecation or inference method; may occur multiple times | 
 | | ot:branchLengthTimeUnit | string | currently phylografter only writes "Myr", which reflects its internal default. Not meaningful if ot:branchLengthMode is not ot:time | 
 | | ot:curatedType | string | curator provided type of tree; should specify inference method as text | 
