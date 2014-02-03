@@ -106,7 +106,7 @@ The version-controlled home for the file is at https://github.com/OpenTreeOfLife
   &lt;/trees&gt;
 &lt;/nex:nexml&gt;
 </pre>
-becomes: **Translations of this example are not complete. Work in progress**
+becomes (there is not much of interest after the <code>otu</code> object):
 <pre>
 {
   "nex:nexml": {
@@ -138,8 +138,8 @@ becomes: **Translations of this example are not complete. Work in progress**
             "@ot:studyPublication": { # Rule 7C
               "@href": "http://dx.doi.org/10.3732/ajb.94.12.2026"
             }, 
-            "meta": {
-              "@skos:closeMatch": [{
+            "meta": {  # Rule 8 puts the non-ot: properties here...
+              "@skos:closeMatch": [{ # Rule 8 and 7D mean that unknown properties map to arrays 
                   "@href": "http://purl.uniprot.org/taxonomy/94215", 
                   "@id": "meta4912509"
                 },{
@@ -147,8 +147,8 @@ becomes: **Translations of this example are not complete. Work in progress**
                   "@id": "meta4912517"
                 }
               ], 
-              "@tb:identifier.taxon": [{
-                  "$": 7002, 
+              "@tb:identifier.taxon": [{  # Rule 8 and 7D: unknown properties map to arrays.
+                  "$": 7002, # Rule 7E: the presence of an id ==> object with "$" 
                   "@id": "m0"
                 }
               ]
