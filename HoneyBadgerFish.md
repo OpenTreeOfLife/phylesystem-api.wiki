@@ -110,10 +110,10 @@ becomes: **Translations of this example are not complete. Work in progress**
 <pre>
 {
   "nex:nexml": {
-    "@ot:candidateTreeForSynthesis": [
+    "@ot:candidateTreeForSynthesis": [  # Rule 7B
       "tr1"
     ], 
-    "@ot:tag": [
+    "@ot:tag": [ # Rule 7B
       "cpDNA", 
       "ingroup added"
     ], 
@@ -133,9 +133,9 @@ becomes: **Translations of this example are not complete. Work in progress**
             "@about": "#otu88801", 
             "@id": "otu88801", 
             "@label": "Ancyromonas sigmoides", 
-            "@ot:originalLabel": "Ancyromonas sigmoides", 
-            "@ot:ottId": 415973, 
-            "@ot:studyPublication": {
+            "@ot:originalLabel": "Ancyromonas sigmoides", # Rule 7A
+            "@ot:ottId": 415973, # Rule 7A
+            "@ot:studyPublication": { # Rule 7C
               "@href": "http://dx.doi.org/10.3732/ajb.94.12.2026"
             }, 
             "meta": [{
