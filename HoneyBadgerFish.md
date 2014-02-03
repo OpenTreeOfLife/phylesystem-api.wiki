@@ -1,7 +1,3 @@
-***
-**Warning: still in flux, as MTH discovers more wrinkles while looking through treebase files...**
-***
-
 As of Jan 31, 2014, the open tree project has decided to move to a specialized form of mapping NeXML to JSON.  This is not implemented yet.
 
 The <code>ot:*</code> key-value pairs that the Open Tree project is using to add extra info are documented on the [NexSON](./NexSON) page.
@@ -185,9 +181,6 @@ becomes (there is not much of interest after the <code>otu</code> object):
 </pre>
 # Cleanliness vs generality
 
-***
-**Warning: this section is REALLY in flux, ...**
-***
 Rule 7 - 9 are the biggest deviations from BadgerFish.
 
 The scheme sketched out above has some ugliness:
