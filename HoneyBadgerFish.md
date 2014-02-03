@@ -138,24 +138,21 @@ becomes: **Translations of this example are not complete. Work in progress**
             "@ot:studyPublication": { # Rule 7C
               "@href": "http://dx.doi.org/10.3732/ajb.94.12.2026"
             }, 
-            "meta": [{
-                "@content": "7002", 
-                "@datatype": "xsd:long", 
-                "@id": "m0", 
-                "@property": "tb:identifier.taxon", 
-                "@xsi:type": "nex:LiteralMeta"
-              },{
-                "@href": "http://purl.uniprot.org/taxonomy/94215", 
-                "@id": "meta4912509", 
-                "@rel": "skos:closeMatch", 
-                "@xsi:type": "nex:ResourceMeta"
-              },{
-                "@href": "http://purl.uniprot.org/taxonomy/102624", 
-                "@id": "meta4912517", 
-                "@rel": "skos:closeMatch", 
-                "@xsi:type": "nex:ResourceMeta"
-              }
-            ]
+            "meta": {
+              "@skos:closeMatch": [{
+                  "@href": "http://purl.uniprot.org/taxonomy/94215", 
+                  "@id": "meta4912509"
+                },{
+                  "@href": "http://purl.uniprot.org/taxonomy/102624", 
+                  "@id": "meta4912517"
+                }
+              ], 
+              "@tb:identifier.taxon": [{
+                  "$": 7002, 
+                  "@id": "m0"
+                }
+              ]
+            }
           }
         ]
       }
