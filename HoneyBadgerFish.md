@@ -194,19 +194,52 @@ In such cases, we are less sure that there won't be name clashes with subelement
 
 ### Alternative 1: Primitive values in a <code>meta</code>
 
-Putting the properties into a single <code>meta</code> sub-object with the BadgerFish convention for dealing with cardinality, may be a good compromise.
-Then we would not have to worry about name clashes with subelements.
-The <code>otu</code> part of the example above would then become:
-<pre>
-    "otu": [{
-      "@about": "#otu88801", 
-      "@id": "otu88801", 
-      "@label": "Ancyromonas sigmoides", 
-      "meta": {
-        "@ot:originalLabel": "Ancyromonas sigmoides",
-        "@ot:ottId": 415973
+Putting even the "ot:*" properties into a single <code>meta</code> may be a good compromise, because the benefits of putting the key-value pairs in the parent object are pretty slight.
+Because all meta properties would be encapsulated inside a meta object, we would not have to worry about name clashes with subelements.
+
+This treats meta properties more uniformly, but hides the distinction based on ot:* properties.
+These ot properties are handled slightly differently because we know which ones should be singular (and do not put those in arrays).
+
+A snippet of this transformation would be:
+<pre>    "meta": {
+      "@ot:candidateTreeForSynthesis": [
+        "tr1"
+      ], 
+      "@ot:tag": [
+        "cpDNA", 
+        "ingroup added"
+      ]
+    }, 
+    "otus": [{
+        "@id": "ob1", 
+        "otu": [{
+            "@about": "#otu88801", 
+            "@id": "otu88801", 
+            "@label": "Ancyromonas sigmoides", 
+            "meta": {
+              "@ot:originalLabel": "Ancyromonas sigmoides", 
+              "@ot:ottId": 415973, 
+              "@ot:studyPublication": {
+                "@href": "http://dx.doi.org/10.3732/ajb.94.12.2026"
+              }, 
+              "@skos:closeMatch": [{
+                  "@href": "http://purl.uniprot.org/taxonomy/94215", 
+                  "@id": "meta4912509"
+                },{
+                  "@href": "http://purl.uniprot.org/taxonomy/102624", 
+                  "@id": "meta4912517"
+                }
+              ], 
+              "@tb:identifier.taxon": [{
+                  "$": 7002, 
+                  "@id": "m0"
+                }
+              ]
+            }
+          }
+        ]
       }
-    }]
+    ], 
 </pre>
 
 ### Alternative 2: Object values in <code>meta</code>
