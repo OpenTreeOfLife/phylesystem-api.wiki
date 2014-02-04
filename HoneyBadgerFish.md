@@ -1,6 +1,12 @@
-As of Jan 31, 2014, the open tree project has decided to move to a specialized form of mapping NeXML to JSON.  This is not implemented yet.
+On Jan 31, 2014, the open tree project decided to move to a specialized form of mapping NeXML to JSON.  This is not implemented yet.
 
-Below, asuggestion and 3 alternatives are presented. More are certainly possible. The alternatives are similar. They have the feature of using the value of the “property” (or “rel”) attribute as the property name in the JSobject; this saves the client from having to loop over the contents of a meta list to find a matching property. The alternatives differ on:
+# Background
+
+The NeXML standard (https://github.com/nexml/nexml/wiki/NeXML-Manual) describes how to express the core data of a phylogenetic study in XML.
+The standard also allows arbitrary key-value pairs to be added to any entity through the use of <code>meta</code> child elements.
+
+Because Open Tree's study curation app's manipulations are primarily the addition, deletion, and changing of these <code>meta</code> elements, it makes sense for us to make them accessible.
+In a naive transformation of NeXML to JSON, each
 
 *  where the key-value pairs should go: in the parent object or the parent’s meta.
 *  Should we:
