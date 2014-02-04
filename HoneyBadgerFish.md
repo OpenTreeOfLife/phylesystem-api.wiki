@@ -83,10 +83,12 @@ Reverse translation is possible by relying on:
   * If the value is a primitive, then <code>nex:LiteralMeta</code> will be used.
   * If the value is an object with a <code>$</code> that is a primitive, then <code>nex:LiteralMeta</code> will be used. 
   * If the value is an object with ah <code>href</code> property, then <code>nex:ResourceMeta</code> will be used.
- Introspection will provide the <code>datatype</code> of <code>nex:LiteralMeta</code> elements. This means that <code>xsd:integer</code> and <code>xsd:float</code> values will be used for integer and floating point numbers. Thus the details of the meta properties (*e.g.* integer *vs* long or float *vs* double) may not be round-trip-able. 
- We do not know of cases in NeXML documents in which this fine-grained distinctions of type is needed.
 
 10.  If there is an <code>about</code> attribute with a value that refers to the same element's <code>id</code>, then a <code>@about</code> is not present in the JSON.
+
+## *Caveats*
+
+Introspection will provide the <code>datatype</code> of <code>nex:LiteralMeta</code> elements. This means that <code>xsd:integer</code> and <code>xsd:float</code> values will be used for integer and floating point numbers. Thus the details of the meta properties (*e.g.* integer *vs* long or float *vs* double) may not be "round-trip-able". We do not know of cases in NeXML documents in which this fine-grained distinctions of type is needed.
 
 ## Example
 The NeXML snippet below was pieced together from multiple files. So it **does not make sense** biologically. It was constructed to be valid NeXML and to show a diversity of the meta cases that introduce complexity:
@@ -128,9 +130,6 @@ The version-controlled home for the file is at https://github.com/OpenTreeOfLife
 &lt;/nex:nexml&gt;
 </pre>
 
-***
-**NOTE: Translation to JSON has not been updated to reflect the rules outlined above**
-***
 will be represented as (there is not much of interest after the <code>otu</code> object):
 <pre>
 {
