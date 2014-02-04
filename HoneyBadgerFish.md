@@ -50,7 +50,7 @@ Unlike BadgerFish, this <code>@xmlns</code> in only added to the root object.
 6. prefixes in an element or attribute name is just treated as part of the name (no substitution of the URL or cropping of the element name to exclude the prefix.
 
  ***
- Rules 7 and 8 are special case handling of meta elements:
+ Rules 7-9 are special case handling of meta elements:
  
 7. If an element has <code>meta</code> child element with <code>xsi:type="nex:LiteralMeta"</code> then it must have
   *  a <code>property</code> attribute; we will call the value of this attribute *prop-value*;
@@ -83,19 +83,14 @@ Reverse translation is possible by relying on:
   * If the value is a primitive, then <code>nex:LiteralMeta</code> will be used.
   * If the value is an object with a <code>$</code> that is a primitive, then <code>nex:LiteralMeta</code> will be used. 
   * If the value is an object with ah <code>href</code> property, then <code>nex:ResourceMeta</code> will be used.
- Introspection will provide the <code>datatype</code> of <code>nex:LiteralMeta</code> elements. This means that <code>xsd:integer</code> and <code>xsd:float</code> values will be used for integer and floating point numbers. Thus the details of the meta properties (*e.g.* integer *vs* long or float *vs* double) may not be round-trip-able.
- 
-2.  the fact that we think that we go from JS type to a valid <code>datatype</code> attribute in XML. This would break down if it were important to distinguish like things like <code>xsd:float</code> and <code>xsd:double</code>, but we do not believe that there are cases in which this is needed.
+ Introspection will provide the <code>datatype</code> of <code>nex:LiteralMeta</code> elements. This means that <code>xsd:integer</code> and <code>xsd:float</code> values will be used for integer and floating point numbers. Thus the details of the meta properties (*e.g.* integer *vs* long or float *vs* double) may not be round-trip-able. 
+ We do not know of cases in NeXML documents in which this fine-grained distinctions of type is needed.
 
-*  Rule 8: <code>meta</code> objects for which the <code>property</code> field does not start with "ot:" are elements in a meta object. The property is the key, and the object serialized follow the same rules as in 7B or 7D. The only difference is that are put in the <code>meta</code> object. Note that the converter tool does not know the cardinality of these meta objects, so it defaults to assuming that there can be multiple (it makes the value an array).
-
-*  Rule 9: if there is an <code>about</code> attribute with a value that refers to the same element's <code>id</code>, then a <code>@about</code> is not present in the JSON. In the JSON to NeXML conversion, this redundant information can be added for each of the objects in NeXML that have IDs. 
-
+10.  If there is an <code>about</code> attribute with a value that refers to the same element's <code>id</code>, then a <code>@about</code> is not present in the JSON.
 
 ## Example
 The NeXML snippet below was pieced together from multiple files. So it **does not make sense** biologically. It was constructed to be valid NeXML and to show a diversity of the meta cases that introduce complexity:
-*  <code>ot:tag</code> and <code>ot:candidateTreeForSynthesis</code> are allowed to occur multiple times
-*  there are meta elements (pulled from treebase files) that have <code>id</code> attributes (and skos:closeMatch occurs multiple times)
+
 
 The version-controlled home for the file is at https://github.com/OpenTreeOfLife/api.opentreeoflife.org/blob/roundtrip2xml/nexson-validator/tests/nexml/otu.xml
 
@@ -132,17 +127,16 @@ The version-controlled home for the file is at https://github.com/OpenTreeOfLife
   &lt;/trees&gt;
 &lt;/nex:nexml&gt;
 </pre>
-becomes (there is not much of interest after the <code>otu</code> object):
+
+***
+**NOTE: Translation to JSON has not been updated to reflect the rules outlined above**
+***
+will be represented as (there is not much of interest after the <code>otu</code> object):
 <pre>
 {
   "nex:nexml": {
-    "@ot:candidateTreeForSynthesis": [  # Rule 7B
-      "tr1"
-    ], 
-    "@ot:tag": [ # Rule 7B
-      "cpDNA", 
-      "ingroup added"
-    ], 
+    "^ot:candidateTreeForSynthesis": "tr1",  # Rule 7A, 9A
+    "^ot:tag": ["cpDNA", "ingroup added"],   # Rule 7A, 9B
     "@version": "0.9", 
     "@xmlns": {
       "$": "http://www.nexml.org/2009", 
@@ -159,30 +153,24 @@ becomes (there is not much of interest after the <code>otu</code> object):
             "@about": "#otu88801", 
             "@id": "otu88801", 
             "@label": "Ancyromonas sigmoides", 
-            "@ot:originalLabel": "Ancyromonas sigmoides", # Rule 7A
-            "@ot:ottId": 415973, # Rule 7A
-            "@ot:studyPublication": { # Rule 7C
+            "^ot:originalLabel": "Ancyromonas sigmoides", # Rule 7A, 9A
+            "^ot:ottId": 415973,                          # Rule 7A, 9A
+            "^ot:studyPublication": {                     # Rule 8A, 9A
               "@href": "http://dx.doi.org/10.3732/ajb.94.12.2026"
             }, 
-            "meta": {  # Rule 8 puts the non-ot: properties here...
-              "@skos:closeMatch": [{ # Rule 8 and 7D mean that unknown properties map to arrays 
-                  "@href": "http://purl.uniprot.org/taxonomy/94215", 
-                  "@id": "meta4912509"
-                },{
-                  "@href": "http://purl.uniprot.org/taxonomy/102624", 
-                  "@id": "meta4912517"
-                }
-              ], 
-              "@tb:identifier.taxon": [{  # Rule 8 and 7D: unknown properties map to arrays.
-                  "$": 7002, # Rule 7E: the presence of an id ==> object with "$" 
-                  "@id": "m0"
-                }
-              ]
+            "^skos:closeMatch": [{                        # Rule 8A, 9B
+              "@href": "http://purl.uniprot.org/taxonomy/94215", 
+              "@id": "meta4912509"},{
+              "@href": "http://purl.uniprot.org/taxonomy/102624", 
+              "@id": "meta4912517"
+            }], 
+            "^tb:identifier.taxon": {                     # Rule 8A, 9B
+              "$": 7002, # Rule 7E: the presence of an id ==> object with "$" 
+              "@id": "m0"
             }
           }
         ]
-      }
-    ], 
+      }], 
     "trees": [{
         "@id": "tb1", 
         "@otus": "ob1", 
@@ -209,140 +197,6 @@ becomes (there is not much of interest after the <code>otu</code> object):
   }
 }
 </pre>
-# Cleanliness vs generality
-
-Rule 7 - 9 are the biggest deviations from BadgerFish.
-
-The scheme sketched out above has some ugliness:
-*  "ot:..." properties are handled differently than other meta property types:
-
-  *  The are promoted to the parent object rather than the meta.
-
-  *  If they cannot occur multiple times, the value is an primitive or object (not an array)
-
-* The presence of an <code>id</code> in the meta property changes how the object is serialized (primitive to an object with a <code>$</code> property. We don't expect most <code>ot:*</code> properties to have <code>id</code> attributes, but nothing prevents this from happening.
-
-Correcting these ugly spots suggests several options. Among them are the 3 below.
-
-
-We could be more general by applying the special handling to more types of <code>meta</code> objects (not those with properties starting with "ot:").
-In such cases, we are less sure that there won't be name clashes with subelements, and we don't know the expected number for generic meta properties.
-
-### Alternative 1: Primitive values in a <code>meta</code>
-
-Putting even the "ot:*" properties into a single <code>meta</code> may be a good compromise, because the benefits of putting the key-value pairs in the parent object are pretty slight.
-Because all meta properties would be encapsulated inside a meta object, we would not have to worry about name clashes with subelements.
-
-This treats meta properties more uniformly, but hides the distinction based on ot:* properties.
-These ot properties are handled slightly differently because we know which ones should be singular (and do not put those in arrays).
-
-A snippet of this transformation would be:
-<pre>    "meta": {
-      "@ot:candidateTreeForSynthesis": [
-        "tr1"
-      ], 
-      "@ot:tag": [
-        "cpDNA", 
-        "ingroup added"
-      ]
-    }, 
-    "otus": [{
-        "@id": "ob1", 
-        "otu": [{
-            "@about": "#otu88801", 
-            "@id": "otu88801", 
-            "@label": "Ancyromonas sigmoides", 
-            "meta": {
-              "@ot:originalLabel": "Ancyromonas sigmoides", 
-              "@ot:ottId": 415973, 
-              "@ot:studyPublication": {
-                "@href": "http://dx.doi.org/10.3732/ajb.94.12.2026"
-              }, 
-              "@skos:closeMatch": [{
-                  "@href": "http://purl.uniprot.org/taxonomy/94215", 
-                  "@id": "meta4912509"
-                },{
-                  "@href": "http://purl.uniprot.org/taxonomy/102624", 
-                  "@id": "meta4912517"
-                }
-              ], 
-              "@tb:identifier.taxon": [{
-                  "$": 7002, 
-                  "@id": "m0"
-                }
-              ]
-            }
-          }
-        ]
-      }
-    ], 
-</pre>
-
-### Alternative 2: Object values in <code>meta</code>
-
-The previous schemes suffer from the fact that the value in a key-value pair could be the primitive value, or it could be an object (with the value in "$" or "@href"). From a client's perspective, you may be able to detect whether "href" or "$" will be used to hold the value in the object notation (based on whether or not it is a ResourceMeta or LiteralMeta). 
-But the clients cannot predict whether a primitive value will be replaced with a full object (because an <code>id</code> attribute is present, for instance).
-
-So we could make the JSON more predictable by always using the object notation (thus relieving the clients from the responsibility of writing a cascading function to return the value).
-
-<pre>    "meta": {
-      "@ot:candidateTreeForSynthesis": [{
-          "$": "tr1"
-        }
-      ], 
-      "@ot:tag": [{
-          "$": "cpDNA"
-        },{
-          "$": "ingroup added"
-        }
-      ]
-    }, 
-    "otus": [{
-        "@id": "ob1", 
-        "otu": [{
-            "@about": "#otu88801", 
-            "@id": "otu88801", 
-            "@label": "Ancyromonas sigmoides", 
-            "meta": {
-              "@ot:originalLabel": {
-                "$": "Ancyromonas sigmoides"
-              }, 
-              "@ot:ottId": {
-                "$": 415973
-              }, 
-              "@ot:studyPublication": {
-                "@href": "http://dx.doi.org/10.3732/ajb.94.12.2026"
-              }, 
-              "@skos:closeMatch": [{
-                  "@href": "http://purl.uniprot.org/taxonomy/94215", 
-                  "@id": "meta4912509"
-                },{
-                  "@href": "http://purl.uniprot.org/taxonomy/102624", 
-                  "@id": "meta4912517"
-                }
-              ], 
-              "@tb:identifier.taxon": [{
-                  "$": 7002, 
-                  "@id": "m0"
-                }
-              ]
-            }
-          }
-        ]
-      }
-    ],
-</pre>
-
-### Alternative 3: primitive values in object; full objects-as-values in meta
-
-Yet another possibility would be to put these meta key-value pairs in the parent object if:
-
-1. They are ResourceMeta types, OR
-2. They are LiteralMeta types with no extra attributes that keep them from being serialized as a primitive value.
-
-This is an optimistic serialization strategy: if we are pretty sure that most of the ot: properties won't be given an id, then they will show up at high level as simple key-value pairs.
-If the client does not find the property there, then the client is forced to check in multiple places (because the client cannot predict which meta items will have or will lack an ID).
-
 
 
 # BadgerFish
