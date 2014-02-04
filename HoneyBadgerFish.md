@@ -4,9 +4,10 @@ On Jan 31, 2014, the open tree project decided to move to a specialized form of 
 
 The NeXML standard (https://github.com/nexml/nexml/wiki/NeXML-Manual) describes how to express the core data of a phylogenetic study in XML.
 The standard also allows arbitrary key-value pairs to be added to any entity through the use of <code>meta</code> child elements.
+Each <code>meta</code> can either be of type LiteralMeta or ResourceMeta.
 
 Because Open Tree's study curation app's manipulations are primarily the addition, deletion, and changing of these <code>meta</code> elements, it makes sense for us to make them accessible.
-In a naive transformation of NeXML to JSON, each
+In a naive transformation of NeXML to JSON, finding a <code>meta</code> property requires iterating through every child <code>meta</code> object, checking the "@property" for the desired property name, and then looking for the value in one of few places ("@content" or "$" for LiteralMeta elements, and "@href" or "$" for ResourceMeta).
 
 *  where the key-value pairs should go: in the parent object or the parent’s meta.
 *  Should we:
