@@ -11,11 +11,9 @@ In a naive transformation of NeXML to JSON, finding a <code>meta</code> property
 
 The <code>ot:*</code> key-value pairs that the Open Tree project is using to add extra info are documented on the [NexSON](./NexSON) page.
 
-# Syntax Mapping
+# Rules for translating a NeXML element to NexSON
 The NexSON files are produced using a syntactic convention based on the BadgerFish convention (see below).
 
-
-## Rules for translating a NeXML element to NexSON
 The XML tree will be mirrored as a tree of JS objects.
 The topmost object contains the root of the XML tree.
 Each element in the NeXML is processed using the following rules, such that an XML element becomes an JS object inside its parent.
@@ -59,17 +57,19 @@ Unlike BadgerFish, this <code>@xmlns</code> in only added to the root object.
   *  a <code>datatype</code> specifying which <code>xsd:</code> <a href="http://www.w3.org/TR/xmlschema-2/#built-in-datatypes">datatype</a> the element holds; we will call the value of this attribute *datatype-value*; and
   *  the data in a <code>content</code> attribute OR in the text content of the element; we will call this the *content-value*;
   
- This sort of meta element will appear in the parent object under a name with a <code>^</code> prefix followed by *property-val*. The *content-value* will be coerced to the JavaScript type that corresponds to *datatype-value*.
+ This sort of meta element will appear in the parent object under a name with a <code>^</code> prefix followed by *prop-val*. The *content-value* will be coerced to the JavaScript type that corresponds to *datatype-value*.
 
  If there are no other attributes of the meta element needing to be mapped, then the key-value pair will have a JS primitive type as its value.
  If there are other attributes that need to be written (such as an <code>id</code> attribute), then the value will be a JS object with *content-value* stored in the <code>$</code> field.
 
-7. If an element has <code>meta</code> child element with <code>xsi:type="nex:LiteralMeta"</code> then it must have
-  *  a <code>property</code> attribute; we will call the value of this attribute *prop-value*;
-  *  a <code>datatype</code> specifying which <code>xsd:</code> <a href="http://www.w3.org/TR/xmlschema-2/#built-in-datatypes">datatype</a> the element holds; we will call the value of this attribute *datatype-value*; and
-  *  the data in a <code>content</code> attribute OR in the text content of the element; we will call this the *content-value*;
+8. If an element has <code>meta</code> child element with <code>xsi:type="nex:ResourceMeta"</code> then it must have
+  *  a <code>rel</code> attribute; we will call the value of this attribute *prop-value*;
+  *  the data in an <code>href</code> attribute OR a nested <code>meta</code> element; we will call this the *content-value*;
+
   
- This sort of meta element will appear in the parent object under a name with a <code>^</code> prefix followed by *property-val*. The *content-value* will be coerced to the JavaScript type that corresponds to *datatype-value*.
+ This sort of meta element will appear in the parent object under a name with a <code>^</code> prefix followed by *prop-val*. The value will be a JS object with:
+   * a <code>@href</code> property that holds a string (if the data is in a <code>href</code> attribute), or
+   * a <code>$</code> property that has JS object that holds the serialized form of the nested <code>meta</code> (if the <code>meta</code> XML element holds its data in a nested <code>meta</code> element).
 
  If there are no other attributes of the meta element needing to be mapped, then the key-value pair will have a JS primitive type as its value.
  If there are other attributes that need to be written (such as an <code>id</code> attribute), then the value will be a JS object with *content-value* stored in the <code>$</code> field.
