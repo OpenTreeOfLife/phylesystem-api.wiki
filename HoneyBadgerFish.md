@@ -24,7 +24,7 @@ The first 4 rules only deviate slightly from BadgerFish (see Note in rule #3)
 
 2.  The text value of the XML element is contained in the <code>$</code> property of the object. Whitespace is stripped from the ends. If the text value of an XML element is broken up by intervening child elements, the <code>$</code> of the object is produced by stripping leading and trailing whitespace from each fragment and concatenating fragments.
 
-3.  The child elements in XML maps to an array of objects. If there are 5 child elements of the same XML element name, then the property in JSON will be an array with 5 elements. *Note:* in BadgerFish single elements are mapped to single JS objects. In the NeXML schema, all of the core objects can be repeated. So an array (of any length) is a more natural mapping. Missing elements are omitted (not written as empty arrays).
+3.  The child elements in XML maps to an array of objects. *Note:* in BadgerFish single elements are mapped to single JS objects. In the NeXML schema, all of the core objects can be repeated. So an array (of any length) is a more natural mapping. Missing elements are omitted (not written as empty arrays).
 
 4.  XML attributes become properties of the object with a name that is a prefix of <code>@</code> before the property name. So:
 <code>&lt;alice charlie="david"&gt;bob&lt;/alice&gt;</code>
@@ -58,9 +58,10 @@ Unlike BadgerFish, this <code>@xmlns</code> in only added to the root object.
   *  the data in a <code>content</code> attribute OR in the text content of the element; we will call this the *content-value*;
   
  This sort of meta element will appear in the parent object under a name with a <code>^</code> prefix followed by *prop-val*. The *content-value* will be coerced to the JavaScript type that corresponds to *datatype-value*.
-
- If there are no other attributes of the meta element needing to be mapped, then the key-value pair will have a JS primitive type as its value.
- If there are other attributes that need to be written (such as an <code>id</code> attribute), then the value will be a JS object with *content-value* stored in the <code>$</code> field.
+ 
+ The exact representation of the property depends on what needs to be conveyed:
+  * Rule 7A: If there are no other attributes of the meta element needing to be mapped, then the key-value pair will have a JS primitive type as its value.
+  * Rule 7B: If there are other attributes that need to be written (such as an <code>id</code> attribute), then the value will be a JS object with *content-value* stored in the <code>$</code> field.
 
 8. If an element has <code>meta</code> child element with <code>xsi:type="nex:ResourceMeta"</code> then it must have
   *  a <code>rel</code> attribute; we will call the value of this attribute *prop-value*;
@@ -68,27 +69,22 @@ Unlike BadgerFish, this <code>@xmlns</code> in only added to the root object.
 
   
  This sort of meta element will appear in the parent object under a name with a <code>^</code> prefix followed by *prop-val*. The value will be a JS object with:
-   * a <code>@href</code> property that holds a string (if the data is in a <code>href</code> attribute), or
-   * a <code>$</code> property that has JS object that holds the serialized form of the nested <code>meta</code> (if the <code>meta</code> XML element holds its data in a nested <code>meta</code> element).
+   * Rule 8A: if the data is in a <code>href</code> attribute, then <code>@href</code> property will hold the href string
+   * Rule 8B: ifa nested <code>meta</code> element holds the data, then a <code>$</code> property will map to a JavaScript object that holds the representation of the inner <code>meta</code>.
 
- If there are no other attributes of the meta element needing to be mapped, then the key-value pair will have a JS primitive type as its value.
- If there are other attributes that need to be written (such as an <code>id</code> attribute), then the value will be a JS object with *content-value* stored in the <code>$</code> field.
- 
-  *  Rule 7A: If the property has <code>xsi:type=nex:LiteralMeta</code> and it can only occur 1 time in an element, then the value is the corresponding JS type as the appropriate JS primitive type.
 
-  *  Rule 7B: If the property has <code>xsi:type=nex:LiteralMeta</code> and it can only occur multiple times, then the value will be an array of the appropriate JS primitive types.
+9.  Many of the meta attributes can only occur once per element. To streamline the <code>meta</code> encoding (and as an exception to Rule 3 above) we use the BadgerFish convention for dealing with cardinality:
+  *  Rule 9A: If there is one element that maps to a property name, the value is the object described above (either a primitive for simple <code>nex:LiteralMeta</code>-type elements, or a full JS object otherwise).
+  *  Rule 9B: If there are multiple elements that map to a property name, then value of the property is an array which holds each of the object represenations as described above.
 
-  *  Rule 7C: If the property has <code>xsi:type=nex:ResourceMeta</code> and it can only occur 1 time in an element, then the value is a JS object with a <code>rel</code> attribute value as the property name and either a <code>@href</code> (when the value is in the <code>href</code> attribute in XML) or <code>$</code> in the case of nested <code>meta</code> elements. 
 
-  *  Rule 7D:  If the property has <code>xsi:type=nex:ResourceMeta</code> and it can occur multiple times, then the value will be an array of objects like those described in 8C.
-
-  *  Rule 7E: If the <code>meta</code> element has an <code>id</code> attribute, then it cannot be mapped to a primitive type (because that would lose the ID). So the object, is serialized as an element with the primitive value in the <code>$</code> property.
-
-The implication of 7C and 7D is that the "primary" meta is handled differently from nested metas. We currently do not have any nested metas in our corpus, so we haven't thought much about this.
-
-Note that the type hints (<code>datatype</code> and <code>xsi:type</code> attributes) are not present in the JSON.
+ Note that the type hints (<code>datatype</code> and <code>xsi:type</code> attributes) are not present in the JSON.
 Reverse translation is possible by relying on:
-1.  the presence/absence of the <code>@rel</code> property as an indication of ResourceMeta/LiteralMeta, and
+  * If the value is a primitive, then <code>nex:LiteralMeta</code> will be used.
+  * If the value is an object with a <code>$</code> that is a primitive, then <code>nex:LiteralMeta</code> will be used. 
+  * If the value is an object with ah <code>href</code> property, then <code>nex:ResourceMeta</code> will be used.
+ Introspection will provide the <code>datatype</code> of <code>nex:LiteralMeta</code> elements. This means that <code>xsd:integer</code> and <code>xsd:float</code> values will be used for integer and floating point numbers. Thus the details of the meta properties (*e.g.* integer *vs* long or float *vs* double) may not be round-trip-able.
+ 
 2.  the fact that we think that we go from JS type to a valid <code>datatype</code> attribute in XML. This would break down if it were important to distinguish like things like <code>xsd:float</code> and <code>xsd:double</code>, but we do not believe that there are cases in which this is needed.
 
 *  Rule 8: <code>meta</code> objects for which the <code>property</code> field does not start with "ot:" are elements in a meta object. The property is the key, and the object serialized follow the same rules as in 7B or 7D. The only difference is that are put in the <code>meta</code> object. Note that the converter tool does not know the cardinality of these meta objects, so it defaults to assuming that there can be multiple (it makes the value an array).
