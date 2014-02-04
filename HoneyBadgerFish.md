@@ -89,7 +89,13 @@ Reverse translation is possible by relying on:
 
 ## *Caveats*
 
-Introspection will provide the <code>datatype</code> of <code>nex:LiteralMeta</code> elements. This means that <code>xsd:integer</code> and <code>xsd:float</code> values will be used for integer and floating point numbers. Thus the details of the meta properties (*e.g.* integer *vs* long or float *vs* double) may not be "round-trip-able". We do not know of cases in NeXML documents in which this fine-grained distinctions of type is needed.
+There are three ways (that we are aware of) that roundtrip of XML -> JSON -> XML might not result in identical syntax:
+
+1. The attribute and element order is not preserved. This is an trivial barrier to using diff to test roundtrips, but not a serious issue.
+
+2. Introspection will provide the <code>datatype</code> of <code>nex:LiteralMeta</code> elements. This means that <code>xsd:integer</code> and <code>xsd:float</code> values will be used for integer and floating point numbers. Thus the details of the meta properties (*e.g.* integer *vs* long or float *vs* double) may not be "round-trip-able". We do not know of cases in NeXML documents in which this fine-grained distinctions of type is needed.
+
+3. A LiteralMeta form of <code>meta</code> can store its value in a <code>content</code> attribute or the text body of the element. Both of these map to <code>$</code> in JSON, so the exact placement cannot be recovered. This is not a substantive concern, as there is no indication in the NeXML standard that the two locations for the data should affect handling of the data.
 
 ## Example
 The NeXML snippet below was pieced together from multiple files. So it **does not make sense** biologically. It was constructed to be valid NeXML and to show a diversity of the meta cases that introduce complexity:
