@@ -1,4 +1,5 @@
-On Jan 31, 2014, the open tree project decided to move to a specialized form of mapping NeXML to JSON.  This is not implemented yet.
+On Jan 31, 2014, the open tree project decided to move to a specialized form of mapping NeXML to JSON.  This is not implemented yet. https://github.com/mtholder/honey_badger_fish has code snippets from the api.opentreeoflife.org repo for ease of reference.
+
 
 # Background
 
@@ -209,4 +210,8 @@ Correctness of translation was verified by using a [backtranslator](http://dropb
 We were straying from strict BadgerFish by not emitting the active XML namespaces in each object, and occasionally omitting the "datatype" for "meta" elements.
 
 Given that roundtripping a file required special tools, we decided to take the leap and clean up several aspects of the BadgerFish mapping to make data access easier on clients and reduce the size of NexSON.
+
+# Contributors
+
+Jim Allman, Karen Cranston, Cody Hinchliff, Mark Holder, Peter Midford, and Jonathon Rees participated in discussions and design of NexSON.
 
