@@ -120,7 +120,7 @@ The version-controlled home for the file is at https://github.com/OpenTreeOfLife
    &lt;otus id="ob1"&gt;
     &lt;otu about="#otu88801" id="otu88801" label="Ancyromonas sigmoides"&gt;
       &lt;meta property="ot:ottId" xsi:type="nex:LiteralMeta" datatype="xsd:integer"&gt;415973&lt;/meta&gt;
-      &lt;meta property="ot:originalLabel" xsi:type="nex:LiteralMeta" datatype="xsd:string"&gt;Ancyromonas sigmoides&lt;/meta&gt;
+      &lt;meta property="ot:originalLabel" id="bogus" xsi:type="nex:LiteralMeta" datatype="xsd:string"&gt;Ancyromonas sigmoides&lt;/meta&gt;
       &lt;meta href="http://dx.doi.org/10.3732/ajb.94.12.2026" rel="ot:studyPublication" xsi:type="nex:ResourceMeta"/&gt;
       &lt;meta content="7002" datatype="xsd:long" id="m0" property="tb:identifier.taxon" xsi:type="nex:LiteralMeta"/&gt;
       &lt;meta href="http://purl.uniprot.org/taxonomy/94215" id="meta4912509" rel="skos:closeMatch" xsi:type="nex:ResourceMeta"/&gt;
@@ -141,8 +141,6 @@ will be represented as (there is not much of interest after the <code>otu</code>
 <pre>
 {
   "nex:nexml": {
-    "^ot:candidateTreeForSynthesis": "tr1",  # Rule 7A, 9A
-    "^ot:tag": ["cpDNA", "ingroup added"],   # Rule 7A, 9B
     "@version": "0.9", 
     "@xmlns": {
       "$": "http://www.nexml.org/2009", 
@@ -153,13 +151,17 @@ will be represented as (there is not much of interest after the <code>otu</code>
       "xsd": "http://www.w3.org/2001/XMLSchema#", 
       "xsi": "http://www.w3.org/2001/XMLSchema-instance"
     }, 
+    "^ot:candidateTreeForSynthesis": "tr1",  # Rule 7A, 9A
+    "^ot:tag": ["cpDNA", "ingroup added"],   # Rule 7A, 9B
     "otus": [{
         "@id": "ob1", 
         "otu": [{
-            "@about": "#otu88801", 
             "@id": "otu88801", 
             "@label": "Ancyromonas sigmoides", 
-            "^ot:originalLabel": "Ancyromonas sigmoides", # Rule 7A, 9A
+            "^ot:originalLabel": {                        # Rule 7B, 9A
+               "$": "Ancyromonas sigmoides",
+               "@id": "bogus"
+            },
             "^ot:ottId": 415973,                          # Rule 7A, 9A
             "^ot:studyPublication": {                     # Rule 8A, 9A
               "@href": "http://dx.doi.org/10.3732/ajb.94.12.2026"
@@ -170,8 +172,8 @@ will be represented as (there is not much of interest after the <code>otu</code>
               "@href": "http://purl.uniprot.org/taxonomy/102624", 
               "@id": "meta4912517"
             }], 
-            "^tb:identifier.taxon": {                     # Rule 8A, 9B
-              "$": 7002, # Rule 7E: the presence of an id ==> object with "$" 
+            "^tb:identifier.taxon": {                     # Rule 7B, 9B
+              "$": 7002,
               "@id": "m0"
             }
           }
