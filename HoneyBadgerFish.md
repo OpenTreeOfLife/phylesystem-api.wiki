@@ -1,4 +1,4 @@
-On Jan 31, 2014, the open tree project decided to move to a specialized form of mapping NeXML to JSON.  This is not implemented yet. https://github.com/mtholder/honey_badger_fish has code snippets from the api.opentreeoflife.org repo for ease of reference.
+On Jan 31, 2014, the open tree project decided to move to a specialized form of mapping NeXML to JSON.  This is not implemented yet. https://github.com/mtholder/honey_badger_fish has code snippets from the api.opentreeoflife.org repo for ease of reference. 
 
 
 # Background
@@ -86,6 +86,8 @@ Reverse translation is possible by relying on:
   * If the value is an object with ah <code>href</code> property, then <code>nex:ResourceMeta</code> will be used.
 
 10.  If there is an <code>about</code> attribute with a value that refers to the same element's <code>id</code>, then a <code>@about</code> is not present in the JSON.
+
+11.  The top-level object in JSON will have a <code>@nexml2json</code> property that maps to a version string such as "1.0.0a" or "1.0.0". Direct BadgerFish translations to JSON will lack this property, or will have a version string that starts with "0." (because most projects tweak the BadgerFish rules at least a little bit, it seems wise to leave some room for versioning JSON produced by that convention.
 
 ## *Caveats*
 
