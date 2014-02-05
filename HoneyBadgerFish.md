@@ -87,7 +87,7 @@ Reverse translation is possible by relying on:
 
 10.  If there is an <code>about</code> attribute with a value that refers to the same element's <code>id</code>, then a <code>@about</code> is not present in the JSON.
 
-11.  The top-level object in JSON will have a <code>@nexml2json</code> property that maps to a version string such as "1.0.0a" or "1.0.0". Direct BadgerFish translations to JSON will lack this property, or will have a version string that starts with "0." (because most projects tweak the BadgerFish rules at least a little bit, it seems wise to leave some room for versioning JSON produced by that convention.
+11.  The top-level object in JSON will have a <code>@nexml2json</code> property that maps to a version string such as "1.0.0a" or "1.0.0". Direct BadgerFish translations to JSON will lack this property, or will have a version string that starts with "0." (because most projects tweak the BadgerFish rules at least a little bit, it seems like a good idea to leave some room in the 0... namespace for distinguishing between versions JSON produced by those conventions).
 
 ## *Caveats*
 
