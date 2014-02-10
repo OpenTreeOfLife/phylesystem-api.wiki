@@ -12,7 +12,7 @@ In a naive transformation of NeXML to JSON, finding a <code>meta</code> property
 
 The <code>ot:*</code> key-value pairs that the Open Tree project is using to add extra info are documented on the [NexSON](./NexSON) page.
 
-# Rules for translating a NeXML element to NexSON
+# Rules for translating a NeXML element to NexSON with <code>@nexml2json=1.0.*</code>
 The NexSON files are produced using a syntactic convention based on the BadgerFish convention (see below).
 
 The XML tree will be mirrored as a tree of JS objects.
@@ -208,6 +208,24 @@ will be represented as (there is not much of interest after the <code>otu</code>
 }
 </pre>
 
+# Rules for translating a NeXML element to NexSON with <code>@nexml2json=1.1.*</code>
+
+This representation is very similar to the <code>@nexml2json=1.1.*</code> with the following exception: a "byId" representation is used for some fields rather than an array. In this representation:
+
+### "byID" representation:
+  * a single object is used in place of array in the 1.0.0 syntax,
+  * The only permitted keys in the object are the <code>id</code> attributes of the node,
+  * The value associated with the key is an object identical to the 1.0.0 reprsentation except that the <code>@id</code> is not included.
+  * The NeXML form of the object is sequence of elements, one for each key-value pair.
+
+Specifically:
+1. Instead  of <code>node</code> and <code>edge</code> array, the tree representation is expressed as:
+   * <code>internalEdge</code> and <code>terminalEdge</code> arrays instead of <code>edge</code>(which if concatenated would recreate the <code>edge</code> array of the 1.0.* representation).
+   * <code>leafById</code> and <code>internalNodeById</code> objects are used instead of a <code>node</code>, and:
+    * The <code>^ot:isLeaf</code> field is omitted (since the presence in <code>leaf</code> conveys this info).
+   * an <code>otuByID</code> object replaces a <code>otu</code> array. 
+
+# Rules for translating a NeXML element to NexSON with <code>@nexml2json=1.2.*</code>
 
 # BadgerFish
 
@@ -220,6 +238,10 @@ Correctness of translation was verified by using a [backtranslator](http://dropb
 We were straying from strict BadgerFish by not emitting the active XML namespaces in each object, and occasionally omitting the "datatype" for "meta" elements.
 
 Given that roundtripping a file required special tools, we decided to take the leap and clean up several aspects of the BadgerFish mapping to make data access easier on clients and reduce the size of NexSON.
+
+# BadgerFish version of NeXML <code>@nexml2json=0.*</code> or <code>@nexml2json</code> absent
+
+MTH intends to add logic to the API code produce our old (close to straight BadgerFish conversion) via the API layer if the call include a <code>output@nexml2json=0.*</code> argument to calls.
 
 # Contributors
 
