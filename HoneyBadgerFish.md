@@ -260,7 +260,7 @@ Given that roundtripping a file required special tools, we decided to take the l
 
 # BadgerFish version of NeXML <code>@nexml2json=0.*</code> or <code>@nexml2json</code> absent
 
-MTH intends to add logic to the API code produce our old (close to straight BadgerFish conversion) via the API layer if the call include a <code>output@nexml2json=0.*</code> argument to calls.
+MTH intends to add logic to the API code produce our old (close to straight BadgerFish conversion) via the API layer if the call include a <code>output_nexml2json=0.*</code> argument to calls.
 
 # Contributors
 
