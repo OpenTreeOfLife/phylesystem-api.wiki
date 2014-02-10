@@ -214,7 +214,7 @@ This representation is very similar to the <code>@nexml2json=1.1.*</code> with t
 
 ### "byID" representation:
   * a single object is used in place of array in the 1.0.0 syntax,
-  * The only permitted keys in the object are the <code>id</code> attributes of the node,
+  * The only permitted keys in the object are the <code>id</code> attributes of the element,
   * The value associated with the key is an object identical to the 1.0.0 reprsentation except that the <code>@id</code> is not included.
   * The NeXML form of the object is sequence of elements, one for each key-value pair.
 
@@ -226,6 +226,23 @@ Specifically:
    * an <code>otuByID</code> object replaces a <code>otu</code> array. 
 
 # Rules for translating a NeXML element to NexSON with <code>@nexml2json=1.2.*</code>
+
+This is the form that MTH thinks should be stored in serialized form, but on-the-fly translation could make that decision less important for tools other than the api.opentree.org services.
+
+This is the same as syntax 1.1.* except:
+
+1. the <code>internalEdge</code> and <code>terminalEdge</code> arrays are replaced by an <code>edgeBySourceId</code> objects with the following rules:
+  * The only permitted keys in the object are the <code>@source</code> attributes of the egde,
+  * The value associated with the key is an array of every edge object with that <code>@source</code>; the <code>@source</code> need not be included in the object (but inclusion of this is not a problem as long as it agrees with the key).
+
+2. Each object in the <code>tree</code> array will have a "^ot:rootNodeId" property that holds the ID of the node of the tree that is not the <code>@target</code> of any edge.  The <code>@root</code> property is still retained in that node. The "^ot:specifiedRoot" is not identical to this, because that property is used to determine if the rooting is arbitrary.
+
+This representation allows for a very rapid construction of the tree:
+  * Start at "^ot:rootNodeId"
+  * build the tree in preorder by looking up all of the outgoing edges in edgeBySourceId
+
+Each of these lookups can be done in constant time, so tree can built in order(N) time with out any code to deal with partially connected trees during the building process.
+Subtrees can also be built by starting at the MRCA.
 
 # BadgerFish
 
