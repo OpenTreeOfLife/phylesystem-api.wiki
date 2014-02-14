@@ -241,11 +241,14 @@ This is the same as syntax 1.1.* except:
 
 2. Each object in the <code>tree</code> array will have a "^ot:rootNodeId" property that holds the ID of the node of the tree that is not the <code>@target</code> of any edge.  The <code>@root</code> property is still retained in that node. The "^ot:specifiedRoot" is not identical to this, because that property is used to determine if the rooting is arbitrary.
 
+3. Instead of <code>leafById</code> and <code>internalNodeById</code> there is just a <code>nodeById</code> object; there is still no <code>^ot:isLeaf</code> required because internal node ids will be keys in <code>edgeBySourceId</code>, enabling a fast answer to the "isLeaf" question.
+
 This representation allows for a very rapid construction of the tree:
   * Start at "^ot:rootNodeId"
   * build the tree in preorder by looking up all of the outgoing edges in edgeBySourceId
 
-Each of these lookups can be done in constant time, so tree can built in order(N) time with out any code to deal with partially connected trees during the building process.
+Each of these lookups can be done in constant time, so tree can built in order(N) time without any code to deal with partially connected trees during the building process or any
+additional memory.
 Subtrees can also be built by starting at the MRCA.
 
 ## BadgerFish
