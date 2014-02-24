@@ -231,13 +231,13 @@ Specifically:
 
 ## Rules for translating a NeXML element to NexSON with <code>@nexml2json=1.2.*</code>
 
-This is the form that MTH thinks should be stored in serialized form, but on-the-fly translation could make that decision less important for tools other than the api.opentree.org services.
+This is the form (1.2.1) that MTH thinks should be stored in serialized form, but on-the-fly translation could make that decision less important for tools other than the api.opentree.org services.
 
 This is the same as syntax 1.1.* except:
 
 1. the <code>internalEdge</code> and <code>terminalEdge</code> arrays are replaced by an <code>edgeBySourceId</code> objects with the following rules:
   * The only permitted keys in the object are the <code>@source</code> attributes of the egde,
-  * The value associated with the key is an array of every edge object with that <code>@source</code>; the <code>@source</code> need not be included in the object (but inclusion of this is not a problem as long as it agrees with the key).
+  * The value associated with the key is an object with keys being the edge ids of the edges have that <code>@source</code>. Despite the fact that the <code>@source</code> would not need to be included in minimally sized representation. The <code>@source</code> is retained because most clients will want create "edgeById" and/or "edgeByTargeId" maps; the duplication here allows all 3 maps to share references to the same object. *Note:* in 1.2.0 the value was an array of edges; that is no longer supported by peyotl.
 
 2. Each object in the <code>tree</code> array will have a "^ot:rootNodeId" property that holds the ID of the node of the tree that is not the <code>@target</code> of any edge.  The <code>@root</code> property is still retained in that node. The "^ot:specifiedRoot" is not identical to this, because that property is used to determine if the rooting is arbitrary.
 
