@@ -3,7 +3,7 @@ Overview
 
 NexSON is a translation of [NeXML](http://nexml.org/ "wikilink") to JSON using the BadgerFish conventions. Each NexSON file represents a Phylografter study, though it may contain exactly one or all the trees included in the study. The set of elements used in these files is (currently) limited to nexml, otus, otu, trees, tree, node, and edge - note that there is no current support for data matrices. There is also an associated metadata vocabulary currently used for annotating elements of type nexml, otu, tree, and node.
 
-As of October 2013, discussion of syntax of validation-related annotations is taking place on [the api.opentreeoflife.org wikiwhen](@https://github.com/OpenTreeOfLife/api.opentreeoflife.org/wiki/Annotations-in-NexSON "wikilink") that discussion stabilizes the content there will be migrated to this page.
+As of October 2013, discussion of syntax of validation-related annotations is taking place on [the api.opentreeoflife.org wiki](@https://github.com/OpenTreeOfLife/api.opentreeoflife.org/wiki/Annotations-in-NexSON "wikilink"). When that discussion stabilizes the content there will be migrated to this page.
 
 HoneyBadgerFish
 ---------------
@@ -25,12 +25,12 @@ This information affects the syntax used in the new (and not yet implemented) [m
 Element | Name | Type | Description
 --------|------|------|------------
 Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibliographic citation string) to the publication describing the associated study |
-| | ot:studyPublication | URI | URI (doi preferred) identifying the publication describing the associated study |
+| | ot:studyPublication | URI | URI (DOI preferred, in the form http://dx.doi.org/10....) identifying the publication describing the associated study |
 | | ot:studyYear | integer | Year study was published | 
 | | ot:curatorName | string | Name of the person who curated this study in opentree |
-| | ot:dataDeposit | URI | The data publication in which the data in this nexml object may be found | 
+| | ot:dataDeposit | URI | The data publication in which the data in this nexml object may be found, e.g. a link to Treebase or a DOI-URI pointing to Dryad | 
 | | ot:studyId | string | Short identifier used by phylografter for the study. | 
-| | ot:focalClade | integer | ottolid of root of clade specified as focal in the study | 
+| | ot:focalClade | integer | OTT id of root of clade specified as focal in the study | 
 | | ot:focalCladeOTTTaxonName | string | label (name) assigned for this node, if any (else empty string) | 
 | | ot:tag | string | tag attached to study; may indicate deprecation; may occur multiple times |
 | | ot:notIntendedForSynthesis | boolean | default = false; curator can choose this to relax validation (allow un-rooted trees, unmapped taxa, etc) | 
