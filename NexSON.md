@@ -64,6 +64,7 @@ Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibl
 | | ot:posteriorSupport | node labels represent posterior support |
 | | ot:other | node labels respresent defined values but are not among the known types, refer ot:nodeLabelDescription |
 | | ot:undefined | node labels represent undefined values |
+| | ot:rootNodeId | in v1.2 only. Id of the root. Says nothing about intent, just makes it faster to build the tree |
 
 ###Table III - Proposed (not yet implemented) Predicates 
 
