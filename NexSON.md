@@ -47,6 +47,7 @@ Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibl
 | | ot:curatedType | string | curator provided type of tree; should specify inference method as text | 
 | node | ot:isLeaf | boolean | a boolean set to true on terminal otu nodes. This is redundant with having no edges that refer to the node as a source. It is included to enable fast checking of whether a node is a leaf. | 
 | | ot:ottTaxonName | string | the name of the ott taxon |
+| | @nexml2json | string | specifies the [syntactic mapping](./HoneyBadgerFish). Currently supported values are "1.2.1", "1.0.0",  "0.0.0" if missing, we assume you are using "0.0.0" | 
 
 ###Table II - Object (value) vocabulary 
 
