@@ -37,6 +37,7 @@ Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibl
 | | ot:notUsingRootedTrees | boolean | default = false; curator can choose this to relax validation (allow un-rooted trees), eg., for microbes |
 | | ot:candidateTreeForSynthesis | string | id of the tree marked as a candidate for synthesis; __may occur multiple times?__ | 
 | otu | ot:ottid (was ottolid) | integer | taxon id from OTT | 
+| | ot:ottTaxonName (was in node) | string | the name of the ott taxon |
 | | ot:originalLabel | string | label (name) assigned the otu in uploaded tree | 
 | | ot:treebaseOTUId | string | Treebase id for otu (for studies from treebase) | 
 | tree | ot:branchLengthMode | choice | Table II | 
@@ -46,7 +47,6 @@ Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibl
 | | ot:branchLengthTimeUnit | string | currently phylografter only writes "Myr", which reflects its internal default. Not meaningful if ot:branchLengthMode is not ot:time | 
 | | ot:curatedType | string | curator provided type of tree; should specify inference method as text | 
 | node | ot:isLeaf | boolean | a boolean set to true on terminal otu nodes. This is redundant with having no edges that refer to the node as a source. It is included to enable fast checking of whether a node is a leaf. | 
-| | ot:ottTaxonName | string | the name of the ott taxon |
 | | @nexml2json | string | specifies the [syntactic mapping](./HoneyBadgerFish). Currently supported values are "1.2.1", "1.0.0",  "0.0.0" if missing, we assume you are using "0.0.0" | 
 
 ###Table II - Object (value) vocabulary 
