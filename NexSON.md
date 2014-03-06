@@ -35,7 +35,7 @@ Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibl
 | | ot:tag | string | tag attached to study; may indicate deprecation; may occur multiple times |
 | | ot:notIntendedForSynthesis | boolean | default = false; curator can choose this to relax validation (allow un-rooted trees, unmapped taxa, etc) | 
 | | ot:candidateTreeForSynthesis | string | id of the tree marked as a candidate for synthesis; __may occur multiple times?__ | 
-| otu | ot:ottid (was ottolid) | integer | taxon id from OTT | 
+| otu | ot:ottId (was ottolid then ottid) | integer | taxon id from OTT | 
 | | ot:ottTaxonName (was in node) | string | the name of the ott taxon |
 | | ot:originalLabel | string | label (name) assigned the otu in uploaded tree | 
 | | ot:treebaseOTUId | string | Treebase id for otu (for studies from treebase) | 
