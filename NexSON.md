@@ -35,10 +35,12 @@ Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibl
 | | ot:tag | string | tag attached to study; may indicate deprecation; may occur multiple times |
 | | ot:notIntendedForSynthesis | boolean | default = false; curator can choose this to relax validation (allow un-rooted trees, unmapped taxa, etc) | 
 | | ot:candidateTreeForSynthesis | string | id of the tree marked as a candidate for synthesis; __may occur multiple times?__ | 
+| | ot:taxonLinkPrefixes | object | key/value pairs mapping the keys of the ot:taxonLink objects to the prefix of the url needed to convert the identifier to a URL | 
 | otu | ot:ottId (was ottolid then ottid) | integer | taxon id from OTT | 
 | | ot:ottTaxonName (was in node) | string | the name of the ott taxon |
 | | ot:originalLabel | string | label (name) assigned the otu in uploaded tree | 
 | | ot:treebaseOTUId | string | Treebase id for otu (for studies from treebase) | 
+| | ot:taxonLink | object | keys are tags for different taxonomic services (such as "@ubio") the values are the identifiers for this taxon in that taxonomic service |
 | tree | ot:branchLengthMode | choice | Table II | 
 | | ot:inGroupClade | string | id of the node tagged as root of ingroup root (note this node may not have an assigned otu) | 
 | | ot:specifiedRoot | string | id of the node tagged as root of the tree. This node should be the same as the node bearing the @root identifier. Neither this nor the @root tag necessarily indicate that the rooting is biologically meaningful (see 'ot:unrootedTree' below). Note: phylografter does not write a value for this, but will in the future | 
