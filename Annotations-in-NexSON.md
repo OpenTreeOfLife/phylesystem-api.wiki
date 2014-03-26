@@ -76,7 +76,7 @@ Annotation information may conceivably be stored anywhere (e.g. within single-fi
 
 #### 3.1 Container elements
 
-Three top-level NexSON `meta` element containers are proposed to store collections of primary annotation objects. These container elements are in fact NexSON `meta` elements, whose `@property` value may be equal to "ot:annotationEvents", "ot:agents", or "ot:messages". Corresponding annotation elements of each respective type should be stored in the appropriate `meta` container.
+Two top-level NexSON `meta` element containers are proposed to store collections of primary annotation objects. These container elements are in fact NexSON `meta` elements, whose `@property` value may be equal to "ot:annotationEvents" or "ot:agents". Corresponding annotation elements of each respective type should be stored in the appropriate `meta` container. (The "ot:messages" container is now deprecated, in favor of storing messages inside annotation events.)
 
 #### 3.2 Storage of `annotationEvent` and `agent` objects
 
@@ -89,6 +89,8 @@ Inside the `AnnotationEvent` that created them.
 *Deprecated recommendation* The `message` objects themselves should be stored in "ot:messages" containers that are attached to the least inclusive NexSON element to which the information in the `message` applies. Thus, one "ot:messages" container may exist as a child of each annotated object (see 2A for a list of annotatable object types) in the study. `meta` containers of the "ot:messages" type should only be assigned to the following first-class NexSON objects:
 
 #### 3.3A NexSON elements suitable for storing "ot:messages" `meta` containers
+
+*N.B. This entire section is deprecated, in favor of storing messages inside annotation events.*
 
 1. `nexml` (the study itself)
 3. `tree`
