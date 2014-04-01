@@ -1,6 +1,3 @@
-On Jan 31, 2014, the open tree project decided to move to a specialized form of mapping NeXML to JSON.  This is not implemented yet. https://github.com/mtholder/honey_badger_fish has code snippets from the api.opentreeoflife.org repo for ease of reference. 
-
-
 ## Background
 
 The NeXML standard (https://github.com/nexml/nexml/wiki/NeXML-Manual) describes how to express the core data of a phylogenetic study in XML.
