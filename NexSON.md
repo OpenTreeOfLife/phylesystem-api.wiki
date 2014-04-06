@@ -3,7 +3,7 @@ Overview
 
 NexSON is a translation of [NeXML](http://nexml.org/ "wikilink") to JSON using the BadgerFish conventions. Each NexSON file represents a Phylografter study, though it may contain exactly one or all the trees included in the study. The set of elements used in these files is (currently) limited to nexml, otus, otu, trees, tree, node, and edge - note that there is no current support for data matrices. There is also an associated metadata vocabulary currently used for annotating elements of type nexml, otu, tree, and node.
 
-As of October 2013, discussion of syntax of validation-related annotations is taking place on [the api.opentreeoflife.org wiki](@https://github.com/OpenTreeOfLife/api.opentreeoflife.org/wiki/Annotations-in-NexSON "wikilink"). When that discussion stabilizes the content there will be migrated to this page.
+As of October 2013, discussion of syntax of validation-related annotations is taking place on [the annotations page](./Annotations-in-NexSON). When that discussion stabilizes the content there will be migrated to this page.
 
 HoneyBadgerFish
 ---------------
