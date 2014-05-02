@@ -21,6 +21,8 @@ OpenTree's NexSON metadata vocabulary uses the URI prefix <span style="font-fami
 
 Currently only the <code>ot:tag</code> and the <code>ot:candidateTreeForSynthesis</code> meta predicates can be found more than one time in an element. 
 This information affects the syntax used in the new (and not yet implemented) [mapping between XML and JSON](./HoneyBadgerFish)
+
+We are not using @label in the otu (see ot:originalLabel, ot:ottTaxonName, and ot:altLabel)
  
 Element | Name | Type | Description
 --------|------|------|------------
@@ -41,6 +43,7 @@ Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibl
 | | ot:originalLabel | string | label (name) assigned the otu in uploaded tree | 
 | | ot:treebaseOTUId | string | Treebase id for otu (for studies from treebase) | 
 | | ot:taxonLink | object | keys are tags for different taxonomic services (such as "@ubio") the values are the identifiers for this taxon in that taxonomic service |
+| | ot:altLabel | string | labile field of edited label that is not equal to ot:originalLabel presumably if the mapping succeeds, this field will be deleted. This is used for the relatively rare case in which a curator improves a otu label, but not enough to successfully map. |
 | tree | ot:branchLengthMode | choice | Table II | 
 | | ot:inGroupClade | string | id of the node tagged as root of ingroup root (note this node may not have an assigned otu) | 
 | | ot:specifiedRoot | string | id of the node tagged as root of the tree. This node should be the same as the node bearing the @root identifier. Neither this nor the @root tag necessarily indicate that the rooting is biologically meaningful (see 'ot:unrootedTree' below). Note: phylografter does not write a value for this, but will in the future | 
@@ -51,7 +54,6 @@ Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibl
 | node | ot:isLeaf | boolean | a boolean set to true on terminal otu nodes. This is redundant with having no edges that refer to the node as a source. It is included to enable fast checking of whether a node is a leaf. | 
 | | ot:isTaxonExemplar | boolean | used only in cases where multiple nodes are mapped to a single Open Tree taxon (via their assigned OTUs). This will be true for the chosen exemplar, false for all others. |
 | | @nexml2json | string | specifies the [syntactic mapping](./HoneyBadgerFish). Currently supported values are "1.2.1", "1.0.0",  "0.0.0" if missing, we assume you are using "0.0.0" | 
-| | ot:altLabel | string | labile field of edited label that is not equal to ot:originalLabel presumably if the mapping succeeds, this field will be deleted. This is used for the relatively rare case in which a curator improves a otu label, but not enough to successfully map. |
 
 ###Table II - Object (value) vocabulary 
 
