@@ -51,6 +51,7 @@ Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibl
 | node | ot:isLeaf | boolean | a boolean set to true on terminal otu nodes. This is redundant with having no edges that refer to the node as a source. It is included to enable fast checking of whether a node is a leaf. | 
 | | ot:isTaxonExemplar | boolean | used only in cases where multiple nodes are mapped to a single Open Tree taxon (via their assigned OTUs). This will be true for the chosen exemplar, false for all others. |
 | | @nexml2json | string | specifies the [syntactic mapping](./HoneyBadgerFish). Currently supported values are "1.2.1", "1.0.0",  "0.0.0" if missing, we assume you are using "0.0.0" | 
+| | ot:altLabel | string | labile field of edited label that is not equal to ot:originalLabel presumably if the mapping succeeds, this field will be deleted. This is used for the relatively rare case in which a curator improves a otu label, but not enough to successfully map. |
 
 ###Table II - Object (value) vocabulary 
 
