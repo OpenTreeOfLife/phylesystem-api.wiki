@@ -38,6 +38,7 @@ Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibl
 | | ot:notIntendedForSynthesis | boolean | default = false; curator can choose this to relax validation (allow un-rooted trees, unmapped taxa, etc) | 
 | | ot:candidateTreeForSynthesis | string | id of the tree marked as a candidate for synthesis; __may occur multiple times?__ | 
 | | ot:taxonLinkPrefixes | object | key/value pairs mapping the keys of the ot:taxonLink objects to the prefix of the url needed to convert the identifier to a URL | 
+| | xhtml:license | object | Standard element, used to add CC0 waiver or other license information, e.g. ```{'@href': 'http://creativecommons.org/publicdomain/zero/1.0/'}``` | 
 | otu | ot:ottId (was ottolid then ottid) | integer | taxon id from OTT | 
 | | ot:ottTaxonName (was in node) | string | the name of the ott taxon |
 | | ot:originalLabel | string | label (name) assigned the otu in uploaded tree | 
