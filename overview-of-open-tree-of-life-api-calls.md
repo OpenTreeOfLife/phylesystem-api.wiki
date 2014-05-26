@@ -1,7 +1,23 @@
-# Domains/endpoints
+# Overview of Open Tree of Life API calls
+## Domains/endpoints
+*Soon* we'll support the following mapping of services to domains:
 
-* `{CURATOR}` = `{OPENTREE_DOMAIN}/curator`
-* `{OTI}` = `{OTI_DOMAIN}/ext/QueryServices/graphdb`
+| Nickname               | Domain                         |
+|------------------------|--------------------------------|
+| `{API_DOMAIN}`         | http://api.opentreeoflife.org  |
+| `{OPENTREE_DOMAIN}`    | http://api.opentreeoflife.org  |
+| `{OTI_DOMAIN}`         | http://api.opentreeoflife.org  |
+| `{TAXOMACHINE_DOMAIN}` | http://tree.opentreeoflife.org |
+| `{TREEMACHINE_DOMAIN}` | http://tree.opentreeoflife.org |
+
+The web-service calls are a bit easier to describe, if we introduce the 
+following variables to describe the routing used in these domains:
+
+| Nickname               | Route                                    |
+|------------------------|------------------------------------------|
+|`{API}`                 | `{API_DOMAIN}/api/v1`                    |
+|`{CURATOR}`             | `{OPENTREE_DOMAIN}/curator`              |
+|`{OTI}`                 | `{OTI_DOMAIN}/ext/QueryServices/graphdb` |
 
 # Public methods
 
