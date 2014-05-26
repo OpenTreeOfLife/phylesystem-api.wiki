@@ -11,6 +11,7 @@
 | `{TREEMACHINE_DOMAIN}` | http://tree.opentreeoflife.org |
 
 *Currently* (May 26, 2014) these domains are:
+
 | Nickname               | Domain                         |
 |------------------------|--------------------------------|
 | `{API_DOMAIN}`         | http://ashby.opentreeoflife.org  |
