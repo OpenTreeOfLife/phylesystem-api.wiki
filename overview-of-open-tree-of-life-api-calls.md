@@ -10,6 +10,15 @@
 | `{TAXOMACHINE_DOMAIN}` | http://tree.opentreeoflife.org |
 | `{TREEMACHINE_DOMAIN}` | http://tree.opentreeoflife.org |
 
+*Currently* (May 26, 2014) these domains are:
+| Nickname               | Domain                         |
+|------------------------|--------------------------------|
+| `{API_DOMAIN}`         | http://ashby.opentreeoflife.org  |
+| `{OPENTREE_DOMAIN}`    | http://ot3.opentreeoflife.org  |
+| `{OTI_DOMAIN}`         | http://ashby.opentreeoflife.org  |
+| `{TAXOMACHINE_DOMAIN}` | http://ot9.opentreeoflife.org |
+| `{TREEMACHINE_DOMAIN}` | http://ot9.opentreeoflife.org |
+
 The web-service calls are a bit easier to describe, if we introduce the 
 following variables to describe the routing used in these domains:
 
@@ -18,8 +27,8 @@ following variables to describe the routing used in these domains:
 |`{API}`                 | `{API_DOMAIN}/api/v1`                    |
 |`{CURATOR}`             | `{OPENTREE_DOMAIN}/curator`              |
 |`{OTI}`                 | `{OTI_DOMAIN}/ext/QueryServices/graphdb` |
-|`{TAXOMACHINE}`         | `{TAXOMACHINE_DOMAIN}/ext/TNRS/graphdb`  |
-|`{TREEMACHINE}`         | `{TREEMACHINE_DOMAIN}/ext/GoLS/graphdb`  |
+|`{TAXOMACHINE}`         | `{TAXOMACHINE_DOMAIN}/taxomachine/ext/TNRS/graphdb`  |
+|`{TREEMACHINE}`         | `{TREEMACHINE_DOMAIN}/treemachine/ext/GoLS/graphdb`  |
 
 # Public methods
 
