@@ -35,6 +35,14 @@ following variables to describe the routing used in these domains:
 | `{CURATOR}/supporting_files/delete_file/{FILENAME}`  | ????   | Deletes a supporting file. | Authentication ????|
 | `{OTI}/findAllStudies`                  | ????   | Returns study IDs for studies matching query | | 
 | `{TAXOMACHINE}/getContextsJSON`         | ????   | Returns a list of taxonomic contexts (which can be used in subsequent TNRS calls to match to subset of the entire taxonomy) | |
+| `{TAXOMACHINE}/autocompleteBoxQuery`         | ????   | Matches name or partial name to taxa in OTT | |
+| `{TREEMACHINE}/getDraftTreeID` | ???? | |
+| `{TREEMACHINE}/getDraftTreeForNodeID` | ???? | |
+| `{TREEMACHINE}/getDraftTreeForOttolID` | ???? | |
+| `{TREEMACHINE}/getNodeIDForottId` | ???? | |
+| `{TREEMACHINE}/getSourceTree` | ???? | |
+| `{TREEMACHINE}/getSyntheticTree` | ???? | |
+
 # Non-public methods
 | URL                               | Verb   | Summary                | Notes |
 | ----------------------------------|--------|------------------------|-------|
