@@ -15,7 +15,7 @@
 | Nickname               | Domain                         |
 |------------------------|--------------------------------|
 | `{API_DOMAIN}`         | http://ashby.opentreeoflife.org  |
-| `{OPENTREE_DOMAIN}`    | http://ot3.opentreeoflife.org  |
+| `{OPENTREE_DOMAIN}`    | http://dev.opentreeoflife.org  |
 | `{OTI_DOMAIN}`         | http://ashby.opentreeoflife.org  |
 | `{TAXOMACHINE_DOMAIN}` | http://ot9.opentreeoflife.org |
 | `{TREEMACHINE_DOMAIN}` | http://ot9.opentreeoflife.org |
