@@ -18,6 +18,8 @@ following variables to describe the routing used in these domains:
 |`{API}`                 | `{API_DOMAIN}/api/v1`                    |
 |`{CURATOR}`             | `{OPENTREE_DOMAIN}/curator`              |
 |`{OTI}`                 | `{OTI_DOMAIN}/ext/QueryServices/graphdb` |
+|`{TAXOMACHINE}`         | `{TAXOMACHINE_DOMAIN}/ext/TNRS/graphdb`  |
+|`{TREEMACHINE}`         | `{TREEMACHINE_DOMAIN}/ext/GoLS/graphdb`  |
 
 # Public methods
 
@@ -31,10 +33,10 @@ following variables to describe the routing used in these domains:
 | `{CURATOR}/default/to_nexson`           | ????   | External format -> NexSON converter | |
 | `{CURATOR}/default/merge_otus`          | ????   | Simplifies NexSON by joining OTUs and Trees groups | |
 | `{CURATOR}/supporting_files/delete_file/{FILENAME}`  | ????   | Deletes a supporting file. | Authentication ????|
-| `{OTI}/findAllStudies` | ???? | Returns study IDs for studies matching query | | 
-
+| `{OTI}/findAllStudies`                  | ????   | Returns study IDs for studies matching query | | 
+| `{TAXOMACHINE}/getContextsJSON`         | ????   | Returns a list of taxonomic contexts (which can be used in subsequent TNRS calls to match to subset of the entire taxonomy) | |
 # Non-public methods
 | URL                               | Verb   | Summary                | Notes |
 | ----------------------------------|--------|------------------------|-------|
 | `{API}/study/nudgeIndexOnUpdates` | ????   | trigger a call to OTI to index new content | GitHub web-hook.  | 
-| `{OTI}/ext/IndexServices/graphdb/indexNexsons` | ???? | Causes OTI to index the NexSON | |
+| `{OTI_DOMAIN}/ext/IndexServices/graphdb/indexNexsons` | ???? | Causes OTI to index the NexSON | |
