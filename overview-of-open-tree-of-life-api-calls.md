@@ -1,4 +1,5 @@
-# Overview of Open Tree of Life API calls
+This is a list of the API calls used internally in opentreeoflife between various components. 
+
 ## Domains/endpoints
 *Soon* we'll support the following mapping of services to domains:
 
