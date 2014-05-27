@@ -7,8 +7,8 @@
 | `{API_DOMAIN}`         | http://api.opentreeoflife.org  |
 | `{OPENTREE_DOMAIN}`    | http://api.opentreeoflife.org  |
 | `{OTI_DOMAIN}`         | http://api.opentreeoflife.org  |
-| `{TAXOMACHINE_DOMAIN}` | http://tree.opentreeoflife.org |
-| `{TREEMACHINE_DOMAIN}` | http://tree.opentreeoflife.org |
+| `{TAXOMACHINE_DOMAIN}` | http://api.opentreeoflife.org |
+| `{TREEMACHINE_DOMAIN}` | http://api.opentreeoflife.org |
 
 *Currently* (May 26, 2014) these domains are:
 
