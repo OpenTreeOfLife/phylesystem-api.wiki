@@ -28,7 +28,7 @@ following variables to describe the routing used in these domains:
 |------------------------|------------------------------------------|
 |`{API}`                 | `{API_DOMAIN}/api/v1`                    |
 |`{CURATOR}`             | `{OPENTREE_DOMAIN}/curator`              |
-|`{OTI}`                 | `{OTI_DOMAIN}/ext/QueryServices/graphdb` |
+|`{OTI}`                 | `{OTI_DOMAIN}/oti/ext/QueryServices/graphdb` |
 |`{TAXOMACHINE}`         | `{TAXOMACHINE_DOMAIN}/taxomachine/ext/TNRS/graphdb`  |
 |`{TREEMACHINE}`         | `{TREEMACHINE_DOMAIN}/treemachine/ext/GoLS/graphdb`  |
 
