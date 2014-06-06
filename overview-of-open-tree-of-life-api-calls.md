@@ -1,4 +1,4 @@
-**You probably want [https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs] instead of this page!**
+**For general docs on the Open Tree of Life API probably want https://github.com/OpenTreeOfLife/opentree/wiki/Open-Tree-of-Life-APIs instead of this page!**
 
 This is a list of the API calls used internally in opentreeoflife between various components. 
 
