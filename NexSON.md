@@ -39,6 +39,9 @@ Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibl
 | | ot:candidateTreeForSynthesis | string | id of the tree marked as a candidate for synthesis; __may occur multiple times?__ | 
 | | ot:taxonLinkPrefixes | object | key/value pairs mapping the keys of the ot:taxonLink objects to the prefix of the url needed to convert the identifier to a URL | 
 | | xhtml:license | object | Standard element, used to add CC0 waiver or other license information, e.g. ```{'@href': 'http://creativecommons.org/publicdomain/zero/1.0/'}``` | 
+| | ot:comment | string | curator provided comment for study |
+| | ot:lastmodified | datetime (string) | phylografter's last modified time; should be converted to an annotation and deprecated |
+| | ot:uploaded | datetime (string) | time when study was first loaded/created in phylografter - convert to annotation? |
 | otu | ot:ottId (was ottolid then ottid) | integer | taxon id from OTT | 
 | | ot:ottTaxonName (was in node) | string | the name of the ott taxon |
 | | ot:originalLabel | string | label (name) assigned the otu in uploaded tree | 
@@ -53,6 +56,13 @@ Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibl
 | | ot:tag | string | tag attached to the tree; may indicate deprecation or inference method; may occur multiple times | 
 | | ot:branchLengthTimeUnit | string | currently phylografter only writes "Myr", which reflects its internal default. Not meaningful if ot:branchLengthMode is not ot:time | 
 | | ot:curatedType | string | curator provided type of tree; should specify inference method as text | 
+| | ot:tbTreeId | string | if the tree was imported from Treebase, this is the id for the tree in treebase | 
+| | ot:contributor | string | name of person contributing the tree | 
+| | ot:uploaded | datetime (string) | time tree was uploaded (might not be same as study upload time | 
+| | ot:branchLengthsComment | string | comment describing values used for branch lengths | 
+| | ot:cladeLabelsComment | string | comment describing the labels on internal nodes | 
+| | ot:authorContributed | boolean | true if tree contributed by the study author | 
+| | ot:comment | string | comment pertaining to whole tree | 
 | node | ot:isLeaf | boolean | a boolean set to true on terminal otu nodes. This is redundant with having no edges that refer to the node as a source. It is included to enable fast checking of whether a node is a leaf. | 
 | | ot:isTaxonExemplar | boolean | used only in cases where multiple nodes are mapped to a single Open Tree taxon (via their assigned OTUs). This will be true for the chosen exemplar, false for all others. |
 | | @nexml2json | string | specifies the [syntactic mapping](./HoneyBadgerFish). Currently supported values are "1.2.1", "1.0.0",  "0.0.0" if missing, we assume you are using "0.0.0" | 
