@@ -69,7 +69,7 @@ Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibl
 | | ot:age | double | age of a node; presumably in the same units as branch lengths; may be invalid if tree is rerooted |
 | | ot:ageMin | double | minimum age of a node; presumably same (temporal) units as branch lengths; if fossil derived, may not change after rerooting  |
 | | ot:ageMax | double | maximum age of a node; see ot:ageMin |
-| edge | ot:bootstrapSupport | double | support for an edge as a bootstrap statistic |
+| edge | ot:bootstrapSupport | double | support for an edge as a bootstrap percentage |
 | | ot:posteriorSupport | double | support for an edge as a posterior probability |
 | | ot:otherSupport | double | another support value; see ot:otherSupport |
 | | ot:otherSupportType | string | specifies what the value in ot:otherSupport measures | |
