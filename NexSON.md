@@ -51,6 +51,8 @@ Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibl
 | tree | ot:branchLengthMode | choice | Table II | 
 | | ot:nodeLabelMode | choice | Table II |
 | | ot:inGroupClade | string | id of the node tagged as root of ingroup root (note this node may not have an assigned otu) | 
+| | ot:nearestTaxonMRCAName | string | name of a taxon in the OT taxonomy (calculated in curation app or elsewhere) closest to the MRCA of all mapped tip OTUs in this tree; this should be checked against the stated focal clade for the entire study | 
+| | ot:nearestTaxonMRCAOttId | string | OT taxonomy id of the taxon calculated in `ot:nearestTaxonMRCAName` above | 
 | | ot:specifiedRoot | string | id of the node tagged as root of the tree. This node should be the same as the node bearing the @root identifier. Neither this nor the @root tag necessarily indicate that the rooting is biologically meaningful (see 'ot:unrootedTree' below). Note: phylografter does not write a value for this, but will in the future | 
 | | ot:unrootedTree | boolean | since Nexson trees are necessarily rooted, this flag determines whether the  root is meaningful (biologically correct) or arbitrary | 
 | | ot:tag | string | tag attached to the tree; may indicate deprecation or inference method; may occur multiple times | 
