@@ -4,7 +4,14 @@ The basic goal of this repo is provide web-service interfaces to the corpus of p
 
 The phylesystem-api provides basic read/write access and format conversion. Search functionality is supplied by [oti](https://github.com/OpenTreeOfLife/oti).
 
-# Workflow
+Most of the business logic of dealing with the phylesystem corpus is coded in [peyotl](https://github.com/OpenTreeOfLife/peyotl).
+This is nice because if facilitates easier code reuse and testing that does not require running the full web stack.
+This is a pain because devs will need to coordinate merges of peyotl branches and phylesystem-api branches that depend on them.
+
+# Workflows
+
+## Study editing
+
 A typical series of study edit operations, as choreographed by the [open tree curator app](http://tree.opentreeoflife.org/curator) (which is running the code in the curator subdir of the [opentree repo](http://tree.opentreeoflife.org/opentree) is shown below.
 We are in the process of moving from v1 of the API to v2, so some of the URLs used could be stale.
 The [template configuration file](https://github.com/OpenTreeOfLife/opentree/blob/master/curator/private/config.example) holds the patterns used to construct the actual URLs used by the curator app; so you should use that if you need the exact URLs.
@@ -13,9 +20,15 @@ The [template configuration file](https://github.com/OpenTreeOfLife/opentree/blo
    2. user selects a study, and curator app fetches a "NexSON with extra info" using a `GET` to phylesystem-api's `v1/study/{STUDY_ID}`. 
    3. the user corrects various deficiencies of the study, and the curator app saves these changes using a `PUT` to phylesystem-api's `v1/study/{STUDY_ID}`
 
+## Study creation
 
+   1. the curator app prompts the user to enter a new study from scratch or upload a file.
+   2. No studies "in the wild" will be in NexSON, so if there is data to be imported the curator app uses its own controllers to convert the inputs to NexSON. These calls are documented in [the opentree/curator README](https://github.com/OpenTreeOfLife/opentree/blob/master/curator/README.md). Briefly, they are:
+      i. `to_nexson` with the blob of input to use NCL to convert to NeXML and `peyotl` to convert the NeXML to open tree NexSON.
+      ii. If there is a previous NexSON blob associated with this study (e.g. if the user is uploading trees as separate newick tree in a series of operations), then `merge_otus` is called because the conversion of "external" sources to NexSON is not aware of previously created IDs
 
-# Step 2 of editing -  the `GET` by the curator app:
+# Overview of the phylesystem-api's implementation of its part of the workflows
+## Step 2 of editing -  the `GET` by the curator app:
 
 On the server side this triggers several calls to [peyotl's Phylesystem wrapper](https://github.com/OpenTreeOfLife/peyotl/wiki/phylesystem). The key one's are:
    1. phylesystem.return_study
