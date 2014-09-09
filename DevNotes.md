@@ -62,6 +62,10 @@ In terms of the actions performed on the server, these steps entail.
    1. If a NexSON blob and ID are posted (typically just used for importing from phylografter), this will be validated using `peyotl.phylesystem.git_workflows.validate_and_convert_nexson`
    2. If `import_method == "import-method-TREEBASE_ID"`, `peyotl.external.import_nexson_from_treebase` is used to convert to NexSON
    3. If `import_method == "import-method-PUBLICATION_DOI" || import_method == "import-method-PUBLICATION_REFERENCE"`then a shell of a NexSON is created and the publication fields are filled in based on calls to cross-ref.
+   4. If none of the previous conditions hold, a empty shell of a NexSON is created.
+   5. `peyotl.phylesystem.ingest_new_study` is called to write the new study and commit it on the master branch of phylesystem.
+   6. a deferred "push to github" call will be spawned
+   7. return the info about the commit.   
 
 
 ## Side note (or slide note, if you prefer)
