@@ -1,7 +1,7 @@
-Welcome to the api.opentreeoflife.org wiki!
+The phylesystem-api.opentreeoflife.org wiki document:
+   * the NexSON format
+      * General information on [NexSON tags](./NexSON).
+      * the [NexSON syntax](./HoneyBadgerFish) 
+      * [Annotations in NexSON page](./Annotations-in-NexSON) describes some proposed structures for embedding structured comments in the study NexSON blobs.
+   * [Developer notes](./DevNotes) on working with the phylesystem-api
 
-General information on [NexSON tags](./NexSON) and [NexSON syntax](./HoneyBadgerFish) 
-
-See the [Annotations in NexSON page](./Annotations-in-NexSON) for some notes about a proposed structure for embedding validation comments in the study NexSON blobs.
-
-Temporary location for [Overview of Open Tree API services](./overview-of-open-tree-of-life-api-calls).
