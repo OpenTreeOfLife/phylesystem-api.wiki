@@ -28,7 +28,7 @@ In terms of the actions performed on the server, these steps entail.
    3. the requested study is read.
    4. If a no cached validation annotation for the study is available, then one is generated.
    5. The annotation injected into the NexSON
-   6. the version history of the study is constructed
+   6. the version history of the study is constructed (this is where the call will be after https://github.com/OpenTreeOfLife/phylesystem-api/issues/107 is fixed).
    7. the `phylesystem` git repo is unlocked.
    8. the "extra info" is added to the response JSON which will also hold the NexSON
 
