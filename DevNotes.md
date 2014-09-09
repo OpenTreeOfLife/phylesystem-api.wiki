@@ -17,7 +17,7 @@ The [template configuration file](https://github.com/OpenTreeOfLife/opentree/blo
 
 # Step 2 of editing -  the `GET` by the curator app:
 
-On the server side this triggers several calls to `peyotl`:
+On the server side this triggers several calls to [peyotl's Phylesystem wrapper](https://github.com/OpenTreeOfLife/peyotl/wiki/phylesystem). The key one's are:
    1. phylesystem.return_study
    2. phylesystem.add_validation_annotation
    3. phylesystem.get_version_history_for_study_id
