@@ -1,8 +1,8 @@
 # Overview
 For a general schematic of the open tree architecture, see this [architectural diagram] [1].
-The basic goal of this repo is provide web-service interfaces to the corpus of phylogenetic studies. The corpus is referred to as (phylesystem)[https://github.com/OpenTreeOfLife/phylesystem].
+The basic goal of this repo is provide web-service interfaces to the corpus of phylogenetic studies. The corpus is referred to as [phylesystem](https://github.com/OpenTreeOfLife/phylesystem).
 
-The phylesystem-api provides basic read/write access and format conversion. Search functionality is supplied by (oti)[https://github.com/OpenTreeOfLife/oti].
+The phylesystem-api provides basic read/write access and format conversion. Search functionality is supplied by [oti](https://github.com/OpenTreeOfLife/oti).
 
 
 ## Side note (or slide note, if you prefer)
