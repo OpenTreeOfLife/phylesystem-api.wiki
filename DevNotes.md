@@ -23,9 +23,13 @@ The [template configuration file](https://github.com/OpenTreeOfLife/opentree/blo
 ## Study creation
 
    1. the curator app prompts the user to enter a new study from scratch or upload a file.
-   2. No studies "in the wild" will be in NexSON, so if there is data to be imported the curator app uses its own controllers to convert the inputs to NexSON. These calls are documented in [the opentree/curator README](https://github.com/OpenTreeOfLife/opentree/blob/master/curator/README.md). Briefly, they are:
-      i. `to_nexson` with the blob of input to use NCL to convert to NeXML and `peyotl` to convert the NeXML to open tree NexSON.
-      ii. If there is a previous NexSON blob associated with this study (e.g. if the user is uploading trees as separate newick tree in a series of operations), then `merge_otus` is called because the conversion of "external" sources to NexSON is not aware of previously created IDs
+   2. No studies "in the wild" will be in NexSON. If the user uploads data to be imported, the curator app uses its own controllers to convert the inputs to NexSON. These calls are documented in [the opentree/curator README](https://github.com/OpenTreeOfLife/opentree/blob/master/curator/README.md). Briefly, they are:
+
+      1. `to_nexson` with the blob of input to use NCL to convert to NeXML and `peyotl` to convert the NeXML to open tree NexSON.
+
+      2. If there is a previous NexSON blob associated with this study (e.g. if the user is uploading trees as separate newick tree in a series of operations), then `merge_otus` is called because the conversion of "external" sources to NexSON is not aware of previously created IDs
+   3. Alternatively, the user can create a new OT study using a tree base ID, in this case the curator app just prompt the user for that ID.
+   4. A `POST` to phylesystem-api's `v1/study` will validate the input, create a new study ID, and return a receipt with the ID and git SHA's for the new study.
 
 # Overview of the phylesystem-api's implementation of its part of the workflows
 ## Step 2 of editing -  the `GET` by the curator app:
