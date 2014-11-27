@@ -224,8 +224,8 @@ Specifically:
     * The <code>^ot:isLeaf</code> field is omitted (since the presence in <code>leaf</code> conveys this info).
    * an <code>otuByID</code> object replaces a <code>otu</code> array. 
    * an <code>otusByID</code> object replaces a <code>otus</code> array and the parent (nexml) object will have a <code>^ot:otusElementOrder</code> key with an array of otusIDs to supply the order of the otus elements.
-   * an <code>treesByID</code> object replaces a <code>trees</code> array and the parent (nexml) object will have a <code>^ot:treesElementOrder</code> key with an array of treesIDs to supply the order of the trees elements 
-
+   * a <code>treesByID</code> object replaces a <code>trees</code> array and the parent (nexml) object will have a <code>^ot:treesElementOrder</code> key with an array of treesIDs to supply the order of the trees elements 
+   * a trees group object will have a <code>^ot:treeElementOrder</code> key with an array of treeIDs to supply the order of the tree elements 
 ## Rules for translating a NeXML element to NexSON with <code>@nexml2json=1.2.*</code>
 
 This is the form (1.2.1) that MTH thinks should be stored in serialized form, but on-the-fly translation could make that decision less important for tools other than the api.opentree.org services.
@@ -267,4 +267,3 @@ MTH intends to add logic to the API code produce our old (close to straight Badg
 # Contributors
 
 Jim Allman, Karen Cranston, Cody Hinchliff, Mark Holder, Peter Midford, and Jonathon Rees participated in discussions and design of NexSON.
-
