@@ -211,7 +211,7 @@ _We can probably avoid supporting this form - it was proposed in email, but not 
 
 This representation is very similar to the <code>@nexml2json=1.1.*</code> with the following exception: a "byId" representation is used for some fields rather than an array. In this representation:
 
-#### "byID" representation:
+#### "byID" representation v1.2:
   * a single object is used in place of array in the 1.0.0 syntax,
   * The only permitted keys in the object are the <code>id</code> attributes of the element,
   * The value associated with the key is an object identical to the 1.0.0 reprsentation except that the <code>@id</code> is not included.
