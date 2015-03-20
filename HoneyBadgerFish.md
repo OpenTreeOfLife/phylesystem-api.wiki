@@ -266,4 +266,4 @@ MTH intends to add logic to the API code produce our old (close to straight Badg
 
 # Contributors
 
-Jim Allman, Karen Cranston, Cody Hinchliff, Mark Holder, Peter Midford, and Jonathon Rees participated in discussions and design of NexSON.
+Jim Allman, Karen Cranston, Cody Hinchliff, Mark Holder, Peter Midford, and Jonathan Rees participated in discussions and design of NexSON.
