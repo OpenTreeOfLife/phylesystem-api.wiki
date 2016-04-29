@@ -39,10 +39,10 @@ We are not using @label in the otu (see ot:originalLabel, ot:ottTaxonName, and o
 | | ot:candidateTreeForSynthesis | string | id of the tree marked as a candidate for synthesis; __may occur multiple times?__ | 
 | | ot:taxonLinkPrefixes | object | key/value pairs mapping the keys of the ot:taxonLink objects to the prefix of the url needed to convert the identifier to a URL | 
 | | xhtml:license | object | Standard element, used to add CC0 waiver or other license information, e.g. ```{'@href': 'http://creativecommons.org/publicdomain/zero/1.0/'}``` | 
+
+
 | | ot:comment | string | curator provided comment for study |
 | | ot:lastmodified | datetime (string) | phylografter's last modified time; should be converted to an annotation and deprecated |
-
-
 | | ot:uploaded | datetime (string) | time when study was first loaded/created in phylografter - convert to annotation? |
 | otu | ot:ottId (was ottolid then ottid) | integer | taxon id from OTT | 
 | | ot:ottTaxonName (was in node) | string | the name of the ott taxon |
