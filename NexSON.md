@@ -48,11 +48,6 @@ We are not using @label in the otu (see ot:originalLabel, ot:ottTaxonName, and o
 | | ot:treebaseOTUId | string | Treebase id for otu (for studies from treebase) | 
 | | ot:taxonLink | object | keys are tags for different taxonomic services (such as "@ubio") the values are the identifiers for this taxon in that taxonomic service |
 | | ot:altLabel | string | labile field of edited label that is not equal to ot:originalLabel presumably if the mapping succeeds, this field will be deleted. This is used for the relatively rare case in which a curator improves a otu label, but not enough to successfully map. |
-
-original
-
-|Element | Name | Type | Description |
-|--------|------|------|------------|
 | tree | ot:branchLengthMode | choice | Table II | 
 | | ot:nodeLabelMode | choice | Table II |
 | | ot:inGroupClade | string | id of the node tagged as root of ingroup root (note this node may not have an assigned otu) | 
