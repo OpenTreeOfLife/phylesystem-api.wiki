@@ -24,8 +24,8 @@ This information affects the syntax used in the new (and not yet implemented) [m
 
 We are not using @label in the otu (see ot:originalLabel, ot:ottTaxonName, and ot:altLabel)
  
-Element | Name | Type | Description
---------|------|------|------------
+Element | Name | Type | Description |
+--------|------|------|------------|
 Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibliographic citation string) to the publication describing the associated study |
 | | ot:studyPublication | URI | URI (DOI preferred, in the form http://dx.doi.org/10....) identifying the publication describing the associated study |
 | | ot:studyYear | integer | Year study was published | 
