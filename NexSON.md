@@ -23,7 +23,13 @@ Currently only the <code>ot:tag</code> and the <code>ot:candidateTreeForSynthesi
 This information affects the syntax used in the new (and not yet implemented) [mapping between XML and JSON](./HoneyBadgerFish)
 
 We are not using @label in the otu (see ot:originalLabel, ot:ottTaxonName, and ot:altLabel)
- 
+
+|Element | Name | Type | Description |
+|--------|------|------|------------|
+| Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibliographic citation string) to the publication describing the associated study |
+
+original
+
 |Element | Name | Type | Description |
 |--------|------|------|------------|
 | Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibliographic citation string) to the publication describing the associated study |
