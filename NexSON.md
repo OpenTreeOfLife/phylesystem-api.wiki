@@ -29,11 +29,6 @@ We are not using @label in the otu (see ot:originalLabel, ot:ottTaxonName, and o
 | Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibliographic citation string) to the publication describing the associated study |
 | | ot:studyPublication | URI | URI (DOI preferred, in the form http://dx.doi.org/10....) identifying the publication describing the associated study |
 | | ot:studyYear | integer | Year study was published | 
-
-original
-
-|Element | Name | Type | Description |
-|--------|------|------|------------|
 | | ot:curatorName | string | Name of the person who curated this study in opentree |
 | | ot:dataDeposit | URI | The data publication in which the data in this nexml object may be found, e.g. a link to Treebase or a DOI-URI pointing to Dryad | 
 | | ot:studyId | string | Short identifier used by phylografter for the study. | 
@@ -53,6 +48,11 @@ original
 | | ot:treebaseOTUId | string | Treebase id for otu (for studies from treebase) | 
 | | ot:taxonLink | object | keys are tags for different taxonomic services (such as "@ubio") the values are the identifiers for this taxon in that taxonomic service |
 | | ot:altLabel | string | labile field of edited label that is not equal to ot:originalLabel presumably if the mapping succeeds, this field will be deleted. This is used for the relatively rare case in which a curator improves a otu label, but not enough to successfully map. |
+
+original
+
+|Element | Name | Type | Description |
+|--------|------|------|------------|
 | tree | ot:branchLengthMode | choice | Table II | 
 | | ot:nodeLabelMode | choice | Table II |
 | | ot:inGroupClade | string | id of the node tagged as root of ingroup root (note this node may not have an assigned otu) | 
