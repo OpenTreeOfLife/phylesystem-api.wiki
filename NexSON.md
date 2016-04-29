@@ -27,14 +27,13 @@ We are not using @label in the otu (see ot:originalLabel, ot:ottTaxonName, and o
 |Element | Name | Type | Description |
 |--------|------|------|------------|
 | Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibliographic citation string) to the publication describing the associated study |
+| | ot:studyPublication | URI | URI (DOI preferred, in the form http://dx.doi.org/10....) identifying the publication describing the associated study |
+| | ot:studyYear | integer | Year study was published | 
 
 original
 
 |Element | Name | Type | Description |
 |--------|------|------|------------|
-| Nexml (study) | ot:studyPublicationReference | (long) string | A reference (bibliographic citation string) to the publication describing the associated study |
-| | ot:studyPublication | URI | URI (DOI preferred, in the form http://dx.doi.org/10....) identifying the publication describing the associated study |
-| | ot:studyYear | integer | Year study was published | 
 | | ot:curatorName | string | Name of the person who curated this study in opentree |
 | | ot:dataDeposit | URI | The data publication in which the data in this nexml object may be found, e.g. a link to Treebase or a DOI-URI pointing to Dryad | 
 | | ot:studyId | string | Short identifier used by phylografter for the study. | 
