@@ -105,7 +105,6 @@ We are not using @label in the otu (see ot:originalLabel, ot:ottTaxonName, and o
 | tree | ot:nodeLabelMode (was ot:cladeLabelMmode) | Medium | choice | see Table II | 
 | | ot:nodeLabelDescription (was ot:cladeLabelsComment) | | String | | 
 | | ot:branchLengthDescription (was ot:branchLengthComment) | | String | |
-| | ot:branchLengthTimeUnit | | String (can be choice) | the unit of time used for the branch lengths. has no meaning if the value of ot:branchLengthMode is not ot:time |
 | | ot:inferenceMethod | | String (can be choice) | the type of inference method used to infer this tree. E.g. parsimony, likelihood, bayesian, distance, etc. |
 | | ot:authorContributed | High | choice | Many trees indicate this in a type field. This is boolean. |
 | | ot:treebaseTreeId | High | | |
