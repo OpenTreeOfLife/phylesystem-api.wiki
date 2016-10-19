@@ -55,6 +55,7 @@ We are not using @label in the otu (see ot:originalLabel, ot:ottTaxonName, and o
 | | ot:nearestTaxonMRCAOttId | string | OT taxonomy id of the taxon calculated in `ot:nearestTaxonMRCAName` above | 
 | | ot:specifiedRoot | string | id of the node tagged as root of the tree. This node should be the same as the node bearing the @root identifier. Neither this nor the @root tag necessarily indicate that the rooting is biologically meaningful (see 'ot:unrootedTree' below). Note: phylografter does not write a value for this, but will in the future | 
 | | ot:unrootedTree | boolean | since Nexson trees are necessarily rooted, this flag determines whether the  root is meaningful (biologically correct) or arbitrary | 
+| | ot:reasonsToExcludeFromSynthesis | boolean | Curators can enter free-text (markdown) objections to using this tree in synthesis; when this is empty, the tree will be considered for inclusion. This replaces the study properties  `ot:candidateTreeForSynthesis` and `ot:notIntendedForSynthesis`. | 
 | | ot:tag | string | tag attached to the tree; may indicate deprecation or inference method; may occur multiple times | 
 | | ot:branchLengthTimeUnit | string | Currently supported values are "Myr" (default), "Kyr", "Coalescent time units", "Relative time". Not meaningful if ot:branchLengthMode is not ot:time | 
 | | ot:curatedType | string | curator provided type of tree; should specify inference method as text | 
