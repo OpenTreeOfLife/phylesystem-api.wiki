@@ -35,8 +35,8 @@ We are not using @label in the otu (see ot:originalLabel, ot:ottTaxonName, and o
 | | ot:focalClade | integer | OTT id of root of clade specified as focal in the study | 
 | | ot:focalCladeOTTTaxonName | string | label (name) assigned for this node, if any (else empty string) | 
 | | ot:tag | string | tag attached to study; may indicate deprecation; may occur multiple times |
-| | ot:notIntendedForSynthesis | boolean | default = false; curator can choose this to relax validation (allow un-rooted trees, unmapped taxa, etc) | 
-| | ot:candidateTreeForSynthesis | string | id of the tree marked as a candidate for synthesis; __may occur multiple times?__ | 
+| | ~~ot:notIntendedForSynthesis~~ | boolean | **DEPRECATED** default = false; curator can choose this to relax validation (allow un-rooted trees, unmapped taxa, etc) | 
+| | ~~ot:candidateTreeForSynthesis~~ | array | **DEPRECATED** list of ids of trees marked as a candidate for synthesis | 
 | | ot:taxonLinkPrefixes | object | key/value pairs mapping the keys of the ot:taxonLink objects to the prefix of the url needed to convert the identifier to a URL | 
 | | xhtml:license | object | Standard element, used to add CC0 waiver or other license information, e.g. ```{'@href': 'URL'}``` | 
 | | ot:comment | string | curator provided comment for study |
