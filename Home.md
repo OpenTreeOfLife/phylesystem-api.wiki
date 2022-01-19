@@ -1,5 +1,5 @@
 The phylesystem-api.opentreeoflife.org wiki document:
-   * the NexSON format
+   * the [NexSON format](https://github.com/OpenTreeOfLife/phylesystem-api/wiki/NexSON)
       * General information on [NexSON tags](./NexSON).
       * the [NexSON syntax](./HoneyBadgerFish) 
       * [Annotations in NexSON page](./Annotations-in-NexSON) describes some proposed structures for embedding structured comments in the study NexSON blobs.
