@@ -1,5 +1,4 @@
-The primary NexSON documentation is at [http://opentree.wikispaces.com/NexSON](http://opentree.wikispaces.com/NexSON). 
-
+The original NexSON documentation is at [https://github.com/OpenTreeOfLife/phylesystem-api/wiki/NexSON].
 This page is a short-term scratchpad/sandbox for fleshing out the details of how annotations that are added to NexSON files during a process of commenting or validation should be structured.
 
 ### 1 Background
